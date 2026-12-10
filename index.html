@@ -22,11 +22,11 @@
           colors: {
             humboldt: {
               red: '#B31B1B',
-              dark: '#8E1515',
+              dark: '#8F1515',
               soft: '#FDF2F2',
-              gray: '#6B6B6B',
-              text: '#1F2937',
-              bg: '#F4F5F7',
+              gray: '#4B5563',
+              muted: '#6B6B6B',
+              bg: '#F8F9FA',
               border: '#E5E7EB'
             }
           }
@@ -37,11 +37,11 @@
 
   <!-- Supabase JS v2 & SheetJS -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/xlsx.full.min.js"></script>
 
   <style>
-    body { background-color: #F4F5F7; color: #1F2937; }
-    .card { background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 0.5rem; }
+    body { background-color: #F8F9FA; color: #1F2937; }
+    .card { background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 0.625rem; }
     .nav-btn.active {
       background-color: #FDF2F2;
       color: #B31B1B;
@@ -86,17 +86,16 @@
 <body class="font-sans antialiased text-sm min-h-screen flex flex-col">
 
   <!-- =========================================================
-       PANTALLA DE INICIO DE SESIÓN OFICIAL
+       PANTALLA DE INICIO DE SESIÓN OFICIAL (SIN ACCESOS DE PRUEBA)
        ========================================================= -->
-  <div id="login-view" class="min-h-screen flex items-center justify-center p-4 bg-[#F4F5F7]">
-    <div class="w-full max-w-md bg-white border border-[#E5E7EB] rounded-lg overflow-hidden shadow-sm">
+  <div id="login-view" class="min-h-screen flex items-center justify-center p-4 bg-[#F8F9FA]">
+    <div class="w-full max-w-md bg-white border border-[#E5E7EB] rounded-xl overflow-hidden shadow-sm">
       <div class="h-1.5 bg-[#B31B1B]"></div>
       <div class="p-6 sm:p-8">
         <div class="flex flex-col items-center text-center pb-6 mb-6 border-b border-[#E5E7EB]">
           <div id="login-logo-wrap" class="w-20 h-20 mb-3 flex items-center justify-center"></div>
           <h1 class="text-lg font-bold text-[#1F2937] tracking-tight">Colegio Alexander von Humboldt</h1>
-          <p class="text-xs font-semibold text-[#B31B1B] uppercase tracking-wider mt-1">Agenda Electrónica Escolar</p>
-          <p class="text-xs text-[#6B6B6B] mt-0.5">Gestión Académica 2026</p>
+          <p class="text-xs font-semibold text-[#B31B1B] uppercase tracking-wider mt-1">Agenda Electrónica Escolar 2026</p>
         </div>
 
         <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
@@ -104,22 +103,22 @@
             <label for="login-ci" class="block text-xs font-semibold text-[#1F2937] mb-1.5">Carnet de Identidad (CI)</label>
             <input id="login-ci" type="text" inputmode="numeric" autocomplete="off" required
               placeholder="Ingrese solo números, sin extensión"
-              class="w-full border border-[#E5E7EB] focus:border-[#B31B1B] rounded-md px-3.5 py-2.5 text-sm text-[#1F2937] focus:outline-none focus:ring-1 focus:ring-[#B31B1B]" />
+              class="w-full border border-[#E5E7EB] focus:border-[#B31B1B] rounded-lg px-3.5 py-2.5 text-sm text-[#1F2937] focus:outline-none focus:ring-1 focus:ring-[#B31B1B]" />
             <p class="text-[11px] text-[#6B6B6B] mt-1.5 leading-relaxed">
-              Acceso institucional para Padres de Familia (CI de padre o madre), Docentes, Seguimiento Docente, Secretaría, Encargado/a de Homeschooling y Dirección.
+              Acceso oficial para Padres de Familia, Docentes, Personal Administrativo y Dirección.
             </p>
           </div>
 
-          <div id="login-error" class="hidden p-3 rounded-md bg-[#FDF2F2] border border-[#B31B1B]/30 text-xs font-medium text-[#B31B1B]"></div>
+          <div id="login-error" class="hidden p-3 rounded-lg bg-[#FDF2F2] border border-[#B31B1B]/30 text-xs font-medium text-[#B31B1B]"></div>
 
           <button id="login-submit" type="submit"
-            class="w-full bg-[#B31B1B] hover:bg-[#8E1515] text-white font-semibold py-2.5 rounded-md transition-colors flex items-center justify-center gap-2">
+            class="w-full bg-[#B31B1B] hover:bg-[#8F1515] text-white font-semibold py-2.5 rounded-lg transition-colors flex items-center justify-center gap-2">
             <span>Ingresar al portal</span>
           </button>
         </form>
 
         <div class="mt-6 pt-4 border-t border-[#E5E7EB] text-center">
-          <p class="text-[11px] text-[#6B6B6B]">Si requiere asistencia con su Carnet de Identidad, comuníquese con Secretaría.</p>
+          <p class="text-[11px] text-[#6B6B6B]">Si requiere asistencia con su acceso, comuníquese con Secretaría del colegio.</p>
         </div>
       </div>
     </div>
@@ -133,7 +132,7 @@
     <header class="no-print sticky top-0 z-40 bg-white border-b border-[#E5E7EB]">
       <div class="px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
-          <button type="button" onclick="toggleMobileSidebar(true)" class="lg:hidden p-2 rounded-md text-[#6B6B6B] hover:bg-[#F4F5F7]" aria-label="Abrir menú">
+          <button type="button" onclick="toggleMobileSidebar(true)" class="lg:hidden p-2 rounded-lg text-[#4B5563] hover:bg-[#F8F9FA]" aria-label="Abrir menú">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
           </button>
           <div class="flex items-center gap-2.5 cursor-pointer min-w-0" onclick="navigate('inicio')">
@@ -148,7 +147,7 @@
         <div class="flex items-center gap-3 shrink-0">
           <div id="top-user-meta" class="hidden md:flex flex-col text-right leading-tight"></div>
           <button type="button" onclick="logout()"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#E5E7EB] bg-white hover:bg-[#FDF2F2] hover:border-[#B31B1B]/40 hover:text-[#B31B1B] text-xs font-medium text-[#6B6B6B] transition-colors">
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E5E7EB] bg-white hover:bg-[#FDF2F2] hover:border-[#B31B1B]/40 hover:text-[#B31B1B] text-xs font-medium text-[#4B5563] transition-colors">
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
             <span class="hidden sm:inline">Cerrar sesión</span>
           </button>
@@ -156,7 +155,7 @@
       </div>
 
       <!-- Barra contextual: Selector de hijos (Padres) o Filtros (Personal) -->
-      <div id="context-bar" class="bg-[#F4F5F7] border-t border-[#E5E7EB] px-4 sm:px-6 py-2"></div>
+      <div id="context-bar" class="bg-[#F8F9FA] border-t border-[#E5E7EB] px-4 sm:px-6 py-2"></div>
     </header>
 
     <div class="flex-1 flex relative">
@@ -173,7 +172,7 @@
           </div>
           <nav id="sidebar-nav" class="space-y-0.5 px-2"></nav>
         </div>
-        <div class="p-3.5 border-t border-[#E5E7EB] bg-[#F4F5F7] text-[11px] text-[#6B6B6B]">
+        <div class="p-3.5 border-t border-[#E5E7EB] bg-[#F8F9FA] text-[11px] text-[#6B6B6B]">
           <p class="font-semibold text-[#1F2937]">Gestión Escolar 2026</p>
           <p class="mt-0.5">Inicial • Elementary • Middle • High</p>
           <p>Presencial (A/B) y Homeschooling</p>
@@ -187,8 +186,8 @@
 
   <!-- Modal reutilizable -->
   <div id="modal-overlay" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50">
-    <div id="modal-dialog" class="bg-white w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-lg border border-[#E5E7EB] p-5 sm:p-6 relative shadow-lg">
-      <button type="button" onclick="closeModal()" class="no-print absolute top-4 right-4 p-1.5 rounded-md text-[#6B6B6B] hover:bg-[#F4F5F7]" aria-label="Cerrar">
+    <div id="modal-dialog" class="bg-white w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-xl border border-[#E5E7EB] p-5 sm:p-6 relative shadow-lg">
+      <button type="button" onclick="closeModal()" class="no-print absolute top-4 right-4 p-1.5 rounded-lg text-[#6B6B6B] hover:bg-[#F8F9FA]" aria-label="Cerrar">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
       </button>
       <div id="modal-body"></div>
@@ -196,7 +195,7 @@
   </div>
 
   <!-- Notificación tipo Toast -->
-  <div id="toast" class="no-print fixed bottom-5 right-5 z-[60] bg-[#1F2937] text-white text-xs font-medium px-4 py-2.5 rounded-md border-l-4 border-[#B31B1B] shadow-md transform translate-y-16 opacity-0 pointer-events-none transition-all duration-200"></div>
+  <div id="toast" class="no-print fixed bottom-5 right-5 z-[60] bg-[#1F2937] text-white text-xs font-medium px-4 py-2.5 rounded-lg border-l-4 border-[#B31B1B] shadow-md transform translate-y-16 opacity-0 pointer-events-none transition-all duration-200 max-w-sm"></div>
 
   <script>
     // =========================================================
@@ -206,7 +205,8 @@
     const SUPABASE_ANON_KEY = 'sb_publishable_PPQlXYKf8B_5bJzNiHhk7Q_Qw412Gbc';
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    const SESSION_KEY = 'humboldt_prod_session_2026_v2';
+    const SESSION_KEY = 'humboldt_session_2026_v3';
+    const LOCAL_PERMS_KEY = 'humboldt_custom_perms_fallback_v1';
 
     const SECTIONS = ['Inicial', 'Elementary', 'Middle', 'High'];
     const COURSES = [
@@ -229,6 +229,46 @@
       { start: '15:30', end: '16:00' }, { start: '16:00', end: '16:30' }
     ];
 
+    const ALL_ROLES = [
+      'Super Usuario',
+      'Administración / Caja',
+      'Secretaría',
+      'Seguimiento Docente',
+      'Docente',
+      'Encargado/a Homeschooling',
+      'Personal (Solo Comunicados)'
+    ];
+
+    // Módulos disponibles para permisos granulares
+    const MODULES_CATALOG = [
+      { id: 'inicio', label: 'Inicio', icon: 'home' },
+      { id: 'mensualidades', label: 'Mensualidades', icon: 'credit' },
+      { id: 'comunicados', label: 'Comunicados', icon: 'bell' },
+      { id: 'calendario', label: 'Calendario Académico', icon: 'calGrid' },
+      { id: 'tareas', label: 'Tareas', icon: 'book' },
+      { id: 'asistencia', label: 'Asistencia y Conducta', icon: 'clock' },
+      { id: 'seguimiento', label: 'Seguimiento Docente', icon: 'clipboard' },
+      { id: 'notas', label: 'Notas y Boletín', icon: 'award' },
+      { id: 'citas', label: 'Citas (Atención a Padres)', icon: 'calendar' },
+      { id: 'actas', label: 'Actas de Reunión', icon: 'fileText' },
+      { id: 'horarios', label: 'Horarios (PDF)', icon: 'pdf' },
+      { id: 'admin', label: 'Administración y Usuarios', icon: 'users' }
+    ];
+
+    // Matriz de permisos por defecto según rol
+    const ROLE_DEFAULTS = {
+      'Super Usuario': ['inicio','mensualidades','comunicados','calendario','tareas','asistencia','seguimiento','notas','citas','actas','horarios','admin'],
+      'Administración / Caja': ['inicio','comunicados','mensualidades'],
+      'Administrativo': ['inicio','comunicados','mensualidades'],
+      'Secretaría': ['inicio','comunicados','asistencia','horarios','citas','actas','admin'],
+      'Seguimiento Docente': ['inicio','calendario','seguimiento','notas','comunicados','actas'],
+      'Docente': ['inicio','calendario','tareas','notas','asistencia','horarios','citas','actas','comunicados'],
+      'Encargado/a Homeschooling': ['inicio','calendario','tareas','notas','asistencia','horarios','citas','actas','comunicados'],
+      'Encargado/a de Homeschooling': ['inicio','calendario','tareas','notas','asistencia','horarios','citas','actas','comunicados'],
+      'Personal (Solo Comunicados)': ['inicio','comunicados','calendario'],
+      'Padre de Familia': ['inicio','mensualidades','comunicados','calendario','tareas','notas','asistencia','horarios','citas','actas']
+    };
+
     const ICONS = {
       home: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>',
       calGrid: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><rect x="7" y="14" width="3" height="3"></rect></svg>',
@@ -245,7 +285,10 @@
       printer: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>',
       chevLeft: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>',
       chevRight: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>',
-      plus: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>'
+      plus: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>',
+      trash: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg>',
+      edit: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>',
+      shield: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>'
     };
 
     function getFallbackShieldSVG() {
@@ -259,12 +302,12 @@
     }
 
     function renderLogoHTML(sizeClass = 'w-12 h-12') {
-      return `<img src="logo-humboldt.png" alt="Colegio Alexander von Humboldt" class="${sizeClass} object-contain"
+      return `<img src="logo-humboldt.png" alt="Escudo Colegio Alexander von Humboldt" class="${sizeClass} object-contain"
         onerror="this.parentElement.innerHTML=getFallbackShieldSVG()" />`;
     }
 
     // =========================================================
-    // 2. ESTADO GLOBAL Y UTILIDADES
+    // 2. ESTADO GLOBAL Y GESTIÓN DE PERMISOS
     // =========================================================
     const nowDate = new Date();
     const STATE = {
@@ -277,16 +320,12 @@
       filterSection: 'Todas',
       filterCourse: 'Todos',
       filterParallel: 'Todos',
-      // Calendario Académico
       acadYear: nowDate.getFullYear(),
       acadMonth: nowDate.getMonth(),
-      // Calendario de Citas
       meetYear: nowDate.getFullYear(),
       meetMonth: nowDate.getMonth(),
       meetDate: nowDate.toISOString().slice(0, 10),
-      meetTeacherCI: '',
-      // Prefill para Acta desde Reunión
-      actaPrefill: null
+      meetTeacherCI: ''
     };
 
     function cleanCI(v) { return String(v || '').replace(/\D/g, ''); }
@@ -295,17 +334,60 @@
     }
     function pad2(n) { return String(n).padStart(2, '0'); }
     function toYMD(y, m, d) { return `${y}-${pad2(m + 1)}-${pad2(d)}`; }
+    function getStaffName(p) { return p?.nombre_completo || p?.nombre || 'Sin nombre'; }
+
+    // Permisos locales de respaldo si la columna 'permisos' no existe aún en Supabase
+    function getLocalPermsMap() {
+      try { return JSON.parse(localStorage.getItem(LOCAL_PERMS_KEY) || '{}'); } catch (e) { return {}; }
+    }
+    function saveLocalPerms(ci, mods) {
+      const map = getLocalPermsMap();
+      map[cleanCI(ci)] = mods;
+      localStorage.setItem(LOCAL_PERMS_KEY, JSON.stringify(map));
+    }
+    function resolveUserModules(userRow, role) {
+      if (role === 'Super Usuario') return ROLE_DEFAULTS['Super Usuario'];
+      // 1. Desde columna permisos de Supabase si existe
+      if (userRow && userRow.permisos) {
+        try {
+          const parsed = typeof userRow.permisos === 'string' ? JSON.parse(userRow.permisos) : userRow.permisos;
+          if (Array.isArray(parsed) && parsed.length > 0) return Array.from(new Set(['inicio', ...parsed]));
+        } catch (e) {}
+      }
+      // 2. Desde respaldo localStorage
+      if (userRow && userRow.ci) {
+        const local = getLocalPermsMap()[cleanCI(userRow.ci)];
+        if (Array.isArray(local) && local.length > 0) return Array.from(new Set(['inicio', ...local]));
+      }
+      // 3. Por defecto según rol
+      return ROLE_DEFAULTS[role] || ['inicio', 'comunicados'];
+    }
 
     function isStaff() { return STATE.user && STATE.user.type === 'staff'; }
-    function isAdminOrSec() { return isStaff() && ['Super Usuario', 'Secretaría', 'Administrativo'].includes(STATE.user.role); }
-    function canEditAcademic() {
-      return isStaff() && ['Super Usuario', 'Docente', 'Encargado/a de Homeschooling', 'Encargado/a Homeschooling', 'Seguimiento Docente'].includes(STATE.user.role);
+    function isSuperUser() { return isStaff() && STATE.user.role === 'Super Usuario'; }
+    function isReadOnlyStaff() { return isStaff() && STATE.user.role === 'Personal (Solo Comunicados)'; }
+    function hasModule(modId) { return STATE.user && Array.isArray(STATE.user.modules) && STATE.user.modules.includes(modId); }
+
+    function canManageTuition() {
+      return isStaff() && ['Super Usuario', 'Administración / Caja', 'Administrativo'].includes(STATE.user.role);
     }
-    function canSeeSeguimiento() {
-      return isStaff() && ['Super Usuario', 'Seguimiento Docente', 'Docente', 'Encargado/a de Homeschooling', 'Encargado/a Homeschooling'].includes(STATE.user.role);
+    function canPublishComunicado() {
+      return isStaff() && ['Super Usuario', 'Secretaría', 'Seguimiento Docente', 'Docente', 'Encargado/a Homeschooling', 'Encargado/a de Homeschooling'].includes(STATE.user.role);
+    }
+    function canEditAcademic() {
+      return isStaff() && ['Super Usuario', 'Docente', 'Encargado/a Homeschooling', 'Encargado/a de Homeschooling', 'Seguimiento Docente'].includes(STATE.user.role);
+    }
+    function canEditAttendance() {
+      return isStaff() && ['Super Usuario', 'Secretaría', 'Docente', 'Encargado/a Homeschooling', 'Encargado/a de Homeschooling'].includes(STATE.user.role);
     }
     function canEditSeguimiento() {
       return isStaff() && ['Super Usuario', 'Seguimiento Docente'].includes(STATE.user.role);
+    }
+    function canUploadHorarios() {
+      return isStaff() && ['Super Usuario', 'Secretaría', 'Docente', 'Encargado/a Homeschooling', 'Encargado/a de Homeschooling'].includes(STATE.user.role);
+    }
+    function canManageFamilies() {
+      return isStaff() && ['Super Usuario', 'Secretaría'].includes(STATE.user.role);
     }
 
     let toastTimer = null;
@@ -320,7 +402,7 @@
     function showErrorBanner(err, context = '') {
       const msg = err?.message || String(err);
       showToast(`Error (${context}): ${msg}`);
-      return `<div class="p-4 rounded-md bg-[#FDF2F2] border border-[#B31B1B]/30 text-xs text-[#B31B1B]">
+      return `<div class="p-4 rounded-lg bg-[#FDF2F2] border border-[#B31B1B]/30 text-xs text-[#B31B1B]">
         <strong>Error al consultar Supabase (${esc(context)}):</strong> ${esc(msg)}
       </div>`;
     }
@@ -337,6 +419,18 @@
     function closeModal() {
       const m = document.getElementById('modal-overlay');
       m.classList.add('hidden'); m.classList.remove('flex');
+    }
+    function openConfirmModal(title, message, confirmLabel, onConfirm) {
+      window.__confirmAction = onConfirm;
+      openModal(`
+        <div class="space-y-4">
+          <h3 class="text-base font-bold text-[#1F2937]">${esc(title)}</h3>
+          <p class="text-xs text-[#4B5563] leading-relaxed">${esc(message)}</p>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-lg border border-[#E5E7EB] text-xs font-semibold text-[#4B5563] hover:bg-[#F8F9FA]">Cancelar</button>
+            <button type="button" onclick="closeModal(); window.__confirmAction && window.__confirmAction();" class="px-4 py-2 rounded-lg bg-[#B31B1B] hover:bg-[#8F1515] text-white text-xs font-semibold">${esc(confirmLabel)}</button>
+          </div>
+        </div>`);
     }
     function toggleMobileSidebar(open) {
       const sbEl = document.getElementById('sidebar');
@@ -370,9 +464,15 @@
 
         if (staffRows && staffRows.length > 0) {
           const p = staffRows[0];
+          const role = p.rol || 'Personal (Solo Comunicados)';
           await initSession({
-            type: 'staff', ci: p.ci, name: p.nombre_completo, role: p.rol,
-            email: p.correo || '', phone: p.whatsapp || ''
+            type: 'staff',
+            ci: p.ci,
+            name: getStaffName(p),
+            role,
+            modules: resolveUserModules(p, role),
+            email: p.correo || '',
+            phone: p.whatsapp || ''
           });
           return;
         }
@@ -384,9 +484,11 @@
           const f = famRows[0];
           const isFather = cleanCI(f.ci_padre) === ci;
           await initSession({
-            type: 'parent', ci,
+            type: 'parent',
+            ci,
             name: isFather ? (f.nombre_padre || 'Padre de Familia') : (f.nombre_madre || 'Madre de Familia'),
             role: 'Padre de Familia',
+            modules: ROLE_DEFAULTS['Padre de Familia'],
             familiaId: f.id,
             phone: isFather ? (f.whatsapp_padre || f.whatsapp_madre || '') : (f.whatsapp_madre || f.whatsapp_padre || ''),
             email: isFather ? (f.correo_padre || f.correo_madre || '') : (f.correo_madre || f.correo_padre || '')
@@ -429,7 +531,7 @@
       if (STATE.user.type === 'parent') {
         const { data: est } = await sb.from('estudiantes').select('*').eq('familia_id', STATE.user.familiaId).order('nombre_completo');
         STATE.students = est || [];
-      } else if (STATE.user.role === 'Encargado/a de Homeschooling' || STATE.user.role === 'Encargado/a Homeschooling') {
+      } else if (STATE.user.role === 'Encargado/a Homeschooling' || STATE.user.role === 'Encargado/a de Homeschooling') {
         const { data: est } = await sb.from('estudiantes').select('*').eq('paralelo', 'Homeschooling').order('nombre_completo');
         STATE.students = est || [];
       } else {
@@ -451,7 +553,7 @@
     }
 
     // =========================================================
-    // 4. NAVEGACIÓN (12 MÓDULOS) Y BARRA CONTEXTUAL
+    // 4. NAVEGACIÓN POR ROL Y BARRA CONTEXTUAL
     // =========================================================
     function getFilteredStudents() {
       if (!isStaff()) return STATE.students;
@@ -474,31 +576,11 @@
         <span class="text-[11px] text-[#6B6B6B]">${esc(u.role)} • CI ${esc(u.ci)}</span>
       `;
 
-      const navItems = [
-        { id: 'inicio', label: 'Inicio', icon: ICONS.home },
-        { id: 'calendario', label: 'Calendario Académico', icon: ICONS.calGrid },
-        { id: 'tareas', label: 'Tareas', icon: ICONS.book },
-        { id: 'comunicados', label: 'Comunicados', icon: ICONS.bell },
-        { id: 'asistencia', label: 'Asistencia y Conducta', icon: ICONS.clock }
-      ];
-      if (canSeeSeguimiento()) {
-        navItems.push({ id: 'seguimiento', label: 'Seguimiento Docente', icon: ICONS.clipboard });
-      }
-      navItems.push(
-        { id: 'notas', label: 'Notas y Boletín', icon: ICONS.award },
-        { id: 'mensualidades', label: 'Mensualidades', icon: ICONS.credit },
-        { id: 'citas', label: 'Calendario de Citas', icon: ICONS.calendar },
-        { id: 'actas', label: 'Actas de Reunión', icon: ICONS.fileText },
-        { id: 'horarios', label: 'Horarios de Clases (PDF)', icon: ICONS.pdf }
-      );
-      if (isAdminOrSec()) {
-        navItems.push({ id: 'admin', label: 'Administración y Excel', icon: ICONS.users });
-      }
-
-      document.getElementById('sidebar-nav').innerHTML = navItems.map(it => `
+      const visibleNav = MODULES_CATALOG.filter(m => hasModule(m.id));
+      document.getElementById('sidebar-nav').innerHTML = visibleNav.map(it => `
         <button type="button" data-tab="${it.id}" onclick="navigate('${it.id}')"
-          class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-md text-xs font-medium text-[#6B6B6B] hover:bg-[#F4F5F7] hover:text-[#1F2937] transition-colors text-left">
-          ${it.icon}<span class="truncate">${it.label}</span>
+          class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-[#4B5563] hover:bg-[#F8F9FA] hover:text-[#1F2937] transition-colors text-left">
+          ${ICONS[it.icon] || ICONS.home}<span class="truncate">${it.label}</span>
         </button>
       `).join('');
 
@@ -507,16 +589,21 @@
 
     function renderContextBar() {
       const bar = document.getElementById('context-bar');
+      if (isReadOnlyStaff()) {
+        bar.innerHTML = `<div class="text-[11px] text-[#6B6B6B]">Modo consulta institucional — <strong class="text-[#1F2937]">${esc(STATE.user.role)}</strong></div>`;
+        return;
+      }
+
       if (!isStaff()) {
         const list = STATE.students;
         bar.innerHTML = `
           <div class="flex items-center gap-2 overflow-x-auto">
-            <span class="text-[11px] font-semibold uppercase text-[#6B6B6B] shrink-0">Estudiante:</span>
+            <span class="text-[11px] font-semibold uppercase text-[#6B6B6B] shrink-0">Hijo / Estudiante:</span>
             ${list.length === 0
               ? '<span class="text-xs text-[#B31B1B]">No hay estudiantes vinculados a esta familia.</span>'
               : list.map(s => {
                   const active = String(s.id) === String(STATE.selectedStudentId);
-                  return `<button type="button" onclick="selectStudent(${s.id})" class="shrink-0 px-3 py-1 rounded-md border text-xs transition-colors ${active ? 'bg-[#B31B1B] text-white border-[#B31B1B] font-semibold' : 'bg-white text-[#1F2937] border-[#E5E7EB] hover:border-[#B31B1B]'}">${esc(s.nombre_completo)} (${esc(s.curso)} - ${esc(s.paralelo)})</button>`;
+                  return `<button type="button" onclick="selectStudent(${s.id})" class="shrink-0 px-3 py-1 rounded-lg border text-xs transition-colors ${active ? 'bg-[#B31B1B] text-white border-[#B31B1B] font-semibold' : 'bg-white text-[#1F2937] border-[#E5E7EB] hover:border-[#B31B1B]'}">${esc(s.nombre_completo)} (${esc(s.curso)} - ${esc(s.paralelo)})</button>`;
                 }).join('')
             }
           </div>`;
@@ -529,19 +616,19 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-2">
               <span class="text-[11px] font-semibold uppercase text-[#6B6B6B]">Filtros:</span>
-              <select onchange="STATE.filterSection=this.value;renderContextBar();renderTab()" class="bg-white border border-[#E5E7EB] rounded px-2 py-1 text-xs text-[#1F2937]">
+              <select onchange="STATE.filterSection=this.value;renderContextBar();renderTab()" class="bg-white border border-[#E5E7EB] rounded-md px-2 py-1 text-xs text-[#1F2937]">
                 <option value="Todas" ${STATE.filterSection==='Todas'?'selected':''}>Nivel: Todos</option>
                 ${SECTIONS.map(s => `<option ${STATE.filterSection===s?'selected':''}>${s}</option>`).join('')}
               </select>
-              <select onchange="STATE.filterCourse=this.value;renderContextBar();renderTab()" class="bg-white border border-[#E5E7EB] rounded px-2 py-1 text-xs text-[#1F2937]">
+              <select onchange="STATE.filterCourse=this.value;renderContextBar();renderTab()" class="bg-white border border-[#E5E7EB] rounded-md px-2 py-1 text-xs text-[#1F2937]">
                 <option value="Todos" ${STATE.filterCourse==='Todos'?'selected':''}>Curso: Todos</option>
                 ${COURSES.map(c => `<option ${STATE.filterCourse===c?'selected':''}>${c}</option>`).join('')}
               </select>
-              <select onchange="STATE.filterParallel=this.value;renderContextBar();renderTab()" class="bg-white border border-[#E5E7EB] rounded px-2 py-1 text-xs text-[#1F2937]">
+              <select onchange="STATE.filterParallel=this.value;renderContextBar();renderTab()" class="bg-white border border-[#E5E7EB] rounded-md px-2 py-1 text-xs text-[#1F2937]">
                 <option value="Todos" ${STATE.filterParallel==='Todos'?'selected':''}>Paralelo / Mod.: Todos</option>
                 ${PARALLELS.map(p => `<option ${STATE.filterParallel===p?'selected':''}>${p}</option>`).join('')}
               </select>
-              <select onchange="selectStudent(this.value)" class="bg-white border border-[#E5E7EB] rounded px-2 py-1 text-xs text-[#1F2937] max-w-[260px]">
+              <select onchange="selectStudent(this.value)" class="bg-white border border-[#E5E7EB] rounded-md px-2 py-1 text-xs text-[#1F2937] max-w-[260px]">
                 ${list.length === 0 ? '<option value="">Sin estudiantes</option>' : list.map(s => `<option value="${s.id}" ${String(STATE.selectedStudentId)===String(s.id)?'selected':''}>${esc(s.nombre_completo)} — ${esc(s.curso)} (${esc(s.paralelo)})</option>`).join('')}
               </select>
             </div>
@@ -557,6 +644,10 @@
     }
 
     function navigate(tab) {
+      if (!hasModule(tab)) {
+        showToast('No tiene permisos para acceder a este módulo.');
+        tab = 'inicio';
+      }
       STATE.tab = tab;
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
       toggleMobileSidebar(false);
@@ -569,13 +660,13 @@
       try {
         switch (STATE.tab) {
           case 'inicio': await renderInicio(main); break;
+          case 'mensualidades': await renderMensualidades(main); break;
           case 'calendario': await renderCalendarioAcademico(main); break;
           case 'tareas': await renderTareas(main); break;
           case 'comunicados': await renderComunicados(main); break;
           case 'asistencia': await renderAsistencia(main); break;
           case 'seguimiento': await renderSeguimientoDocente(main); break;
           case 'notas': await renderNotas(main); break;
-          case 'mensualidades': await renderMensualidades(main); break;
           case 'citas': await renderCalendarioCitas(main); break;
           case 'actas': await renderActas(main); break;
           case 'horarios': await renderHorarios(main); break;
@@ -587,14 +678,157 @@
     }
 
     // =========================================================
-    // 5. MÓDULO 1: INICIO
+    // 5. CÁLCULO DEFENSIVO DE MENSUALIDADES
+    // =========================================================
+    function computeTuitionSummary(rows) {
+      const byMonth = {};
+      (rows || []).forEach(r => { byMonth[r.mes] = r; });
+      let pendingCount = 0;
+      let totalDebt = 0;
+      let paidCount = 0;
+
+      MONTHS_TUITION.forEach(mes => {
+        const r = byMonth[mes];
+        if (!r) {
+          pendingCount++;
+        } else {
+          const estado = r.estado || 'Pendiente';
+          const montoTotal = Number(r.monto_total ?? r.monto_bs ?? 0);
+          const montoPagado = estado === 'Pagado' ? montoTotal : Number(r.monto_pagado ?? 0);
+          const saldo = Math.max(0, montoTotal - montoPagado);
+          if (estado === 'Pagado') {
+            paidCount++;
+          } else {
+            pendingCount++;
+            totalDebt += (estado === 'Pago parcial' || estado === 'Parcial') ? saldo : montoTotal;
+          }
+        }
+      });
+      return { byMonth, pendingCount, paidCount, totalDebt };
+    }
+
+    // =========================================================
+    // 6. MÓDULO 1: INICIO (ADAPTADO AL ROL)
     // =========================================================
     async function renderInicio(main) {
-      const st = getActiveStudent();
       const today = new Date().toISOString().slice(0, 10);
 
+      // VISTA ULTRA AMIGABLE PARA PADRES DE FAMILIA
+      if (!isStaff()) {
+        const estIds = STATE.students.map(s => s.id);
+        const [mensRes, comRes, lectRes, tareasRes, reuRes] = await Promise.all([
+          estIds.length ? sb.from('mensualidades').select('*').in('estudiante_id', estIds).eq('gestion', 2026) : Promise.resolve({ data: [] }),
+          sb.from('comunicados').select('*').order('fecha_publicacion', { ascending: false }).limit(6),
+          sb.from('comunicados_lecturas').select('comunicado_id').eq('ci_lector', STATE.user.ci),
+          sb.from('tareas').select('*').gte('fecha', today).order('fecha').limit(5),
+          sb.from('reuniones').select('*').eq('familia_id', STATE.user.familiaId).gte('fecha', today).neq('estado', 'Cancelada').order('fecha').order('hora_inicio').limit(2)
+        ]);
+
+        const readIds = new Set((lectRes.data || []).map(l => l.comunicado_id));
+        const unreadCount = (comRes.data || []).filter(c => !readIds.has(c.id)).length;
+        const staffMap = {};
+        STATE.staff.forEach(s => { staffMap[s.ci] = getStaffName(s); });
+
+        // Tarjetas de mensualidades por cada hijo
+        const tuitionCards = STATE.students.map(s => {
+          const rows = (mensRes.data || []).filter(m => m.estudiante_id === s.id);
+          const sum = computeTuitionSummary(rows);
+          const isUpToDate = sum.pendingCount === 0;
+          return `
+            <div class="p-4 rounded-lg border ${isUpToDate ? 'bg-emerald-50/70 border-emerald-200' : 'bg-[#FDF2F2] border-[#B31B1B]/25'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <p class="text-xs font-bold text-[#1F2937]">${esc(s.nombre_completo)} <span class="font-normal text-[#6B6B6B]">(${esc(s.curso)} - ${esc(s.paralelo)})</span></p>
+                ${isUpToDate
+                  ? `<p class="text-sm font-bold text-emerald-700 mt-1">Mensualidades al día</p>`
+                  : `<p class="text-sm font-bold text-[#B31B1B] mt-1">${sum.pendingCount} mensualidad(es) pendiente(s) ${sum.totalDebt > 0 ? `— Total adeudado: Bs. ${sum.totalDebt.toFixed(2)}` : ''}</p>`
+                }
+              </div>
+              <button type="button" onclick="selectStudent(${s.id}); navigate('mensualidades')"
+                class="shrink-0 px-3.5 py-2 rounded-lg text-xs font-semibold ${isUpToDate ? 'bg-white border border-emerald-300 text-emerald-800 hover:bg-emerald-100' : 'bg-[#B31B1B] hover:bg-[#8F1515] text-white'}">
+                Ver detalle
+              </button>
+            </div>`;
+        }).join('');
+
+        const nextMeet = (reuRes.data || [])[0];
+
+        main.innerHTML = `
+          <div class="space-y-5">
+            <div class="card p-5">
+              <h2 class="text-base font-bold text-[#1F2937]">Bienvenido/a, ${esc(STATE.user.name)}</h2>
+              <p class="text-xs text-[#6B6B6B] mt-0.5">Resumen familiar de la Gestión Escolar 2026.</p>
+            </div>
+
+            <!-- 1. Tarjeta principal: Estado de Mensualidades por hijo -->
+            <div class="card p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-bold text-[#1F2937] flex items-center gap-2">${ICONS.credit}<span>Estado de Mensualidades</span></h3>
+                <button type="button" onclick="navigate('mensualidades')" class="text-xs font-semibold text-[#B31B1B] hover:underline">Ir a Mensualidades</button>
+              </div>
+              ${STATE.students.length === 0 ? '<p class="text-xs text-[#6B6B6B]">Sin estudiantes vinculados.</p>' : tuitionCards}
+            </div>
+
+            <!-- 2, 3, 4: Comunicados, Exámenes/Tareas, Próxima Cita -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+              <div class="card p-5 space-y-3">
+                <div class="flex items-center justify-between">
+                  <h3 class="text-sm font-bold text-[#1F2937] flex items-center gap-2">
+                    ${ICONS.bell}<span>Comunicados Recientes</span>
+                    ${unreadCount > 0 ? `<span class="px-2 py-0.5 rounded-full bg-[#B31B1B] text-white text-[10px] font-bold">${unreadCount} nuevo(s)</span>` : ''}
+                  </h3>
+                  <button type="button" onclick="navigate('comunicados')" class="text-xs font-semibold text-[#B31B1B] hover:underline">Ver todos</button>
+                </div>
+                ${(comRes.data || []).slice(0, 3).length === 0 ? '<p class="text-xs text-[#6B6B6B]">Sin comunicados recientes.</p>' : (comRes.data || []).slice(0, 3).map(c => `
+                  <div onclick="navigate('comunicados')" class="p-3 rounded-lg bg-[#F8F9FA] border border-[#E5E7EB] hover:border-[#B31B1B] cursor-pointer text-xs">
+                    <div class="flex justify-between text-[11px] text-[#6B6B6B]">
+                      <span class="font-semibold text-[#B31B1B]">${esc(c.tipo)}</span>
+                      <span>${esc((c.fecha_publicacion || '').slice(0, 10))}</span>
+                    </div>
+                    <p class="font-semibold text-[#1F2937] mt-1">${esc(c.titulo)}</p>
+                  </div>`).join('')}
+              </div>
+
+              <div class="card p-5 space-y-3">
+                <div class="flex items-center justify-between">
+                  <h3 class="text-sm font-bold text-[#1F2937] flex items-center gap-2">${ICONS.calGrid}<span>Próximos Exámenes y Tareas</span></h3>
+                  <button type="button" onclick="navigate('calendario')" class="text-xs font-semibold text-[#B31B1B] hover:underline">Calendario</button>
+                </div>
+                ${(tareasRes.data || []).slice(0, 3).length === 0 ? '<p class="text-xs text-[#6B6B6B]">Sin exámenes o tareas próximas.</p>' : (tareasRes.data || []).slice(0, 3).map(t => `
+                  <div class="p-3 rounded-lg bg-[#F8F9FA] border border-[#E5E7EB] text-xs">
+                    <div class="flex justify-between text-[11px]">
+                      <span class="font-semibold ${t.tipo==='Examen'||t.tipo==='Evaluación'?'text-[#B31B1B]':'text-[#1F2937]'}">${esc(t.tipo)} • ${esc(t.materia)}</span>
+                      <span class="text-[#6B6B6B]">${esc(t.fecha)}</span>
+                    </div>
+                    <p class="font-semibold text-[#1F2937] mt-1">${esc(t.titulo)}</p>
+                  </div>`).join('')}
+              </div>
+
+              <div class="card p-5 space-y-3 flex flex-col justify-between">
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between">
+                    <h3 class="text-sm font-bold text-[#1F2937] flex items-center gap-2">${ICONS.calendar}<span>Próxima Cita Agendada</span></h3>
+                    <button type="button" onclick="navigate('citas')" class="text-xs font-semibold text-[#B31B1B] hover:underline">Agendar</button>
+                  </div>
+                  ${nextMeet ? `
+                    <div class="p-3.5 rounded-lg bg-[#F8F9FA] border border-[#E5E7EB] text-xs space-y-1">
+                      <p class="font-bold text-[#1F2937]">${esc(nextMeet.fecha)} | ${esc((nextMeet.hora_inicio||'').slice(0,5))} - ${esc((nextMeet.hora_fin||'').slice(0,5))}</p>
+                      <p class="text-[#4B5563]">Docente: <strong>${esc(staffMap[nextMeet.docente_ci] || nextMeet.docente_ci)}</strong></p>
+                      <p class="text-[#6B6B6B]">${esc(nextMeet.motivo || '')}</p>
+                      <span class="inline-block mt-1 px-2 py-0.5 rounded bg-white border border-[#E5E7EB] text-[11px] font-semibold">${esc(nextMeet.estado)}</span>
+                    </div>` : '<p class="text-xs text-[#6B6B6B]">No tiene citas agendadas próximamente.</p>'}
+                </div>
+                <button type="button" onclick="navigate('citas')" class="w-full mt-2 py-2 rounded-lg border border-[#B31B1B] text-[#B31B1B] hover:bg-[#FDF2F2] text-xs font-semibold transition-colors">
+                  Ver disponibilidad y agendar cita
+                </button>
+              </div>
+            </div>
+          </div>`;
+        return;
+      }
+
+      // VISTA INICIO PARA PERSONAL / ADMINISTRATIVOS / SUPER USUARIO
       const [tareasRes, comRes, reuRes] = await Promise.all([
-        sb.from('tareas').select('*').gte('fecha', today).order('fecha').limit(5),
+        sb.from('tareas').select('*').gte('fecha', today).order('fecha').limit(4),
         sb.from('comunicados').select('*').order('fecha_publicacion', { ascending: false }).limit(4),
         sb.from('reuniones').select('*').gte('fecha', today).neq('estado', 'Cancelada').order('fecha').order('hora_inicio').limit(4)
       ]);
@@ -604,60 +838,42 @@
           <div class="card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <h2 class="text-base font-bold text-[#1F2937]">Bienvenido/a, ${esc(STATE.user.name)}</h2>
-              <p class="text-xs text-[#6B6B6B] mt-0.5">
-                Perfil: <strong class="text-[#1F2937]">${esc(STATE.user.role)}</strong>
-                ${st ? ` | Estudiante: <strong class="text-[#1F2937]">${esc(st.nombre_completo)}</strong> (${esc(st.curso)} - ${esc(st.paralelo)})` : ''}
-              </p>
+              <p class="text-xs text-[#6B6B6B] mt-0.5">Perfil activo: <strong class="text-[#1F2937]">${esc(STATE.user.role)}</strong></p>
             </div>
             <div class="flex flex-wrap gap-2">
-              <button type="button" onclick="navigate('calendario')" class="px-3.5 py-2 rounded-md border border-[#E5E7EB] bg-white hover:border-[#B31B1B] text-xs font-semibold text-[#1F2937]">Calendario Académico</button>
-              <button type="button" onclick="navigate('citas')" class="px-3.5 py-2 rounded-md bg-[#B31B1B] hover:bg-[#8E1515] text-white text-xs font-semibold">Agendar Cita</button>
+              ${hasModule('comunicados') ? `<button type="button" onclick="navigate('comunicados')" class="px-3.5 py-2 rounded-lg border border-[#E5E7EB] bg-white hover:border-[#B31B1B] text-xs font-semibold text-[#1F2937]">Comunicados</button>` : ''}
+              ${hasModule('mensualidades') ? `<button type="button" onclick="navigate('mensualidades')" class="px-3.5 py-2 rounded-lg border border-[#E5E7EB] bg-white hover:border-[#B31B1B] text-xs font-semibold text-[#1F2937]">Mensualidades</button>` : ''}
+              ${hasModule('calendario') ? `<button type="button" onclick="navigate('calendario')" class="px-3.5 py-2 rounded-lg bg-[#B31B1B] hover:bg-[#8F1515] text-white text-xs font-semibold">Calendario Académico</button>` : ''}
             </div>
           </div>
 
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <div onclick="navigate('calendario')" class="card p-4 cursor-pointer hover:border-[#B31B1B] transition-colors">
-              <span class="text-[11px] font-semibold uppercase text-[#6B6B6B]">Próximas Actividades / Exámenes</span>
-              <p class="text-2xl font-bold text-[#B31B1B] mt-1">${(tareasRes.data || []).length}</p>
+            <div class="card p-4">
+              <span class="text-[11px] font-semibold uppercase text-[#6B6B6B]">Estudiantes Activos</span>
+              <p class="text-2xl font-bold text-[#1F2937] mt-1">${STATE.students.length}</p>
             </div>
-            <div onclick="navigate('comunicados')" class="card p-4 cursor-pointer hover:border-[#B31B1B] transition-colors">
+            <div class="card p-4">
+              <span class="text-[11px] font-semibold uppercase text-[#6B6B6B]">Personal Registrado</span>
+              <p class="text-2xl font-bold text-[#1F2937] mt-1">${STATE.staff.length}</p>
+            </div>
+            <div class="card p-4">
               <span class="text-[11px] font-semibold uppercase text-[#6B6B6B]">Comunicados Recientes</span>
-              <p class="text-2xl font-bold text-[#1F2937] mt-1">${(comRes.data || []).length}</p>
+              <p class="text-2xl font-bold text-[#B31B1B] mt-1">${(comRes.data || []).length}</p>
             </div>
-            <div onclick="navigate('citas')" class="card p-4 cursor-pointer hover:border-[#B31B1B] transition-colors">
+            <div class="card p-4">
               <span class="text-[11px] font-semibold uppercase text-[#6B6B6B]">Próximas Citas</span>
               <p class="text-2xl font-bold text-[#1F2937] mt-1">${(reuRes.data || []).length}</p>
             </div>
-            <div onclick="navigate('${isAdminOrSec() ? 'admin' : 'notas'}')" class="card p-4 cursor-pointer hover:border-[#B31B1B] transition-colors">
-              <span class="text-[11px] font-semibold uppercase text-[#6B6B6B]">${isStaff() ? 'Estudiantes Activos' : 'Hijos Vinculados'}</span>
-              <p class="text-2xl font-bold text-[#1F2937] mt-1">${STATE.students.length}</p>
-            </div>
           </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <div class="card p-5 space-y-3">
               <div class="flex justify-between items-center">
-                <h3 class="text-sm font-bold text-[#1F2937]">Próximos Exámenes y Actividades</h3>
-                <button type="button" onclick="navigate('calendario')" class="text-xs font-semibold text-[#B31B1B] hover:underline">Ver calendario</button>
+                <h3 class="text-sm font-bold text-[#1F2937]">Comunicados Institucionales</h3>
+                ${hasModule('comunicados') ? `<button type="button" onclick="navigate('comunicados')" class="text-xs font-semibold text-[#B31B1B] hover:underline">Ver todos</button>` : ''}
               </div>
-              ${(tareasRes.data || []).length === 0 ? '<p class="text-xs text-[#6B6B6B]">Sin actividades próximas.</p>' : (tareasRes.data || []).map(t => `
-                <div class="p-3 rounded-md bg-[#F4F5F7] border border-[#E5E7EB] text-xs">
-                  <div class="flex justify-between text-[11px]">
-                    <span class="font-semibold ${t.tipo==='Examen'||t.tipo==='Evaluación'?'text-[#B31B1B]':'text-[#1F2937]'}">${esc(t.tipo)} • ${esc(t.materia)}</span>
-                    <span class="text-[#6B6B6B]">${esc(t.fecha)}</span>
-                  </div>
-                  <p class="font-semibold text-[#1F2937] mt-1">${esc(t.titulo)}</p>
-                  <p class="text-[11px] text-[#6B6B6B]">${esc(t.curso)} (${esc(t.paralelo)})</p>
-                </div>`).join('')}
-            </div>
-
-            <div class="card p-5 space-y-3">
-              <div class="flex justify-between items-center">
-                <h3 class="text-sm font-bold text-[#1F2937]">Comunicados Recientes</h3>
-                <button type="button" onclick="navigate('comunicados')" class="text-xs font-semibold text-[#B31B1B] hover:underline">Ver todos</button>
-              </div>
-              ${(comRes.data || []).length === 0 ? '<p class="text-xs text-[#6B6B6B]">No hay comunicados publicados.</p>' : (comRes.data || []).map(c => `
-                <div class="p-3 rounded-md bg-[#F4F5F7] border border-[#E5E7EB] text-xs">
+              ${(comRes.data || []).length === 0 ? '<p class="text-xs text-[#6B6B6B]">Sin comunicados publicados.</p>' : (comRes.data || []).map(c => `
+                <div class="p-3 rounded-lg bg-[#F8F9FA] border border-[#E5E7EB] text-xs">
                   <div class="flex justify-between text-[11px] text-[#6B6B6B]">
                     <span class="font-semibold text-[#B31B1B]">${esc(c.tipo)} — ${esc(c.seccion)}</span>
                     <span>${esc((c.fecha_publicacion || '').slice(0,10))}</span>
@@ -668,16 +884,16 @@
 
             <div class="card p-5 space-y-3">
               <div class="flex justify-between items-center">
-                <h3 class="text-sm font-bold text-[#1F2937]">Próximas Citas con Padres</h3>
-                <button type="button" onclick="navigate('citas')" class="text-xs font-semibold text-[#B31B1B] hover:underline">Ver agenda</button>
+                <h3 class="text-sm font-bold text-[#1F2937]">Próximas Actividades y Exámenes</h3>
+                ${hasModule('calendario') ? `<button type="button" onclick="navigate('calendario')" class="text-xs font-semibold text-[#B31B1B] hover:underline">Abrir calendario</button>` : ''}
               </div>
-              ${(reuRes.data || []).length === 0 ? '<p class="text-xs text-[#6B6B6B]">No hay citas programadas.</p>' : (reuRes.data || []).map(r => `
-                <div class="p-3 rounded-md bg-[#F4F5F7] border border-[#E5E7EB] text-xs flex justify-between items-center gap-2">
-                  <div class="min-w-0">
-                    <p class="font-semibold text-[#1F2937]">${esc(r.fecha)} | ${esc(r.hora_inicio?.slice(0,5))}</p>
-                    <p class="text-[#6B6B6B] truncate">${esc(r.motivo || 'Atención a padres')}</p>
+              ${(tareasRes.data || []).length === 0 ? '<p class="text-xs text-[#6B6B6B]">Sin actividades próximas.</p>' : (tareasRes.data || []).map(t => `
+                <div class="p-3 rounded-lg bg-[#F8F9FA] border border-[#E5E7EB] text-xs">
+                  <div class="flex justify-between text-[11px]">
+                    <span class="font-semibold text-[#B31B1B]">${esc(t.tipo)} • ${esc(t.materia)}</span>
+                    <span class="text-[#6B6B6B]">${esc(t.fecha)}</span>
                   </div>
-                  <span class="shrink-0 px-2 py-0.5 rounded text-[11px] font-semibold bg-white border border-[#E5E7EB]">${esc(r.estado)}</span>
+                  <p class="font-semibold text-[#1F2937] mt-1">${esc(t.titulo)} (${esc(t.curso)})</p>
                 </div>`).join('')}
             </div>
           </div>
@@ -685,12 +901,253 @@
     }
 
     // =========================================================
-    // 6. MÓDULO 2: CALENDARIO ACADÉMICO (ACTIVIDADES Y EXÁMENES)
+    // 7. MÓDULO 2: MENSUALIDADES (DEUDAS, EXCEL Y COMPROBANTES)
+    // =========================================================
+    async function renderMensualidades(main) {
+      const st = getActiveStudent();
+      if (!st) {
+        main.innerHTML = '<div class="card p-6 text-xs text-[#6B6B6B]">Seleccione un estudiante para consultar el estado de mensualidades.</div>';
+        return;
+      }
+
+      const { data, error } = await sb.from('mensualidades').select('*').eq('estudiante_id', st.id).eq('gestion', 2026);
+      if (error) throw error;
+
+      const sum = computeTuitionSummary(data || []);
+      const isUpToDate = sum.pendingCount === 0;
+
+      main.innerHTML = `
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-bold text-[#1F2937]">Mensualidades — Gestión 2026</h2>
+              <p class="text-xs text-[#6B6B6B]">${esc(st.nombre_completo)} — ${esc(st.curso)} (${esc(st.paralelo)})</p>
+            </div>
+            ${canManageTuition() ? `
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="generateTenQuotas(${st.id})" class="px-3 py-2 rounded-lg border border-[#E5E7EB] bg-white hover:border-[#B31B1B] text-xs font-semibold text-[#1F2937]">Generar 10 cuotas 2026</button>
+                <button type="button" onclick="openTuitionImportModal()" class="px-3 py-2 rounded-lg border border-[#E5E7EB] bg-white hover:border-[#B31B1B] text-xs font-semibold text-[#1F2937]">Importar Excel Caja</button>
+                <button type="button" onclick="openTuitionModal()" class="inline-flex items-center gap-1.5 bg-[#B31B1B] hover:bg-[#8F1515] text-white text-xs font-semibold px-3.5 py-2 rounded-lg">${ICONS.plus}<span>Registrar / Actualizar Pago</span></button>
+              </div>` : ''}
+          </div>
+
+          <!-- Resumen grande y amigable -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="card p-4 ${isUpToDate ? 'border-emerald-300 bg-emerald-50/50' : 'border-[#B31B1B]/30 bg-[#FDF2F2]'}">
+              <span class="text-[11px] font-semibold uppercase ${isUpToDate ? 'text-emerald-700' : 'text-[#B31B1B]'}">Mensualidades Pendientes</span>
+              <p class="text-2xl font-bold ${isUpToDate ? 'text-emerald-700' : 'text-[#B31B1B]'} mt-1">${isUpToDate ? 'Al día (0)' : sum.pendingCount + ' cuota(s)'}</p>
+            </div>
+            <div class="card p-4">
+              <span class="text-[11px] font-semibold uppercase text-[#6B6B6B]">Total Adeudado (Bs.)</span>
+              <p class="text-2xl font-bold text-[#1F2937] mt-1">Bs. ${sum.totalDebt.toFixed(2)}</p>
+            </div>
+            <div class="card p-4">
+              <span class="text-[11px] font-semibold uppercase text-[#6B6B6B]">Cuotas Pagadas</span>
+              <p class="text-2xl font-bold text-emerald-700 mt-1">${sum.paidCount} / 10</p>
+            </div>
+          </div>
+
+          <!-- Tabla mes a mes -->
+          <div class="card overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead class="bg-[#F8F9FA] text-[#6B6B6B] uppercase text-[11px] font-semibold border-b border-[#E5E7EB]">
+                <tr>
+                  <th class="p-3">Mes</th>
+                  <th class="p-3">Estado</th>
+                  <th class="p-3">Monto Total</th>
+                  <th class="p-3">Pagado</th>
+                  <th class="p-3">Saldo Pendiente</th>
+                  <th class="p-3">Fecha Pago</th>
+                  <th class="p-3">Comprobante</th>
+                  ${canManageTuition() ? '<th class="p-3">Acción</th>' : ''}
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#E5E7EB]">
+                ${MONTHS_TUITION.map(mes => {
+                  const r = sum.byMonth[mes];
+                  const estado = r ? (r.estado || 'Pendiente') : 'Pendiente';
+                  const total = r ? Number(r.monto_total ?? r.monto_bs ?? 0) : 0;
+                  const pagado = estado === 'Pagado' ? total : Number(r?.monto_pagado ?? 0);
+                  const saldo = Math.max(0, total - pagado);
+                  const badgeCls = estado === 'Pagado'
+                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                    : (estado === 'Pago parcial' || estado === 'Parcial'
+                      ? 'bg-amber-50 text-amber-800 border-amber-200'
+                      : 'bg-[#FDF2F2] text-[#B31B1B] border-[#B31B1B]/30');
+                  return `<tr>
+                    <td class="p-3 font-semibold text-[#1F2937]">${mes}</td>
+                    <td class="p-3"><span class="px-2 py-0.5 rounded text-[11px] font-semibold border ${badgeCls}">${esc(estado)}</span></td>
+                    <td class="p-3">${total > 0 ? 'Bs. ' + total.toFixed(2) : '--'}</td>
+                    <td class="p-3 text-emerald-700 font-medium">${pagado > 0 ? 'Bs. ' + pagado.toFixed(2) : '--'}</td>
+                    <td class="p-3 font-semibold ${saldo > 0 ? 'text-[#B31B1B]' : 'text-[#6B6B6B]'}">${saldo > 0 ? 'Bs. ' + saldo.toFixed(2) : 'Bs. 0.00'}</td>
+                    <td class="p-3 text-[#6B6B6B]">${esc(r?.fecha_pago || '--')}</td>
+                    <td class="p-3">
+                      ${(estado === 'Pagado' || pagado > 0) ? `
+                        <button type="button" onclick="printReceipt('${esc(st.nombre_completo)}','${esc(st.curso)} (${esc(st.paralelo)})','${mes}','${total.toFixed(2)}','${pagado.toFixed(2)}','${esc(r?.fecha_pago || '')}','${esc(r?.nro_recibo || 'S/N')}')"
+                          class="inline-flex items-center gap-1 text-[#B31B1B] font-semibold hover:underline">${ICONS.printer}<span>${esc(r?.nro_recibo || 'Imprimir')}</span></button>` : '--'}
+                    </td>
+                    ${canManageTuition() ? `<td class="p-3"><button type="button" onclick="openTuitionModal('${mes}', '${estado}', '${total || ''}', '${pagado || ''}', '${esc(r?.fecha_pago || '')}', '${esc(r?.nro_recibo || '')}')" class="text-[#1F2937] hover:text-[#B31B1B] font-semibold underline">Editar</button></td>` : ''}
+                  </tr>`;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>`;
+    }
+
+    async function generateTenQuotas(estudianteId) {
+      openModal(`
+        <h3 class="text-base font-bold text-[#1F2937] mb-3">Generar las 10 Cuotas de la Gestión 2026</h3>
+        <form onsubmit="confirmGenerateQuotas(event, ${estudianteId})" class="space-y-3 text-xs">
+          <p class="text-[#6B6B6B]">Se crearán las cuotas de Febrero a Noviembre que aún no existan para este estudiante con estado <strong>Pendiente</strong>.</p>
+          <div>
+            <label class="block font-semibold text-[#1F2937] mb-1">Monto mensual estándar (Bs.)</label>
+            <input type="number" step="0.01" name="monto" required value="500" class="w-full border border-[#E5E7EB] rounded-lg px-3 py-2" />
+          </div>
+          <button type="submit" class="w-full bg-[#B31B1B] hover:bg-[#8F1515] text-white font-semibold py-2.5 rounded-lg">Generar cuotas</button>
+        </form>`);
+    }
+
+    async function confirmGenerateQuotas(e, estudianteId) {
+      e.preventDefault();
+      const monto = Number(new FormData(e.target).get('monto') || 0);
+      const { data: existing } = await sb.from('mensualidades').select('mes').eq('estudiante_id', estudianteId).eq('gestion', 2026);
+      const existingSet = new Set((existing || []).map(x => x.mes));
+      const toInsert = MONTHS_TUITION.filter(m => !existingSet.has(m)).map(mes => ({
+        estudiante_id: estudianteId, gestion: 2026, mes, monto_bs: monto, estado: 'Pendiente'
+      }));
+      if (toInsert.length > 0) {
+        const { error } = await sb.from('mensualidades').insert(toInsert);
+        if (error) { showErrorBanner(error, 'Generar cuotas'); return; }
+      }
+      closeModal(); showToast(`Se generaron ${toInsert.length} cuota(s) nuevas.`); renderTab();
+    }
+
+    function openTuitionModal(mes = 'Febrero', estado = 'Pagado', total = '', pagado = '', fecha = '', recibo = '') {
+      openModal(`
+        <h3 class="text-base font-bold text-[#1F2937] mb-3">Registrar / Actualizar Mensualidad</h3>
+        <form onsubmit="saveTuition(event)" class="space-y-3 text-xs">
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block font-semibold text-[#6B6B6B] mb-1">Mes</label>
+              <select name="mes" class="w-full border border-[#E5E7EB] rounded-lg px-3 py-2">${MONTHS_TUITION.map(m=>`<option ${m===mes?'selected':''}>${m}</option>`).join('')}</select>
+            </div>
+            <div>
+              <label class="block font-semibold text-[#6B6B6B] mb-1">Estado</label>
+              <select name="estado" class="w-full border border-[#E5E7EB] rounded-lg px-3 py-2">
+                <option ${estado==='Pagado'?'selected':''}>Pagado</option>
+                <option ${estado==='Pago parcial'||estado==='Parcial'?'selected':''}>Pago parcial</option>
+                <option ${estado==='Pendiente'?'selected':''}>Pendiente</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block font-semibold text-[#6B6B6B] mb-1">Monto Total (Bs.)</label>
+              <input type="number" step="0.01" name="monto_bs" required value="${esc(total)}" placeholder="Ej. 500" class="w-full border border-[#E5E7EB] rounded-lg px-3 py-2" />
+            </div>
+            <div>
+              <label class="block font-semibold text-[#6B6B6B] mb-1">Fecha de pago</label>
+              <input type="date" name="fecha_pago" value="${esc(fecha || new Date().toISOString().slice(0,10))}" class="w-full border border-[#E5E7EB] rounded-lg px-3 py-2" />
+            </div>
+          </div>
+          <input name="nro_recibo" value="${esc(recibo)}" placeholder="Nro. de recibo (ej. REC-2026-0102)" class="w-full border border-[#E5E7EB] rounded-lg px-3 py-2" />
+          <button type="submit" class="w-full bg-[#B31B1B] hover:bg-[#8F1515] text-white font-semibold py-2.5 rounded-lg">Guardar en Supabase</button>
+        </form>`);
+    }
+
+    async function saveTuition(e) {
+      e.preventDefault();
+      const st = getActiveStudent();
+      const fd = new FormData(e.target);
+      const { error } = await sb.from('mensualidades').upsert([{
+        estudiante_id: st.id,
+        gestion: 2026,
+        mes: fd.get('mes'),
+        monto_bs: Number(fd.get('monto_bs') || 0),
+        estado: fd.get('estado'),
+        fecha_pago: fd.get('estado') === 'Pendiente' ? null : (fd.get('fecha_pago') || null),
+        nro_recibo: fd.get('nro_recibo') || null
+      }], { onConflict: 'estudiante_id,gestion,mes' });
+      if (error) { showErrorBanner(error, 'Guardar mensualidad'); return; }
+      closeModal(); showToast('Mensualidad actualizada'); renderTab();
+    }
+
+    function openTuitionImportModal() {
+      openModal(`
+        <h3 class="text-base font-bold text-[#1F2937] mb-3">Importar Estado de Mensualidades (Excel / CSV)</h3>
+        <p class="text-xs text-[#6B6B6B] mb-3">Columnas admitidas: <strong>Estudiante</strong> (o <strong>CI_Padre</strong>), <strong>Mes</strong> (Febrero..Noviembre), <strong>Monto</strong>, <strong>Estado</strong> (Pagado/Pendiente/Pago parcial), <strong>Fecha_Pago</strong>, <strong>Recibo</strong>.</p>
+        <input type="file" accept=".xlsx,.xls,.csv" onchange="importTuitionExcel(this.files[0])" class="w-full text-xs border border-[#E5E7EB] rounded-lg p-2.5 bg-[#F8F9FA]" />`);
+    }
+
+    async function importTuitionExcel(file) {
+      if (!file) return;
+      showToast('Procesando Excel de mensualidades...');
+      try {
+        const buf = await file.arrayBuffer();
+        const wb = XLSX.read(buf, { type: 'array' });
+        const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: '' });
+        let ok = 0;
+        for (const r of rows) {
+          const estName = String(r.Estudiante || r.estudiante || '').trim().toLowerCase();
+          const ciP = cleanCI(r.CI_Padre || r.CI || '');
+          let st = STATE.students.find(s => s.nombre_completo.toLowerCase() === estName);
+          if (!st && ciP) {
+            const fam = Object.values(STATE.familiesMap).find(f => cleanCI(f.ci_padre) === ciP || cleanCI(f.ci_madre) === ciP);
+            if (fam) st = STATE.students.find(s => s.familia_id === fam.id);
+          }
+          const mes = String(r.Mes || r.mes || '').trim();
+          if (!st || !MONTHS_TUITION.includes(mes)) continue;
+
+          await sb.from('mensualidades').upsert([{
+            estudiante_id: st.id, gestion: 2026, mes,
+            monto_bs: Number(r.Monto || r.monto_bs || 0),
+            estado: r.Estado || r.estado || 'Pendiente',
+            fecha_pago: r.Fecha_Pago || r.fecha_pago || null,
+            nro_recibo: r.Recibo || r.nro_recibo || null
+          }], { onConflict: 'estudiante_id,gestion,mes' });
+          ok++;
+        }
+        closeModal(); showToast(`Se actualizaron ${ok} registro(s) de mensualidades.`); renderTab();
+      } catch (err) {
+        showErrorBanner(err, 'Importar mensualidades');
+      }
+    }
+
+    function printReceipt(studentName, courseInfo, mes, total, pagado, fecha, recibo) {
+      openModal(`
+        <div class="a4-sheet space-y-4">
+          <div class="flex items-center gap-3 pb-3 border-b-2 border-[#B31B1B]">
+            <div class="w-12 h-12 shrink-0 flex items-center justify-center">${renderLogoHTML('w-12 h-12')}</div>
+            <div>
+              <h3 class="text-sm font-bold text-[#1F2937] uppercase">Colegio Alexander von Humboldt</h3>
+              <p class="text-[11px] font-semibold text-[#B31B1B]">Comprobante Oficial de Mensualidad — ${recibo}</p>
+            </div>
+          </div>
+          <div class="text-xs space-y-2 bg-[#F8F9FA] p-4 rounded-lg border border-[#E5E7EB]">
+            <p><strong>Estudiante:</strong> ${studentName}</p>
+            <p><strong>Curso / Modalidad:</strong> ${courseInfo}</p>
+            <p><strong>Concepto:</strong> Mensualidad ${mes} — Gestión 2026</p>
+            <p><strong>Monto Total:</strong> Bs. ${total} | <strong>Monto Pagado:</strong> Bs. ${pagado}</p>
+            <p><strong>Fecha de pago:</strong> ${fecha || '--'}</p>
+          </div>
+          <div class="pt-8 flex justify-between text-[11px] text-[#6B6B6B]">
+            <div class="border-t border-[#4B5563] pt-1 w-44 text-center">Administración / Caja</div>
+            <div class="border-t border-[#4B5563] pt-1 w-44 text-center">Firma Padre / Madre / Tutor</div>
+          </div>
+          <div class="text-right no-print pt-2">
+            <button type="button" onclick="window.print()" class="bg-[#B31B1B] hover:bg-[#8F1515] text-white text-xs font-semibold px-4 py-2 rounded-lg">Imprimir comprobante</button>
+          </div>
+        </div>`);
+    }
+
+    // =========================================================
+    // 8. MÓDULO 3: CALENDARIO ACADÉMICO (ACTIVIDADES Y EXÁMENES)
     // =========================================================
     function getEventBadgeClass(tipo) {
       const t = String(tipo || '').toLowerCase();
       if (t.includes('examen') || t.includes('evaluaci')) return 'bg-[#FDF2F2] text-[#B31B1B] border-[#B31B1B]/30';
-      if (t.includes('actividad') || t.includes('planific')) return 'bg-slate-100 text-slate-800 border-slate-300';
+      if (t.includes('actividad')) return 'bg-slate-100 text-slate-800 border-slate-300';
       if (t.includes('tarea')) return 'bg-amber-50 text-amber-800 border-amber-300';
       return 'bg-gray-100 text-gray-700 border-gray-300';
     }
@@ -703,9 +1160,8 @@
 
       const st = getActiveStudent();
       let query = sb.from('tareas').select('*').gte('fecha', firstDayYMD).lte('fecha', lastDayYMD).order('fecha');
-      if (!isStaff() && st) {
-        query = query.eq('curso', st.curso);
-      } else if (isStaff()) {
+      if (!isStaff() && st) query = query.eq('curso', st.curso);
+      else if (isStaff() && !isReadOnlyStaff()) {
         if (STATE.filterSection !== 'Todas') query = query.eq('seccion', STATE.filterSection);
         if (STATE.filterCourse !== 'Todos') query = query.eq('curso', STATE.filterCourse);
         if (STATE.filterParallel !== 'Todos') query = query.eq('paralelo', STATE.filterParallel);
@@ -718,29 +1174,26 @@
         : (data || []);
 
       const eventsByDate = {};
-      events.forEach(ev => {
-        (eventsByDate[ev.fecha] = eventsByDate[ev.fecha] || []).push(ev);
-      });
+      events.forEach(ev => { (eventsByDate[ev.fecha] = eventsByDate[ev.fecha] || []).push(ev); });
 
-      // Día de la semana del 1ro (0=Lun .. 6=Dom)
       const firstWeekday = (new Date(y, m, 1).getDay() + 6) % 7;
       const todayYMD = new Date().toISOString().slice(0, 10);
 
       let cellsHTML = '';
       for (let i = 0; i < firstWeekday; i++) {
-        cellsHTML += `<div class="min-h-[96px] bg-[#F4F5F7]/60 border-b border-r border-[#E5E7EB] p-1.5"></div>`;
+        cellsHTML += `<div class="min-h-[92px] bg-[#F8F9FA]/70 border-b border-r border-[#E5E7EB] p-1.5"></div>`;
       }
       for (let day = 1; day <= daysInMonth; day++) {
         const ymd = toYMD(y, m, day);
         const dayEvents = eventsByDate[ymd] || [];
         const isToday = ymd === todayYMD;
         cellsHTML += `
-          <div class="min-h-[96px] bg-white border-b border-r border-[#E5E7EB] p-1.5 flex flex-col gap-1 ${canEditAcademic() ? 'hover:bg-[#F4F5F7]/50' : ''}">
+          <div class="min-h-[92px] bg-white border-b border-r border-[#E5E7EB] p-1.5 flex flex-col gap-1">
             <div class="flex items-center justify-between">
               <span class="text-[11px] font-semibold px-1.5 py-0.5 rounded ${isToday ? 'bg-[#B31B1B] text-white' : 'text-[#1F2937]'}">${day}</span>
-              ${canEditAcademic() ? `<button type="button" onclick="openAcademicEventModal('${ymd}')" title="Registrar actividad en ${ymd}" class="text-[#6B6B6B] hover:text-[#B31B1B] p-0.5 rounded">${ICONS.plus}</button>` : ''}
+              ${canEditAcademic() ? `<button type="button" onclick="openAcademicEventModal('${ymd}')" class="text-[#6B6B6B] hover:text-[#B31B1B] p-0.5 rounded">${ICONS.plus}</button>` : ''}
             </div>
-            <div class="space-y-1 overflow-y-auto max-h-[72px]">
+            <div class="space-y-1 overflow-y-auto max-h-[70px]">
               ${dayEvents.map(ev => `
                 <button type="button" onclick='openEventDetailModal(${JSON.stringify(ev).replace(/'/g, "&#39;")})'
                   class="w-full text-left px-1.5 py-0.5 rounded border text-[10px] font-medium truncate block ${getEventBadgeClass(ev.tipo)}">
@@ -755,34 +1208,24 @@
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 class="text-lg font-bold text-[#1F2937]">Calendario Académico (Actividades y Exámenes)</h2>
-              <p class="text-xs text-[#6B6B6B]">Programación mensual de exámenes, evaluaciones, tareas y actividades escolares.</p>
+              <p class="text-xs text-[#6B6B6B]">Programación mensual de exámenes, evaluaciones, tareas y actividades.</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
-              <div class="inline-flex items-center border border-[#E5E7EB] bg-white rounded-md">
-                <button type="button" onclick="changeAcadMonth(-1)" class="p-2 text-[#6B6B6B] hover:text-[#1F2937]" aria-label="Mes anterior">${ICONS.chevLeft}</button>
+              <div class="inline-flex items-center border border-[#E5E7EB] bg-white rounded-lg">
+                <button type="button" onclick="changeAcadMonth(-1)" class="p-2 text-[#6B6B6B] hover:text-[#1F2937]">${ICONS.chevLeft}</button>
                 <span class="px-3 text-xs font-bold text-[#1F2937] min-w-[130px] text-center">${MONTHS_ES[m]} ${y}</span>
-                <button type="button" onclick="changeAcadMonth(1)" class="p-2 text-[#6B6B6B] hover:text-[#1F2937]" aria-label="Mes siguiente">${ICONS.chevRight}</button>
+                <button type="button" onclick="changeAcadMonth(1)" class="p-2 text-[#6B6B6B] hover:text-[#1F2937]">${ICONS.chevRight}</button>
               </div>
-              ${canEditAcademic() ? `<button type="button" onclick="openAcademicEventModal('${todayYMD}')" class="inline-flex items-center gap-1.5 bg-[#B31B1B] hover:bg-[#8E1515] text-white text-xs font-semibold px-3.5 py-2 rounded-md">${ICONS.plus}<span>Registrar Actividad / Examen</span></button>` : ''}
+              ${canEditAcademic() ? `<button type="button" onclick="openAcademicEventModal('${todayYMD}')" class="inline-flex items-center gap-1.5 bg-[#B31B1B] hover:bg-[#8F1515] text-white text-xs font-semibold px-3.5 py-2 rounded-lg">${ICONS.plus}<span>Registrar Actividad / Examen</span></button>` : ''}
             </div>
-          </div>
-
-          <!-- Leyenda de colores -->
-          <div class="flex flex-wrap items-center gap-3 text-[11px] text-[#6B6B6B]">
-            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#B31B1B]"></span>Examen / Evaluación</span>
-            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-slate-600"></span>Actividad</span>
-            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-amber-500"></span>Tarea</span>
-            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-gray-400"></span>Evento</span>
           </div>
 
           <div class="card overflow-x-auto">
-            <div class="min-w-[700px]">
-              <div class="grid grid-cols-7 bg-[#F4F5F7] border-b border-[#E5E7EB]">
+            <div class="min-w-[680px]">
+              <div class="grid grid-cols-7 bg-[#F8F9FA] border-b border-[#E5E7EB]">
                 ${DAYS_SHORT.map(d => `<div class="p-2 text-center text-[11px] font-bold uppercase text-[#6B6B6B] border-r border-[#E5E7EB] last:border-r-0">${d}</div>`).join('')}
               </div>
-              <div class="grid grid-cols-7">
-                ${cellsHTML}
-              </div>
+              <div class="grid grid-cols-7">${cellsHTML}</div>
             </div>
           </div>
         </div>`;
@@ -797,33 +1240,23 @@
 
     function openAcademicEventModal(defaultDate) {
       openModal(`
-        <h3 class="text-base font-bold text-[#1F2937] mb-3">Registrar Actividad / Examen en Calendario</h3>
+        <h3 class="text-base font-bold text-[#1F2937] mb-3">Registrar Actividad / Examen</h3>
         <form onsubmit="saveAcademicEvent(event)" class="space-y-3 text-xs">
           <div class="grid grid-cols-2 gap-2">
-            <div>
-              <label class="block font-semibold text-[#6B6B6B] mb-1">Categoría</label>
-              <select name="tipo" class="w-full border border-[#E5E7EB] rounded px-2.5 py-2">
-                <option value="Examen">Examen</option>
-                <option value="Evaluación">Evaluación</option>
-                <option value="Actividad">Actividad</option>
-                <option value="Tarea">Tarea</option>
-                <option value="Evento">Evento</option>
-              </select>
-            </div>
-            <div>
-              <label class="block font-semibold text-[#6B6B6B] mb-1">Fecha</label>
-              <input type="date" name="fecha" value="${defaultDate || new Date().toISOString().slice(0,10)}" required class="w-full border border-[#E5E7EB] rounded px-2.5 py-2" />
-            </div>
+            <select name="tipo" class="border border-[#E5E7EB] rounded-lg px-2.5 py-2">
+              <option value="Examen">Examen</option><option value="Evaluación">Evaluación</option><option value="Actividad">Actividad</option><option value="Tarea">Tarea</option><option value="Evento">Evento</option>
+            </select>
+            <input type="date" name="fecha" value="${defaultDate || new Date().toISOString().slice(0,10)}" required class="border border-[#E5E7EB] rounded-lg px-2.5 py-2" />
           </div>
           <div class="grid grid-cols-3 gap-2">
-            <select name="seccion" class="border border-[#E5E7EB] rounded px-2 py-2">${SECTIONS.map(s=>`<option ${STATE.filterSection===s?'selected':''}>${s}</option>`).join('')}</select>
-            <select name="curso" class="border border-[#E5E7EB] rounded px-2 py-2">${COURSES.map(c=>`<option ${STATE.filterCourse===c?'selected':''}>${c}</option>`).join('')}</select>
-            <select name="paralelo" class="border border-[#E5E7EB] rounded px-2 py-2"><option>A</option><option>B</option><option>Ambos</option><option>Homeschooling</option></select>
+            <select name="seccion" class="border border-[#E5E7EB] rounded-lg px-2 py-2">${SECTIONS.map(s=>`<option>${s}</option>`).join('')}</select>
+            <select name="curso" class="border border-[#E5E7EB] rounded-lg px-2 py-2">${COURSES.map(c=>`<option>${c}</option>`).join('')}</select>
+            <select name="paralelo" class="border border-[#E5E7EB] rounded-lg px-2 py-2"><option>A</option><option>B</option><option>Ambos</option><option>Homeschooling</option></select>
           </div>
-          <input name="materia" required placeholder="Materia (ej. Matemáticas, Lenguaje, Ciencias)" class="w-full border border-[#E5E7EB] rounded px-3 py-2" />
-          <input name="titulo" required placeholder="Título del examen o actividad" class="w-full border border-[#E5E7EB] rounded px-3 py-2" />
-          <textarea name="descripcion" rows="3" required placeholder="Temario, indicaciones o materiales requeridos..." class="w-full border border-[#E5E7EB] rounded px-3 py-2"></textarea>
-          <button type="submit" class="w-full bg-[#B31B1B] hover:bg-[#8E1515] text-white font-semibold py-2.5 rounded-md">Guardar en Calendario</button>
+          <input name="materia" required placeholder="Materia" class="w-full border border-[#E5E7EB] rounded-lg px-3 py-2" />
+          <input name="titulo" required placeholder="Título del examen o actividad" class="w-full border border-[#E5E7EB] rounded-lg px-3 py-2" />
+          <textarea name="descripcion" rows="3" required placeholder="Indicaciones o temario..." class="w-full border border-[#E5E7EB] rounded-lg px-3 py-2"></textarea>
+          <button type="submit" class="w-full bg-[#B31B1B] hover:bg-[#8F1515] text-white font-semibold py-2.5 rounded-lg">Guardar en Calendario</button>
         </form>`);
     }
 
@@ -835,8 +1268,8 @@
         paralelo: fd.get('paralelo'), materia: fd.get('materia'), titulo: fd.get('titulo'),
         descripcion: fd.get('descripcion'), fecha: fd.get('fecha'), docente_ci: STATE.user.ci
       }]);
-      if (error) { showErrorBanner(error, 'Registrar actividad'); return; }
-      closeModal(); showToast('Actividad registrada en el calendario'); renderTab();
+      if (error) { showErrorBanner(error, 'Guardar actividad'); return; }
+      closeModal(); showToast('Actividad registrada'); renderTab();
     }
 
     function openEventDetailModal(ev) {
@@ -848,31 +1281,22 @@
             <span class="font-semibold text-[#6B6B6B]">Fecha: ${esc(ev.fecha)}</span>
           </div>
           <h3 class="text-base font-bold text-[#1F2937]">${esc(ev.titulo)}</h3>
-          <div class="p-3 rounded bg-[#F4F5F7] border border-[#E5E7EB] space-y-1">
+          <div class="p-3 rounded-lg bg-[#F8F9FA] border border-[#E5E7EB] space-y-1">
             <p><strong>Materia:</strong> ${esc(ev.materia)}</p>
             <p><strong>Nivel / Curso:</strong> ${esc(ev.seccion)} — ${esc(ev.curso)} (${esc(ev.paralelo)})</p>
-            <p><strong>Docente responsable:</strong> ${esc(staff ? staff.nombre_completo : (ev.docente_ci || 'Plantel Docente'))}</p>
+            <p><strong>Docente:</strong> ${esc(staff ? getStaffName(staff) : (ev.docente_ci || 'Plantel Docente'))}</p>
           </div>
-          <div>
-            <p class="font-semibold text-[#1F2937] mb-1">Indicaciones / Temario:</p>
-            <p class="text-[#6B6B6B] whitespace-pre-line leading-relaxed">${esc(ev.descripcion)}</p>
-          </div>
+          <p class="text-[#4B5563] whitespace-pre-line leading-relaxed">${esc(ev.descripcion)}</p>
         </div>`);
     }
 
     // =========================================================
-    // 7. MÓDULO 3: TAREAS (VISTA DE LISTA)
+    // 9. MÓDULO 4: TAREAS
     // =========================================================
     async function renderTareas(main) {
       const st = getActiveStudent();
       let query = sb.from('tareas').select('*').order('fecha', { ascending: false }).limit(60);
-      if (!isStaff() && st) {
-        query = query.eq('curso', st.curso);
-      } else if (isStaff()) {
-        if (STATE.filterSection !== 'Todas') query = query.eq('seccion', STATE.filterSection);
-        if (STATE.filterCourse !== 'Todos') query = query.eq('curso', STATE.filterCourse);
-        if (STATE.filterParallel !== 'Todos') query = query.eq('paralelo', STATE.filterParallel);
-      }
+      if (!isStaff() && st) query = query.eq('curso', st.curso);
       const { data, error } = await query;
       if (error) throw error;
 
@@ -884,27 +1308,27 @@
         <div class="space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 class="text-lg font-bold text-[#1F2937]">Lista de Tareas y Evaluaciones</h2>
-              <p class="text-xs text-[#6B6B6B]">Detalle cronológico de todas las actividades asignadas.</p>
+              <h2 class="text-lg font-bold text-[#1F2937]">Tareas y Evaluaciones</h2>
+              <p class="text-xs text-[#6B6B6B]">Listado cronológico de tareas y exámenes asignados.</p>
             </div>
-            ${canEditAcademic() ? `<button type="button" onclick="openAcademicEventModal('${new Date().toISOString().slice(0,10)}')" class="bg-[#B31B1B] hover:bg-[#8E1515] text-white text-xs font-semibold px-3.5 py-2 rounded-md">Nueva Tarea / Examen</button>` : ''}
+            ${canEditAcademic() ? `<button type="button" onclick="openAcademicEventModal('${new Date().toISOString().slice(0,10)}')" class="bg-[#B31B1B] hover:bg-[#8F1515] text-white text-xs font-semibold px-3.5 py-2 rounded-lg">Nueva Tarea</button>` : ''}
           </div>
           <div class="space-y-3">
-            ${list.length === 0 ? '<div class="card p-6 text-center text-xs text-[#6B6B6B]">No hay tareas registradas para esta selección.</div>' : list.map(t => `
+            ${list.length === 0 ? '<div class="card p-6 text-center text-xs text-[#6B6B6B]">No hay tareas registradas.</div>' : list.map(t => `
               <div class="card p-4">
                 <div class="flex flex-wrap justify-between gap-2 text-[11px] mb-1.5">
                   <span class="font-semibold px-2 py-0.5 rounded border ${getEventBadgeClass(t.tipo)}">${esc(t.tipo)} • ${esc(t.materia)}</span>
-                  <span class="text-[#6B6B6B] font-medium">${esc(t.seccion)} | ${esc(t.curso)} (${esc(t.paralelo)}) | Fecha: ${esc(t.fecha)}</span>
+                  <span class="text-[#6B6B6B] font-medium">${esc(t.curso)} (${esc(t.paralelo)}) | Entrega: ${esc(t.fecha)}</span>
                 </div>
                 <h3 class="text-sm font-bold text-[#1F2937]">${esc(t.titulo)}</h3>
-                <p class="text-xs text-[#6B6B6B] mt-1 whitespace-pre-line">${esc(t.descripcion)}</p>
+                <p class="text-xs text-[#4B5563] mt-1 whitespace-pre-line">${esc(t.descripcion)}</p>
               </div>`).join('')}
           </div>
         </div>`;
     }
 
     // =========================================================
-    // 8. MÓDULO 4: COMUNICADOS Y CONFIRMACIÓN DE LECTURA
+    // 10. MÓDULO 5: COMUNICADOS (ELIMINAR SOLO SUPER USUARIO)
     // =========================================================
     async function renderComunicados(main) {
       const [{ data: coms, error }, { data: lects }] = await Promise.all([
@@ -921,9 +1345,9 @@
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 class="text-lg font-bold text-[#1F2937]">Comunicados y Circulares</h2>
-              <p class="text-xs text-[#6B6B6B]">Disposiciones oficiales con control de confirmación de lectura.</p>
+              <p class="text-xs text-[#6B6B6B]">Avisos institucionales oficiales con confirmación de lectura.</p>
             </div>
-            ${isStaff() ? `<button type="button" onclick="openCircularModal()" class="bg-[#B31B1B] hover:bg-[#8E1515] text-white text-xs font-semibold px-3.5 py-2 rounded-md">Nuevo Comunicado</button>` : ''}
+            ${canPublishComunicado() ? `<button type="button" onclick="openCircularModal()" class="inline-flex items-center gap-1.5 bg-[#B31B1B] hover:bg-[#8F1515] text-white text-xs font-semibold px-3.5 py-2 rounded-lg">${ICONS.plus}<span>Publicar Comunicado</span></button>` : ''}
           </div>
           <div class="space-y-3">
             ${(coms || []).length === 0 ? '<div class="card p-6 text-center text-xs text-[#6B6B6B]">No hay comunicados publicados.</div>' : (coms || []).map(c => {
@@ -931,18 +1355,21 @@
               const myRead = reads.find(r => r.ci_lector === STATE.user.ci);
               return `
                 <article class="card p-5 ${!myRead && !isStaff() ? 'border-l-4 border-l-[#B31B1B]' : ''}">
-                  <div class="flex flex-wrap justify-between gap-2 text-[11px] mb-1.5">
+                  <div class="flex flex-wrap justify-between items-center gap-2 text-[11px] mb-1.5">
                     <span class="font-semibold text-[#B31B1B] bg-[#FDF2F2] px-2 py-0.5 rounded">${esc(c.tipo)} • ${esc(c.seccion)} / ${esc(c.paralelo)}</span>
-                    <span class="text-[#6B6B6B]">${esc((c.fecha_publicacion || '').slice(0,10))}</span>
+                    <div class="flex items-center gap-3">
+                      <span class="text-[#6B6B6B]">${esc((c.fecha_publicacion || '').slice(0,10))}</span>
+                      ${isSuperUser() ? `<button type="button" onclick="requestDeleteComunicado(${c.id}, '${esc(c.titulo)}')" class="inline-flex items-center gap-1 text-[#B31B1B] hover:underline font-semibold">${ICONS.trash}<span>Eliminar</span></button>` : ''}
+                    </div>
                   </div>
                   <h3 class="text-sm font-bold text-[#1F2937]">${esc(c.titulo)}</h3>
-                  <p class="text-xs text-[#6B6B6B] mt-1.5 whitespace-pre-line leading-relaxed">${esc(c.contenido)}</p>
+                  <p class="text-xs text-[#4B5563] mt-1.5 whitespace-pre-line leading-relaxed">${esc(c.contenido)}</p>
                   <div class="mt-4 pt-3 border-t border-[#E5E7EB] flex flex-wrap items-center justify-between gap-2">
                     ${isStaff()
                       ? `<span class="text-xs font-semibold text-[#1F2937]">Lecturas confirmadas: ${reads.length}</span>`
                       : (myRead
-                        ? `<span class="text-xs font-medium text-[#1F2937] bg-[#F4F5F7] border border-[#E5E7EB] px-3 py-1 rounded">Lectura confirmada el ${esc((myRead.fecha_lectura || '').slice(0,10))}</span>`
-                        : `<button type="button" onclick="confirmRead(${c.id})" class="bg-[#B31B1B] hover:bg-[#8E1515] text-white text-xs font-semibold px-3.5 py-1.5 rounded-md">Confirmar lectura</button>`)
+                        ? `<span class="text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-lg">Lectura confirmada el ${esc((myRead.fecha_lectura || '').slice(0,10))}</span>`
+                        : `<button type="button" onclick="confirmRead(${c.id})" class="bg-[#B31B1B] hover:bg-[#8F1515] text-white text-xs font-semibold px-3.5 py-1.5 rounded-lg">Confirmar lectura</button>`)
                     }
                   </div>
                 </article>`;
@@ -956,13 +1383,13 @@
         <h3 class="text-base font-bold text-[#1F2937] mb-3">Publicar Comunicado Oficial</h3>
         <form onsubmit="saveCircular(event)" class="space-y-3 text-xs">
           <div class="grid grid-cols-3 gap-2">
-            <select name="tipo" class="border border-[#E5E7EB] rounded px-2 py-2"><option>Comunicado</option><option>Circular</option></select>
-            <select name="seccion" class="border border-[#E5E7EB] rounded px-2 py-2"><option>Todas</option>${SECTIONS.map(s=>`<option>${s}</option>`).join('')}</select>
-            <select name="paralelo" class="border border-[#E5E7EB] rounded px-2 py-2"><option>Todos</option><option>A</option><option>B</option><option>Homeschooling</option></select>
+            <select name="tipo" class="border border-[#E5E7EB] rounded-lg px-2 py-2"><option>Comunicado</option><option>Circular</option></select>
+            <select name="seccion" class="border border-[#E5E7EB] rounded-lg px-2 py-2"><option>Todas</option>${SECTIONS.map(s=>`<option>${s}</option>`).join('')}</select>
+            <select name="paralelo" class="border border-[#E5E7EB] rounded-lg px-2 py-2"><option>Todos</option><option>A</option><option>B</option><option>Homeschooling</option></select>
           </div>
-          <input name="titulo" required placeholder="Título del comunicado" class="w-full border border-[#E5E7EB] rounded px-3 py-2" />
-          <textarea name="contenido" rows="4" required placeholder="Redacte el comunicado oficial..." class="w-full border border-[#E5E7EB] rounded px-3 py-2"></textarea>
-          <button type="submit" class="w-full bg-[#B31B1B] hover:bg-[#8E1515] text-white font-semibold py-2.5 rounded-md">Publicar comunicado</button>
+          <input name="titulo" required placeholder="Título del comunicado" class="w-full border border-[#E5E7EB] rounded-lg px-3 py-2" />
+          <textarea name="contenido" rows="4" required placeholder="Contenido oficial..." class="w-full border border-[#E5E7EB] rounded-lg px-3 py-2"></textarea>
+          <button type="submit" class="w-full bg-[#B31B1B] hover:bg-[#8F1515] text-white font-semibold py-2.5 rounded-lg">Publicar comunicado</button>
         </form>`);
     }
 
@@ -977,6 +1404,20 @@
       closeModal(); showToast('Comunicado publicado'); renderTab();
     }
 
+    function requestDeleteComunicado(id, titulo) {
+      openConfirmModal(
+        'Eliminar Comunicado',
+        `¿Está seguro de eliminar permanentemente el comunicado "${titulo}"? Esta acción no se puede deshacer.`,
+        'Eliminar comunicado',
+        async () => {
+          await sb.from('comunicados_lecturas').delete().eq('comunicado_id', id);
+          const { error } = await sb.from('comunicados').delete().eq('id', id);
+          if (error) { showErrorBanner(error, 'Eliminar comunicado'); return; }
+          showToast('Comunicado eliminado'); renderTab();
+        }
+      );
+    }
+
     async function confirmRead(comunicadoId) {
       const { error } = await sb.from('comunicados_lecturas').upsert([{ comunicado_id: comunicadoId, ci_lector: STATE.user.ci }], { onConflict: 'comunicado_id,ci_lector' });
       if (error) { showErrorBanner(error, 'Confirmar lectura'); return; }
@@ -984,11 +1425,11 @@
     }
 
     // =========================================================
-    // 9. MÓDULO 5: ASISTENCIA Y CONDUCTA
+    // 11. MÓDULO 6: ASISTENCIA Y CONDUCTA
     // =========================================================
     async function renderAsistencia(main) {
       const st = getActiveStudent();
-      if (!st) { main.innerHTML = '<div class="card p-6 text-xs text-[#6B6B6B]">Seleccione un estudiante para ver el registro.</div>'; return; }
+      if (!st) { main.innerHTML = '<div class="card p-6 text-xs text-[#6B6B6B]">Seleccione un estudiante.</div>'; return; }
       const { data, error } = await sb.from('asistencia_conducta').select('*').eq('estudiante_id', st.id).order('fecha', { ascending: false });
       if (error) throw error;
 
@@ -999,15 +1440,15 @@
               <h2 class="text-lg font-bold text-[#1F2937]">Asistencia y Conducta</h2>
               <p class="text-xs text-[#6B6B6B]">${esc(st.nombre_completo)} — ${esc(st.curso)} (${esc(st.paralelo)})</p>
             </div>
-            ${canEditAcademic() ? `<button type="button" onclick="openAttendanceModal()" class="bg-[#B31B1B] hover:bg-[#8E1515] text-white text-xs font-semibold px-3.5 py-2 rounded-md">Nuevo Registro</button>` : ''}
+            ${canEditAttendance() ? `<button type="button" onclick="openAttendanceModal()" class="bg-[#B31B1B] hover:bg-[#8F1515] text-white text-xs font-semibold px-3.5 py-2 rounded-lg">Nuevo Registro</button>` : ''}
           </div>
           <div class="card overflow-x-auto">
             <table class="w-full text-left text-xs border-collapse">
-              <thead class="bg-[#F4F5F7] text-[#6B6B6B] uppercase text-[11px] font-semibold border-b border-[#E5E7EB]">
+              <thead class="bg-[#F8F9FA] text-[#6B6B6B] uppercase text-[11px] font-semibold border-b border-[#E5E7EB]">
                 <tr><th class="p-3">Fecha</th><th class="p-3">Asistencia</th><th class="p-3">Min. Retraso</th><th class="p-3">Conducta</th><th class="p-3">Observación</th></tr>
               </thead>
               <tbody class="divide-y divide-[#E5E7EB]">
-                ${(data || []).length === 0 ? '<tr><td colspan="5" class="p-4 text-center text-[#6B6B6B]">Sin registros de asistencia o conducta.</td></tr>' : (data || []).map(a => `
+                ${(data || []).length === 0 ? '<tr><td colspan="5" class="p-4 text-center text-[#6B6B6B]">Sin registros.</td></tr>' : (data || []).map(a => `
                   <tr>
                     <td class="p-3 font-medium">${esc(a.fecha)}</td>
                     <td class="p-3 font-semibold ${['Retraso','Falta'].includes(a.estado_asistencia)?'text-[#B31B1B]':''}">${esc(a.estado_asistencia)}</td>
@@ -1026,15 +1467,15 @@
         <h3 class="text-base font-bold text-[#1F2937] mb-3">Registrar Asistencia y Conducta</h3>
         <form onsubmit="saveAttendance(event)" class="space-y-3 text-xs">
           <div class="grid grid-cols-2 gap-2">
-            <input type="date" name="fecha" value="${new Date().toISOString().slice(0,10)}" required class="border border-[#E5E7EB] rounded px-3 py-2" />
-            <select name="estado_asistencia" class="border border-[#E5E7EB] rounded px-3 py-2"><option>Presente</option><option>Retraso</option><option>Falta</option><option>Licencia</option></select>
+            <input type="date" name="fecha" value="${new Date().toISOString().slice(0,10)}" required class="border border-[#E5E7EB] rounded-lg px-3 py-2" />
+            <select name="estado_asistencia" class="border border-[#E5E7EB] rounded-lg px-3 py-2"><option>Presente</option><option>Retraso</option><option>Falta</option><option>Licencia</option></select>
           </div>
           <div class="grid grid-cols-2 gap-2">
-            <input type="number" name="minutos_retraso" value="0" min="0" placeholder="Minutos de retraso" class="border border-[#E5E7EB] rounded px-3 py-2" />
-            <select name="tipo_conducta" class="border border-[#E5E7EB] rounded px-3 py-2"><option value="">Sin observación conductual</option><option>Positiva</option><option>Observacion</option><option>Grave</option></select>
+            <input type="number" name="minutos_retraso" value="0" min="0" placeholder="Minutos de retraso" class="border border-[#E5E7EB] rounded-lg px-3 py-2" />
+            <select name="tipo_conducta" class="border border-[#E5E7EB] rounded-lg px-3 py-2"><option value="">Sin observación conductual</option><option>Positiva</option><option>Observacion</option><option>Grave</option></select>
           </div>
-          <textarea name="observacion" rows="3" placeholder="Observación detallada..." class="w-full border border-[#E5E7EB] rounded px-3 py-2"></textarea>
-          <button type="submit" class="w-full bg-[#B31B1B] hover:bg-[#8E1515] text-white font-semibold py-2.5 rounded-md">Guardar registro</button>
+          <textarea name="observacion" rows="3" placeholder="Detalle..." class="w-full border border-[#E5E7EB] rounded-lg px-3 py-2"></textarea>
+          <button type="submit" class="w-full bg-[#B31B1B] hover:bg-[#8F1515] text-white font-semibold py-2.5 rounded-lg">Guardar</button>
         </form>`);
     }
 
@@ -1052,7 +1493,7 @@
     }
 
     // =========================================================
-    // 10. MÓDULO 6: SEGUIMIENTO DOCENTE
+    // 12. MÓDULO 7: SEGUIMIENTO DOCENTE
     // =========================================================
     async function renderSeguimientoDocente(main) {
       const [{ data: logs, error: e1 }, { data: allTasks, error: e2 }] = await Promise.all([
@@ -1062,69 +1503,57 @@
       if (e1) throw e1;
       if (e2) throw e2;
 
-      const teachers = STATE.staff.filter(s => ['Docente', 'Encargado/a de Homeschooling', 'Encargado/a Homeschooling', 'Seguimiento Docente'].includes(s.rol));
+      const teachers = STATE.staff.filter(s => ['Docente', 'Encargado/a Homeschooling', 'Encargado/a de Homeschooling', 'Seguimiento Docente'].includes(s.rol));
       const staffMap = {};
-      STATE.staff.forEach(s => { staffMap[s.ci] = s.nombre_completo; });
-
-      // Si es Docente (solo lectura), filtrar por su CI
-      const visibleLogs = canEditSeguimiento()
-        ? (logs || [])
-        : (logs || []).filter(l => l.docente_ci === STATE.user.ci);
-
-      const visibleTeachers = canEditSeguimiento()
-        ? teachers
-        : teachers.filter(t => t.ci === STATE.user.ci);
+      STATE.staff.forEach(s => { staffMap[s.ci] = getStaffName(s); });
 
       main.innerHTML = `
         <div class="space-y-6">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 class="text-lg font-bold text-[#1F2937]">Seguimiento Docente</h2>
-              <p class="text-xs text-[#6B6B6B]">Monitoreo de planificación, exámenes, actividades y observaciones pedagógicas.</p>
+              <p class="text-xs text-[#6B6B6B]">Resumen de exámenes y actividades por docente e historial de observaciones pedagógicas.</p>
             </div>
-            ${canEditSeguimiento() ? `<button type="button" onclick="openSeguimientoModal()" class="inline-flex items-center gap-1.5 bg-[#B31B1B] hover:bg-[#8E1515] text-white text-xs font-semibold px-3.5 py-2 rounded-md">${ICONS.plus}<span>Registrar Seguimiento</span></button>` : ''}
+            ${canEditSeguimiento() ? `<button type="button" onclick="openSeguimientoModal()" class="inline-flex items-center gap-1.5 bg-[#B31B1B] hover:bg-[#8F1515] text-white text-xs font-semibold px-3.5 py-2 rounded-lg">${ICONS.plus}<span>Registrar Seguimiento</span></button>` : ''}
           </div>
 
-          <!-- Resumen por Docente -->
           <div class="card overflow-x-auto">
-            <div class="p-3 bg-[#F4F5F7] border-b border-[#E5E7EB] font-bold text-xs text-[#1F2937]">Resumen de Actividad por Docente</div>
+            <div class="p-3 bg-[#F8F9FA] border-b border-[#E5E7EB] font-bold text-xs text-[#1F2937]">Resumen por Docente</div>
             <table class="w-full text-left text-xs border-collapse">
-              <thead class="bg-[#F4F5F7] text-[#6B6B6B] uppercase text-[11px] font-semibold border-b border-[#E5E7EB]">
-                <tr><th class="p-3">Docente</th><th class="p-3">Rol / Área</th><th class="p-3 text-center">Exámenes / Eval.</th><th class="p-3 text-center">Actividades / Tareas</th><th class="p-3 text-center">Registros de Seguimiento</th></tr>
+              <thead class="bg-[#F8F9FA] text-[#6B6B6B] uppercase text-[11px] font-semibold border-b border-[#E5E7EB]">
+                <tr><th class="p-3">Docente</th><th class="p-3">Rol / Área</th><th class="p-3 text-center">Exámenes</th><th class="p-3 text-center">Actividades</th><th class="p-3 text-center">Seguimientos</th></tr>
               </thead>
               <tbody class="divide-y divide-[#E5E7EB]">
-                ${visibleTeachers.map(t => {
+                ${teachers.map(t => {
                   const tTasks = (allTasks || []).filter(x => x.docente_ci === t.ci);
-                  const examsCount = tTasks.filter(x => ['Examen', 'Evaluación'].includes(x.tipo)).length;
-                  const actCount = tTasks.length - examsCount;
-                  const segCount = (logs || []).filter(l => l.docente_ci === t.ci).length;
+                  const exams = tTasks.filter(x => ['Examen', 'Evaluación'].includes(x.tipo)).length;
+                  const segs = (logs || []).filter(l => l.docente_ci === t.ci).length;
                   return `<tr>
-                    <td class="p-3 font-semibold text-[#1F2937]">${esc(t.nombre_completo)}</td>
-                    <td class="p-3 text-[#6B6B6B]">${esc(t.rol)} ${t.materias_cargo ? '• ' + esc(t.materias_cargo) : ''}</td>
-                    <td class="p-3 text-center font-bold text-[#B31B1B]">${examsCount}</td>
-                    <td class="p-3 text-center font-semibold text-[#1F2937]">${actCount}</td>
-                    <td class="p-3 text-center font-semibold text-[#1F2937]">${segCount}</td>
+                    <td class="p-3 font-semibold text-[#1F2937]">${esc(getStaffName(t))}</td>
+                    <td class="p-3 text-[#6B6B6B]">${esc(t.rol)}</td>
+                    <td class="p-3 text-center font-bold text-[#B31B1B]">${exams}</td>
+                    <td class="p-3 text-center font-semibold">${tTasks.length - exams}</td>
+                    <td class="p-3 text-center font-semibold">${segs}</td>
                   </tr>`;
                 }).join('')}
               </tbody>
             </table>
           </div>
 
-          <!-- Historial de Seguimientos -->
           <div class="card overflow-x-auto">
-            <div class="p-3 bg-[#F4F5F7] border-b border-[#E5E7EB] font-bold text-xs text-[#1F2937]">Historial de Seguimiento Pedagógico (${visibleLogs.length})</div>
+            <div class="p-3 bg-[#F8F9FA] border-b border-[#E5E7EB] font-bold text-xs text-[#1F2937]">Observaciones Pedagógicas (${(logs || []).length})</div>
             <table class="w-full text-left text-xs border-collapse">
-              <thead class="bg-[#F4F5F7] text-[#6B6B6B] uppercase text-[11px] font-semibold border-b border-[#E5E7EB]">
-                <tr><th class="p-3">Fecha</th><th class="p-3">Docente</th><th class="p-3">Materia / Curso</th><th class="p-3">Tipo de Seguimiento</th><th class="p-3">Estado</th><th class="p-3">Observaciones y Acuerdos</th></tr>
+              <thead class="bg-[#F8F9FA] text-[#6B6B6B] uppercase text-[11px] font-semibold border-b border-[#E5E7EB]">
+                <tr><th class="p-3">Fecha</th><th class="p-3">Docente</th><th class="p-3">Materia / Curso</th><th class="p-3">Tipo</th><th class="p-3">Estado</th><th class="p-3">Observación</th></tr>
               </thead>
               <tbody class="divide-y divide-[#E5E7EB]">
-                ${visibleLogs.length === 0 ? '<tr><td colspan="6" class="p-4 text-center text-[#6B6B6B]">Sin registros de seguimiento docente.</td></tr>' : visibleLogs.map(l => `
+                ${(logs || []).length === 0 ? '<tr><td colspan="6" class="p-4 text-center text-[#6B6B6B]">Sin registros.</td></tr>' : (logs || []).map(l => `
                   <tr>
                     <td class="p-3 whitespace-nowrap">${esc(l.fecha)}</td>
-                    <td class="p-3 font-semibold text-[#1F2937]">${esc(staffMap[l.docente_ci] || l.docente_ci || '--')}</td>
+                    <td class="p-3 font-semibold">${esc(staffMap[l.docente_ci] || l.docente_ci || '--')}</td>
                     <td class="p-3">${esc(l.materia)}</td>
-                    <td class="p-3 font-medium">${esc(l.actividad)}</td>
-                    <td class="p-3"><span class="px-2 py-0.5 rounded text-[11px] font-semibold border ${l.estado==='Requiere Atención'?'bg-[#FDF2F2] text-[#B31B1B] border-[#B31B1B]/30':'bg-[#F4F5F7] text-[#1F2937] border-[#E5E7EB]'}">${esc(l.estado)}</span></td>
+                    <td class="p-3">${esc(l.actividad)}</td>
+                    <td class="p-3"><span class="px-2 py-0.5 rounded text-[11px] font-semibold border bg-[#F8F9FA]">${esc(l.estado)}</span></td>
                     <td class="p-3 text-[#6B6B6B] whitespace-pre-line">${esc(l.observacion || '')}</td>
                   </tr>`).join('')}
               </tbody>
@@ -1134,75 +1563,45 @@
     }
 
     function openSeguimientoModal() {
-      const teachers = STATE.staff.filter(s => ['Docente', 'Encargado/a de Homeschooling', 'Encargado/a Homeschooling'].includes(s.rol));
+      const teachers = STATE.staff.filter(s => ['Docente', 'Encargado/a Homeschooling', 'Encargado/a de Homeschooling'].includes(s.rol));
       openModal(`
         <h3 class="text-base font-bold text-[#1F2937] mb-3">Registrar Seguimiento Docente</h3>
         <form onsubmit="saveSeguimiento(event)" class="space-y-3 text-xs">
           <div class="grid grid-cols-2 gap-2">
-            <div>
-              <label class="block font-semibold text-[#6B6B6B] mb-1">Docente</label>
-              <select name="docente_ci" required class="w-full border border-[#E5E7EB] rounded px-2.5 py-2">
-                ${teachers.map(t => `<option value="${t.ci}">${esc(t.nombre_completo)}</option>`).join('')}
-              </select>
-            </div>
-            <div>
-              <label class="block font-semibold text-[#6B6B6B] mb-1">Fecha</label>
-              <input type="date" name="fecha" value="${new Date().toISOString().slice(0,10)}" required class="w-full border border-[#E5E7EB] rounded px-2.5 py-2" />
-            </div>
+            <select name="docente_ci" required class="border border-[#E5E7EB] rounded-lg px-2.5 py-2">${teachers.map(t=>`<option value="${t.ci}">${esc(getStaffName(t))}</option>`).join('')}</select>
+            <input type="date" name="fecha" value="${new Date().toISOString().slice(0,10)}" required class="border border-[#E5E7EB] rounded-lg px-2.5 py-2" />
           </div>
           <div class="grid grid-cols-2 gap-2">
-            <div>
-              <label class="block font-semibold text-[#6B6B6B] mb-1">Tipo de Seguimiento</label>
-              <select name="tipo" class="w-full border border-[#E5E7EB] rounded px-2.5 py-2">
-                <option>Supervisión de Clase</option>
-                <option>Revisión de Planificación</option>
-                <option>Seguimiento de Exámenes/Actividades</option>
-                <option>Observación Pedagógica</option>
-              </select>
-            </div>
-            <div>
-              <label class="block font-semibold text-[#6B6B6B] mb-1">Estado</label>
-              <select name="estado" class="w-full border border-[#E5E7EB] rounded px-2.5 py-2">
-                <option>Cumplido</option>
-                <option>En Proceso</option>
-                <option>Requiere Atención</option>
-              </select>
-            </div>
+            <select name="tipo" class="border border-[#E5E7EB] rounded-lg px-2.5 py-2"><option>Supervisión de Clase</option><option>Revisión de Planificación</option><option>Seguimiento de Exámenes</option><option>Observación Pedagógica</option></select>
+            <select name="estado" class="border border-[#E5E7EB] rounded-lg px-2.5 py-2"><option>Cumplido</option><option>En Proceso</option><option>Requiere Atención</option></select>
           </div>
-          <input name="materia" required placeholder="Materia y Curso (ej. Matemáticas — 4to de Primaria A)" class="w-full border border-[#E5E7EB] rounded px-3 py-2" />
-          <textarea name="detalle" rows="3" required placeholder="Detalle / Observaciones pedagógicas..." class="w-full border border-[#E5E7EB] rounded px-3 py-2"></textarea>
-          <textarea name="acuerdos" rows="2" placeholder="Acuerdos y compromisos de mejora..." class="w-full border border-[#E5E7EB] rounded px-3 py-2"></textarea>
-          <button type="submit" class="w-full bg-[#B31B1B] hover:bg-[#8E1515] text-white font-semibold py-2.5 rounded-md">Guardar Seguimiento</button>
+          <input name="materia" required placeholder="Materia y Curso" class="w-full border border-[#E5E7EB] rounded-lg px-3 py-2" />
+          <textarea name="observacion" rows="3" required placeholder="Observaciones y acuerdos..." class="w-full border border-[#E5E7EB] rounded-lg px-3 py-2"></textarea>
+          <button type="submit" class="w-full bg-[#B31B1B] hover:bg-[#8F1515] text-white font-semibold py-2.5 rounded-lg">Guardar Seguimiento</button>
         </form>`);
     }
 
     async function saveSeguimiento(e) {
       e.preventDefault();
       const fd = new FormData(e.target);
-      const obs = fd.get('acuerdos')
-        ? `${fd.get('detalle')}\nAcuerdos: ${fd.get('acuerdos')}`
-        : fd.get('detalle');
       const { error } = await sb.from('registro_pedagogico').insert([{
-        estudiante_id: null,
-        fecha: fd.get('fecha'),
-        materia: fd.get('materia'),
-        actividad: fd.get('tipo'),
-        estado: fd.get('estado'),
-        observacion: obs,
-        docente_ci: fd.get('docente_ci')
+        estudiante_id: null, fecha: fd.get('fecha'), materia: fd.get('materia'),
+        actividad: fd.get('tipo'), estado: fd.get('estado'), observacion: fd.get('observacion'), docente_ci: fd.get('docente_ci')
       }]);
-      if (error) { showErrorBanner(error, 'Guardar seguimiento docente'); return; }
-      closeModal(); showToast('Seguimiento docente registrado'); renderTab();
+      if (error) { showErrorBanner(error, 'Guardar seguimiento'); return; }
+      closeModal(); showToast('Seguimiento registrado'); renderTab();
     }
 
     // =========================================================
-    // 11. MÓDULO 7: NOTAS Y BOLETÍN
+    // 13. MÓDULO 8: NOTAS Y BOLETÍN
     // =========================================================
     async function renderNotas(main) {
       const st = getActiveStudent();
       if (!st) { main.innerHTML = '<div class="card p-6 text-xs text-[#6B6B6B]">Seleccione un estudiante.</div>'; return; }
       const { data: notas, error } = await sb.from('notas').select('*').eq('estudiante_id', st.id).eq('gestion', 2026).order('materia');
       if (error) throw error;
+
+      const canEditNotes = isStaff() && ['Super Usuario', 'Docente', 'Encargado/a Homeschooling', 'Encargado/a de Homeschooling'].includes(STATE.user.role);
 
       main.innerHTML = `
         <div class="space-y-5">
@@ -1211,11 +1610,11 @@
               <h2 class="text-lg font-bold text-[#1F2937]">Boletín de Calificaciones (Gestión 2026)</h2>
               <p class="text-xs text-[#6B6B6B]">${esc(st.nombre_completo)} — ${esc(st.curso)} (${esc(st.paralelo)})</p>
             </div>
-            ${canEditAcademic() ? `<button type="button" onclick="openGradeModal()" class="bg-[#B31B1B] hover:bg-[#8E1515] text-white text-xs font-semibold px-3.5 py-2 rounded-md">Registrar / Actualizar Nota</button>` : ''}
+            ${canEditNotes ? `<button type="button" onclick="openGradeModal()" class="bg-[#B31B1B] hover:bg-[#8F1515] text-white text-xs font-semibold px-3.5 py-2 rounded-lg">Registrar / Actualizar Nota</button>` : ''}
           </div>
           <div class="card overflow-x-auto">
             <table class="w-full text-left text-xs border-collapse">
-              <thead class="bg-[#F4F5F7] text-[#6B6B6B] uppercase text-[11px] font-semibold border-b border-[#E5E7EB]">
+              <thead class="bg-[#F8F9FA] text-[#6B6B6B] uppercase text-[11px] font-semibold border-b border-[#E5E7EB]">
                 <tr><th class="p-3">Materia</th><th class="p-3 text-center">1er Trim.</th><th class="p-3 text-center">2do Trim.</th><th class="p-3 text-center">3er Trim.</th><th class="p-3 text-center">Promedio</th><th class="p-3">Observación</th></tr>
               </thead>
               <tbody class="divide-y divide-[#E5E7EB]">
@@ -1239,16 +1638,16 @@
 
     function openGradeModal() {
       openModal(`
-        <h3 class="text-base font-bold text-[#1F2937] mb-3">Registrar / Actualizar Calificación</h3>
+        <h3 class="text-base font-bold text-[#1F2937] mb-3">Registrar / Actualizar Nota</h3>
         <form onsubmit="saveGrade(event)" class="space-y-3 text-xs">
-          <input name="materia" required placeholder="Materia (ej. Matemáticas)" class="w-full border border-[#E5E7EB] rounded px-3 py-2" />
+          <input name="materia" required placeholder="Materia" class="w-full border border-[#E5E7EB] rounded-lg px-3 py-2" />
           <div class="grid grid-cols-3 gap-2">
-            <input type="number" step="0.01" min="0" max="100" name="t1" placeholder="1er Trimestre" class="border border-[#E5E7EB] rounded px-2.5 py-2" />
-            <input type="number" step="0.01" min="0" max="100" name="t2" placeholder="2do Trimestre" class="border border-[#E5E7EB] rounded px-2.5 py-2" />
-            <input type="number" step="0.01" min="0" max="100" name="t3" placeholder="3er Trimestre" class="border border-[#E5E7EB] rounded px-2.5 py-2" />
+            <input type="number" step="0.01" min="0" max="100" name="t1" placeholder="1er Trim." class="border border-[#E5E7EB] rounded-lg px-2.5 py-2" />
+            <input type="number" step="0.01" min="0" max="100" name="t2" placeholder="2do Trim." class="border border-[#E5E7EB] rounded-lg px-2.5 py-2" />
+            <input type="number" step="0.01" min="0" max="100" name="t3" placeholder="3er Trim." class="border border-[#E5E7EB] rounded-lg px-2.5 py-2" />
           </div>
-          <input name="observacion" placeholder="Observación opcional" class="w-full border border-[#E5E7EB] rounded px-3 py-2" />
-          <button type="submit" class="w-full bg-[#B31B1B] hover:bg-[#8E1515] text-white font-semibold py-2.5 rounded-md">Guardar calificación</button>
+          <input name="observacion" placeholder="Observación" class="w-full border border-[#E5E7EB] rounded-lg px-3 py-2" />
+          <button type="submit" class="w-full bg-[#B31B1B] hover:bg-[#8F1515] text-white font-semibold py-2.5 rounded-lg">Guardar nota</button>
         </form>`);
     }
 
@@ -1267,121 +1666,20 @@
     }
 
     // =========================================================
-    // 12. MÓDULO 8: MENSUALIDADES
-    // =========================================================
-    async function renderMensualidades(main) {
-      const st = getActiveStudent();
-      if (!st) { main.innerHTML = '<div class="card p-6 text-xs text-[#6B6B6B]">Seleccione un estudiante.</div>'; return; }
-      const { data, error } = await sb.from('mensualidades').select('*').eq('estudiante_id', st.id).eq('gestion', 2026);
-      if (error) throw error;
-
-      const byMonth = {};
-      (data || []).forEach(m => { byMonth[m.mes] = m; });
-
-      main.innerHTML = `
-        <div class="space-y-5">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h2 class="text-lg font-bold text-[#1F2937]">Estado de Cuenta — Mensualidades 2026</h2>
-              <p class="text-xs text-[#6B6B6B]">${esc(st.nombre_completo)} — ${esc(st.curso)} (${esc(st.paralelo)})</p>
-            </div>
-            ${isAdminOrSec() ? `<button type="button" onclick="openTuitionModal()" class="bg-[#B31B1B] hover:bg-[#8E1515] text-white text-xs font-semibold px-3.5 py-2 rounded-md">Registrar Pago</button>` : ''}
-          </div>
-          <div class="card overflow-x-auto">
-            <table class="w-full text-left text-xs border-collapse">
-              <thead class="bg-[#F4F5F7] text-[#6B6B6B] uppercase text-[11px] font-semibold border-b border-[#E5E7EB]">
-                <tr><th class="p-3">Mes</th><th class="p-3">Monto (Bs.)</th><th class="p-3">Estado</th><th class="p-3">Fecha de Pago</th><th class="p-3">Comprobante</th></tr>
-              </thead>
-              <tbody class="divide-y divide-[#E5E7EB]">
-                ${MONTHS_TUITION.map(mes => {
-                  const r = byMonth[mes];
-                  const estado = r ? r.estado : 'Pendiente';
-                  return `<tr>
-                    <td class="p-3 font-semibold text-[#1F2937]">${mes}</td>
-                    <td class="p-3">${r ? 'Bs. ' + r.monto_bs : '--'}</td>
-                    <td class="p-3"><span class="px-2 py-0.5 rounded text-[11px] font-semibold border ${estado==='Pagado'?'bg-[#F4F5F7] text-[#1F2937] border-[#E5E7EB]':'bg-[#FDF2F2] text-[#B31B1B] border-[#B31B1B]/30'}">${estado}</span></td>
-                    <td class="p-3 text-[#6B6B6B]">${r?.fecha_pago || '--'}</td>
-                    <td class="p-3">${r && r.nro_recibo ? `<button type="button" onclick="printReceipt('${esc(st.nombre_completo)}','${esc(st.curso)} (${esc(st.paralelo)})','${mes}','${r.monto_bs}','${r.fecha_pago || ''}','${esc(r.nro_recibo)}')" class="inline-flex items-center gap-1 text-[#B31B1B] font-semibold hover:underline">${ICONS.printer}<span>${esc(r.nro_recibo)}</span></button>` : '--'}</td>
-                  </tr>`;
-                }).join('')}
-              </tbody>
-            </table>
-          </div>
-        </div>`;
-    }
-
-    function openTuitionModal() {
-      openModal(`
-        <h3 class="text-base font-bold text-[#1F2937] mb-3">Registrar Pago de Mensualidad</h3>
-        <form onsubmit="saveTuition(event)" class="space-y-3 text-xs">
-          <div class="grid grid-cols-2 gap-2">
-            <select name="mes" class="border border-[#E5E7EB] rounded px-3 py-2">${MONTHS_TUITION.map(m=>`<option>${m}</option>`).join('')}</select>
-            <select name="estado" class="border border-[#E5E7EB] rounded px-3 py-2"><option>Pagado</option><option>Parcial</option><option>Pendiente</option></select>
-          </div>
-          <div class="grid grid-cols-2 gap-2">
-            <input type="number" step="0.01" name="monto_bs" required placeholder="Monto en Bs." class="border border-[#E5E7EB] rounded px-3 py-2" />
-            <input type="date" name="fecha_pago" value="${new Date().toISOString().slice(0,10)}" class="border border-[#E5E7EB] rounded px-3 py-2" />
-          </div>
-          <input name="nro_recibo" placeholder="Nro. de recibo (ej. REC-2026-0102)" class="w-full border border-[#E5E7EB] rounded px-3 py-2" />
-          <button type="submit" class="w-full bg-[#B31B1B] hover:bg-[#8E1515] text-white font-semibold py-2.5 rounded-md">Guardar pago</button>
-        </form>`);
-    }
-
-    async function saveTuition(e) {
-      e.preventDefault();
-      const st = getActiveStudent();
-      const fd = new FormData(e.target);
-      const { error } = await sb.from('mensualidades').upsert([{
-        estudiante_id: st.id, gestion: 2026, mes: fd.get('mes'), monto_bs: Number(fd.get('monto_bs')),
-        estado: fd.get('estado'), fecha_pago: fd.get('fecha_pago') || null, nro_recibo: fd.get('nro_recibo') || null
-      }], { onConflict: 'estudiante_id,gestion,mes' });
-      if (error) { showErrorBanner(error, 'Registrar mensualidad'); return; }
-      closeModal(); showToast('Mensualidad actualizada'); renderTab();
-    }
-
-    function printReceipt(studentName, courseInfo, mes, monto, fecha, recibo) {
-      openModal(`
-        <div class="a4-sheet space-y-4">
-          <div class="flex items-center gap-3 pb-3 border-b-2 border-[#B31B1B]">
-            <div class="w-12 h-12 shrink-0 flex items-center justify-center">${renderLogoHTML('w-12 h-12')}</div>
-            <div>
-              <h3 class="text-sm font-bold text-[#1F2937] uppercase">Colegio Alexander von Humboldt</h3>
-              <p class="text-[11px] font-semibold text-[#B31B1B]">Comprobante Oficial de Mensualidad — ${recibo}</p>
-            </div>
-          </div>
-          <div class="text-xs space-y-2 bg-[#F4F5F7] p-4 rounded-md border border-[#E5E7EB]">
-            <p><strong>Estudiante:</strong> ${studentName}</p>
-            <p><strong>Curso / Modalidad:</strong> ${courseInfo}</p>
-            <p><strong>Concepto:</strong> Mensualidad ${mes} — Gestión 2026</p>
-            <p><strong>Monto cancelado:</strong> Bs. ${monto}</p>
-            <p><strong>Fecha de pago:</strong> ${fecha || '--'}</p>
-          </div>
-          <div class="pt-6 flex justify-between text-[11px] text-[#6B6B6B]">
-            <div class="border-t border-[#6B6B6B] pt-1 w-40 text-center">Administración / Secretaría</div>
-            <div class="border-t border-[#6B6B6B] pt-1 w-40 text-center">Firma Padre / Tutor</div>
-          </div>
-          <div class="text-right no-print pt-2">
-            <button type="button" onclick="window.print()" class="bg-[#B31B1B] hover:bg-[#8E1515] text-white text-xs font-semibold px-4 py-2 rounded-md">Imprimir comprobante</button>
-          </div>
-        </div>`);
-    }
-
-    // =========================================================
-    // 13. MÓDULO 9: CALENDARIO DE CITAS (ATENCIÓN A PADRES)
+    // 14. MÓDULO 9: CITAS (ATENCIÓN A PADRES ANTI-CHOQUE)
     // =========================================================
     async function renderCalendarioCitas(main) {
-      const teachers = STATE.staff.filter(s => ['Docente', 'Seguimiento Docente', 'Encargado/a de Homeschooling', 'Encargado/a Homeschooling'].includes(s.rol));
+      const teachers = STATE.staff.filter(s => ['Docente', 'Seguimiento Docente', 'Encargado/a Homeschooling', 'Encargado/a de Homeschooling'].includes(s.rol));
       if (!STATE.meetTeacherCI && teachers[0]) STATE.meetTeacherCI = teachers[0].ci;
 
       const { data: meetings, error } = await sb.from('reuniones').select('*').order('fecha').order('hora_inicio');
       if (error) throw error;
 
       const staffMap = {};
-      STATE.staff.forEach(s => { staffMap[s.ci] = s.nombre_completo; });
+      STATE.staff.forEach(s => { staffMap[s.ci] = getStaffName(s); });
       const studentMap = {};
       STATE.students.forEach(s => { studentMap[s.id] = s; });
 
-      // Calendario mensual interactivo para elegir fecha y ver días ocupados/disponibles
       const y = STATE.meetYear, m = STATE.meetMonth;
       const daysInMonth = new Date(y, m + 1, 0).getDate();
       const firstWeekday = (new Date(y, m, 1).getDay() + 6) % 7;
@@ -1403,54 +1701,43 @@
         else if (booked > 0) cls = 'bg-amber-50 border-amber-300 text-[#1F2937] font-semibold';
 
         miniCells += `
-          <button type="button" onclick="STATE.meetDate='${ymd}';renderTab()"
-            class="p-1.5 rounded border text-xs text-center transition-colors ${cls}">
+          <button type="button" onclick="STATE.meetDate='${ymd}';renderTab()" class="p-1.5 rounded-lg border text-xs text-center transition-colors ${cls}">
             <span class="block">${d}</span>
             <span class="block text-[9px] ${isSelected ? 'text-white/90' : 'text-[#6B6B6B]'}">${booked > 0 ? booked + ' citas' : 'Libre'}</span>
           </button>`;
       }
 
-      // Horarios del día seleccionado para el docente elegido
       const occupiedTimes = teacherMeetings.filter(r => r.fecha === STATE.meetDate).map(r => (r.hora_inicio || '').slice(0, 5));
-
-      const visibleMeetings = isStaff()
-        ? (meetings || [])
-        : (meetings || []).filter(r => String(r.familia_id) === String(STATE.user.familiaId));
+      const visibleMeetings = isStaff() ? (meetings || []) : (meetings || []).filter(r => String(r.familia_id) === String(STATE.user.familiaId));
 
       main.innerHTML = `
         <div class="space-y-6">
           <div>
-            <h2 class="text-lg font-bold text-[#1F2937]">Calendario de Citas (Atención a Padres)</h2>
-            <p class="text-xs text-[#6B6B6B]">Seleccione un docente y una fecha para consultar disponibilidad en tiempo real y agendar su cita sin choques de horario.</p>
+            <h2 class="text-lg font-bold text-[#1F2937]">Citas (Atención a Padres)</h2>
+            <p class="text-xs text-[#6B6B6B]">Consulte la disponibilidad real del docente y agende su cita sin choques de horario.</p>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <!-- Panel izquierdo: Selector de Docente + Calendario Mensual -->
             <div class="lg:col-span-6 card p-5 space-y-4">
               <div>
-                <label class="block text-xs font-semibold text-[#1F2937] mb-1">1. Seleccione Docente / Responsable</label>
-                <select onchange="STATE.meetTeacherCI=this.value;renderTab()" class="w-full border border-[#E5E7EB] rounded-md px-3 py-2 text-xs">
-                  ${teachers.map(t => `<option value="${t.ci}" ${STATE.meetTeacherCI===t.ci?'selected':''}>${esc(t.nombre_completo)} — ${esc(t.rol)}</option>`).join('')}
+                <label class="block text-xs font-semibold text-[#1F2937] mb-1">1. Seleccione Docente</label>
+                <select onchange="STATE.meetTeacherCI=this.value;renderTab()" class="w-full border border-[#E5E7EB] rounded-lg px-3 py-2 text-xs">
+                  ${teachers.map(t => `<option value="${t.ci}" ${STATE.meetTeacherCI===t.ci?'selected':''}>${esc(getStaffName(t))} — ${esc(t.rol)}</option>`).join('')}
                 </select>
               </div>
-
-              <div class="flex items-center justify-between pt-1">
-                <span class="text-xs font-semibold text-[#1F2937]">2. Elija una fecha (${MONTHS_ES[m]} ${y})</span>
-                <div class="inline-flex items-center border border-[#E5E7EB] rounded">
-                  <button type="button" onclick="changeMeetMonth(-1)" class="p-1.5 text-[#6B6B6B] hover:text-[#1F2937]">${ICONS.chevLeft}</button>
-                  <button type="button" onclick="changeMeetMonth(1)" class="p-1.5 text-[#6B6B6B] hover:text-[#1F2937]">${ICONS.chevRight}</button>
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-[#1F2937]">2. Fecha (${MONTHS_ES[m]} ${y})</span>
+                <div class="inline-flex items-center border border-[#E5E7EB] rounded-lg">
+                  <button type="button" onclick="changeMeetMonth(-1)" class="p-1.5 text-[#6B6B6B]">${ICONS.chevLeft}</button>
+                  <button type="button" onclick="changeMeetMonth(1)" class="p-1.5 text-[#6B6B6B]">${ICONS.chevRight}</button>
                 </div>
               </div>
-
               <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold uppercase text-[#6B6B6B]">
                 ${DAYS_SHORT.map(d => `<div>${d}</div>`).join('')}
               </div>
-              <div class="grid grid-cols-7 gap-1">
-                ${miniCells}
-              </div>
+              <div class="grid grid-cols-7 gap-1">${miniCells}</div>
             </div>
 
-            <!-- Panel derecho: Horarios disponibles del día -->
             <div class="lg:col-span-6 card p-5 space-y-4">
               <div>
                 <h3 class="text-sm font-bold text-[#1F2937]">3. Horarios para el ${STATE.meetDate}</h3>
@@ -1460,13 +1747,13 @@
                 ${APPOINTMENT_SLOTS.map(s => {
                   const isBusy = occupiedTimes.includes(s.start);
                   if (isBusy) {
-                    return `<button type="button" disabled class="px-2.5 py-2.5 rounded-md border border-[#B31B1B]/30 bg-[#FDF2F2] text-[#B31B1B] text-xs font-medium cursor-not-allowed">
+                    return `<button type="button" disabled class="px-2.5 py-2.5 rounded-lg border border-[#B31B1B]/30 bg-[#FDF2F2] text-[#B31B1B] text-xs font-medium cursor-not-allowed">
                       <span class="block line-through">${s.start} - ${s.end}</span>
                       <span class="block text-[10px] font-semibold">Ocupado</span>
                     </button>`;
                   }
                   return `<button type="button" onclick="openBookAppointmentModal('${STATE.meetTeacherCI}','${STATE.meetDate}','${s.start}','${s.end}')"
-                    class="px-2.5 py-2.5 rounded-md border border-emerald-600/30 bg-emerald-50/60 hover:bg-[#B31B1B] hover:text-white hover:border-[#B31B1B] text-[#1F2937] text-xs font-semibold transition-colors">
+                    class="px-2.5 py-2.5 rounded-lg border border-emerald-600/30 bg-emerald-50/60 hover:bg-[#B31B1B] hover:text-white hover:border-[#B31B1B] text-[#1F2937] text-xs font-semibold transition-colors">
                     <span class="block">${s.start} - ${s.end}</span>
                     <span class="block text-[10px] font-medium opacity-80">Disponible</span>
                   </button>`;
@@ -1475,47 +1762,33 @@
             </div>
           </div>
 
-          <!-- Listado de Citas Agendadas -->
           <div class="card overflow-x-auto">
-            <div class="p-3.5 bg-[#F4F5F7] border-b border-[#E5E7EB] font-bold text-xs text-[#1F2937]">Citas Agendadas (${visibleMeetings.length})</div>
+            <div class="p-3.5 bg-[#F8F9FA] border-b border-[#E5E7EB] font-bold text-xs text-[#1F2937]">Citas Agendadas (${visibleMeetings.length})</div>
             <table class="w-full text-left text-xs border-collapse">
-              <thead class="bg-[#F4F5F7] text-[#6B6B6B] uppercase text-[11px] font-semibold border-b border-[#E5E7EB]">
+              <thead class="bg-[#F8F9FA] text-[#6B6B6B] uppercase text-[11px] font-semibold border-b border-[#E5E7EB]">
                 <tr><th class="p-3">Fecha y Hora</th><th class="p-3">Docente</th><th class="p-3">Estudiante / Motivo</th><th class="p-3">Estado</th><th class="p-3">Acciones</th></tr>
               </thead>
               <tbody class="divide-y divide-[#E5E7EB]">
-                ${visibleMeetings.length === 0 ? '<tr><td colspan="5" class="p-4 text-center text-[#6B6B6B]">No hay citas programadas.</td></tr>' : visibleMeetings.map(r => {
+                ${visibleMeetings.length === 0 ? '<tr><td colspan="5" class="p-4 text-center text-[#6B6B6B]">No hay citas agendadas.</td></tr>' : visibleMeetings.map(r => {
                   const st = studentMap[r.estudiante_id];
                   const fam = STATE.familiesMap[r.familia_id];
-                  const waRaw = cleanCI(fam ? (fam.whatsapp_padre || fam.whatsapp_madre) : '');
-                  const waNum = waRaw ? (waRaw.startsWith('591') ? waRaw : '591' + waRaw) : '';
-                  const waText = `Colegio Alexander von Humboldt: Recordatorio de cita el ${r.fecha} a las ${(r.hora_inicio||'').slice(0,5)} con ${staffMap[r.docente_ci] || 'Docente'}.`;
                   return `<tr>
                     <td class="p-3 font-semibold whitespace-nowrap">${esc(r.fecha)} | ${esc((r.hora_inicio||'').slice(0,5))} - ${esc((r.hora_fin||'').slice(0,5))}</td>
                     <td class="p-3">${esc(staffMap[r.docente_ci] || r.docente_ci)}</td>
-                    <td class="p-3">
-                      ${st ? `<span class="font-semibold text-[#1F2937] block">${esc(st.nombre_completo)} (${esc(st.curso)})</span>` : ''}
-                      <span class="text-[#6B6B6B]">${esc(r.motivo || '')}</span>
-                    </td>
+                    <td class="p-3">${st ? `<strong class="block">${esc(st.nombre_completo)}</strong>` : ''}<span class="text-[#6B6B6B]">${esc(r.motivo || '')}</span></td>
                     <td class="p-3">
                       ${isStaff() ? `
                         <select onchange="updateMeetingStatus(${r.id}, this.value)" class="border border-[#E5E7EB] rounded px-2 py-1 text-xs font-semibold">
                           ${['Pendiente','Confirmada','Realizada','Cancelada'].map(e=>`<option ${r.estado===e?'selected':''}>${e}</option>`).join('')}
-                        </select>` : `<span class="px-2 py-0.5 rounded bg-[#F4F5F7] border border-[#E5E7EB] font-semibold">${esc(r.estado)}</span>`}
+                        </select>` : `<span class="px-2 py-0.5 rounded bg-[#F8F9FA] border border-[#E5E7EB] font-semibold">${esc(r.estado)}</span>`}
                     </td>
                     <td class="p-3">
-                      <div class="flex flex-wrap gap-2">
-                        ${waNum ? `<a href="https://wa.me/${waNum}?text=${encodeURIComponent(waText)}" target="_blank" rel="noopener noreferrer" class="text-[#1F2937] hover:text-[#B31B1B] font-semibold underline">WhatsApp</a>` : ''}
-                        ${isStaff() ? `<button type="button" onclick='generateActaFromMeeting(${JSON.stringify({
-                          fecha: r.fecha,
-                          hora: (r.hora_inicio||'').slice(0,5),
-                          estudiante_id: r.estudiante_id,
-                          estudiante_nombre: st ? st.nombre_completo : '',
-                          curso: st ? `${st.seccion} - ${st.curso} (${st.paralelo})` : '',
-                          padre: fam ? [fam.nombre_padre, fam.nombre_madre].filter(Boolean).join(' / ') : '',
-                          docente: staffMap[r.docente_ci] || STATE.user.name,
-                          motivo: r.motivo || ''
-                        }).replace(/'/g, "&#39;")})' class="text-[#B31B1B] font-semibold hover:underline">Generar Acta de Reunión</button>` : ''}
-                      </div>
+                      ${isStaff() ? `<button type="button" onclick='generateActaFromMeeting(${JSON.stringify({
+                        fecha: r.fecha, hora: (r.hora_inicio||'').slice(0,5), estudiante_id: r.estudiante_id,
+                        curso: st ? `${st.seccion} - ${st.curso} (${st.paralelo})` : '',
+                        padre: fam ? [fam.nombre_padre, fam.nombre_madre].filter(Boolean).join(' / ') : '',
+                        docente: staffMap[r.docente_ci] || STATE.user.name, motivo: r.motivo || ''
+                      }).replace(/'/g, "&#39;")})' class="text-[#B31B1B] font-semibold hover:underline">Generar Acta de Reunión</button>` : '--'}
                     </td>
                   </tr>`;
                 }).join('')}
@@ -1534,91 +1807,64 @@
 
     function openBookAppointmentModal(docenteCI, fecha, start, end) {
       const teacher = STATE.staff.find(s => s.ci === docenteCI);
-      const list = STATE.students;
       openModal(`
-        <h3 class="text-base font-bold text-[#1F2937] mb-3">Confirmar Cita de Atención a Padres</h3>
+        <h3 class="text-base font-bold text-[#1F2937] mb-3">Confirmar Cita</h3>
         <form onsubmit="saveAppointment(event,'${docenteCI}','${fecha}','${start}','${end}')" class="space-y-3 text-xs">
-          <div class="p-3 rounded bg-[#F4F5F7] border border-[#E5E7EB] space-y-1">
-            <p><strong>Docente:</strong> ${esc(teacher ? teacher.nombre_completo : docenteCI)}</p>
+          <div class="p-3 rounded-lg bg-[#F8F9FA] border border-[#E5E7EB] space-y-1">
+            <p><strong>Docente:</strong> ${esc(teacher ? getStaffName(teacher) : docenteCI)}</p>
             <p><strong>Fecha y Hora:</strong> ${fecha} | ${start} - ${end}</p>
           </div>
-          <div>
-            <label class="block font-semibold text-[#6B6B6B] mb-1">Estudiante</label>
-            <select name="estudiante_id" class="w-full border border-[#E5E7EB] rounded px-3 py-2">
-              ${list.length === 0 ? '<option value="">General</option>' : list.map(s => `<option value="${s.id}" ${String(STATE.selectedStudentId)===String(s.id)?'selected':''}>${esc(s.nombre_completo)} — ${esc(s.curso)} (${esc(s.paralelo)})</option>`).join('')}
-            </select>
-          </div>
-          <div>
-            <label class="block font-semibold text-[#6B6B6B] mb-1">Motivo de la reunión</label>
-            <textarea name="motivo" rows="3" required placeholder="Describa brevemente el tema a tratar..." class="w-full border border-[#E5E7EB] rounded px-3 py-2"></textarea>
-          </div>
-          <button type="submit" class="w-full bg-[#B31B1B] hover:bg-[#8E1515] text-white font-semibold py-2.5 rounded-md">Confirmar y Agendar Cita</button>
+          <select name="estudiante_id" class="w-full border border-[#E5E7EB] rounded-lg px-3 py-2">
+            ${STATE.students.length === 0 ? '<option value="">General</option>' : STATE.students.map(s => `<option value="${s.id}" ${String(STATE.selectedStudentId)===String(s.id)?'selected':''}>${esc(s.nombre_completo)} — ${esc(s.curso)} (${esc(s.paralelo)})</option>`).join('')}
+          </select>
+          <textarea name="motivo" rows="3" required placeholder="Motivo de la reunión..." class="w-full border border-[#E5E7EB] rounded-lg px-3 py-2"></textarea>
+          <button type="submit" class="w-full bg-[#B31B1B] hover:bg-[#8F1515] text-white font-semibold py-2.5 rounded-lg">Agendar Cita</button>
         </form>`);
     }
 
     async function saveAppointment(e, docenteCI, fecha, start, end) {
       e.preventDefault();
-      // Verificación anti-choque en tiempo real
-      const { data: clash } = await sb.from('reuniones')
-        .select('id').eq('docente_ci', docenteCI).eq('fecha', fecha).eq('hora_inicio', start).neq('estado', 'Cancelada');
+      const { data: clash } = await sb.from('reuniones').select('id').eq('docente_ci', docenteCI).eq('fecha', fecha).eq('hora_inicio', start).neq('estado', 'Cancelada');
       if (clash && clash.length > 0) {
-        showToast('Horario ocupado: ese docente ya tiene una cita en esa franja.');
+        showToast('Horario ocupado: seleccione otra franja.');
         closeModal(); renderTab(); return;
       }
-
       const fd = new FormData(e.target);
       const estId = fd.get('estudiante_id') ? Number(fd.get('estudiante_id')) : null;
       const stObj = STATE.students.find(s => s.id === estId);
 
       const { error } = await sb.from('reuniones').insert([{
-        docente_ci: docenteCI,
-        familia_id: STATE.user.familiaId || (stObj ? stObj.familia_id : null),
-        estudiante_id: estId,
-        fecha, hora_inicio: start, hora_fin: end,
-        motivo: fd.get('motivo'),
-        estado: isStaff() ? 'Confirmada' : 'Pendiente',
+        docente_ci: docenteCI, familia_id: STATE.user.familiaId || (stObj ? stObj.familia_id : null),
+        estudiante_id: estId, fecha, hora_inicio: start, hora_fin: end,
+        motivo: fd.get('motivo'), estado: isStaff() ? 'Confirmada' : 'Pendiente',
         solicitado_por: isStaff() ? STATE.user.role : 'Padre de Familia'
       }]);
-      if (error) {
-        if (error.code === '23505') showToast('Conflicto de horario: esa franja acaba de ser reservada.');
-        else showErrorBanner(error, 'Agendar cita');
-        return;
-      }
+      if (error) { showErrorBanner(error, 'Agendar cita'); return; }
       closeModal(); showToast('Cita agendada correctamente'); renderTab();
     }
 
     async function updateMeetingStatus(id, estado) {
       const { error } = await sb.from('reuniones').update({ estado }).eq('id', id);
-      if (error) { showErrorBanner(error, 'Actualizar estado'); return; }
-      showToast('Estado de cita actualizado'); renderTab();
+      if (error) { showErrorBanner(error, 'Actualizar cita'); return; }
+      showToast('Estado actualizado'); renderTab();
     }
 
     function generateActaFromMeeting(prefill) {
-      STATE.actaPrefill = prefill;
       navigate('actas');
       setTimeout(() => openActaModal(prefill), 150);
     }
 
     // =========================================================
-    // 14. MÓDULO 10: ACTAS DE REUNIÓN (FORMATO OFICIAL A4)
+    // 15. MÓDULO 10: ACTAS DE REUNIÓN (FORMATO OFICIAL A4)
     // =========================================================
     function parseActaRecord(a) {
-      // Compatibilidad total: intenta leer formato estructurado o texto plano
       let meta = { hora: '', modalidad: 'Presencial', curso: '', padre: '', docente: '', motivo: '', seguimiento: '', observaciones: '' };
       try {
         if (a.temas_tratados && a.temas_tratados.startsWith('__ACTA_JSON__:')) {
-          const parsed = JSON.parse(a.temas_tratados.replace('__ACTA_JSON__:', ''));
-          return { ...meta, ...parsed, id: a.id, fecha: a.fecha, acuerdos: a.acuerdos || '' };
+          return { ...meta, ...JSON.parse(a.temas_tratados.replace('__ACTA_JSON__:', '')), id: a.id, fecha: a.fecha, acuerdos: a.acuerdos || '' };
         }
       } catch (e) {}
-      return {
-        ...meta,
-        id: a.id,
-        fecha: a.fecha,
-        padre: a.asistentes || '',
-        desarrollo: a.temas_tratados || '',
-        acuerdos: a.acuerdos || ''
-      };
+      return { ...meta, id: a.id, fecha: a.fecha, padre: a.asistentes || '', desarrollo: a.temas_tratados || '', acuerdos: a.acuerdos || '' };
     }
 
     async function renderActas(main) {
@@ -1635,14 +1881,13 @@
         <div class="space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 class="text-lg font-bold text-[#1F2937]">Actas de Reunión (Formato Oficial)</h2>
-              <p class="text-xs text-[#6B6B6B]">Registro institucional de reuniones con padres de familia con vista previa A4 imprimible.</p>
+              <h2 class="text-lg font-bold text-[#1F2937]">Actas de Reunión (Formato Oficial A4)</h2>
+              <p class="text-xs text-[#6B6B6B]">Registro institucional de acuerdos con impresión profesional.</p>
             </div>
-            ${isStaff() ? `<button type="button" onclick="openActaModal()" class="inline-flex items-center gap-1.5 bg-[#B31B1B] hover:bg-[#8E1515] text-white text-xs font-semibold px-3.5 py-2 rounded-md">${ICONS.plus}<span>Nueva Acta Oficial</span></button>` : ''}
+            ${isStaff() ? `<button type="button" onclick="openActaModal()" class="inline-flex items-center gap-1.5 bg-[#B31B1B] hover:bg-[#8F1515] text-white text-xs font-semibold px-3.5 py-2 rounded-lg">${ICONS.plus}<span>Nueva Acta Oficial</span></button>` : ''}
           </div>
-
           <div class="space-y-3">
-            ${(actas || []).length === 0 ? '<div class="card p-6 text-center text-xs text-[#6B6B6B]">No hay actas de reunión registradas.</div>' : (actas || []).map(raw => {
+            ${(actas || []).length === 0 ? '<div class="card p-6 text-center text-xs text-[#6B6B6B]">No hay actas registradas.</div>' : (actas || []).map(raw => {
               const a = parseActaRecord(raw);
               const estObj = studentMap[raw.estudiante_id];
               const estName = a.estudiante || (estObj ? estObj.nombre_completo : 'General');
@@ -1651,19 +1896,13 @@
                   <div class="flex flex-wrap justify-between items-center gap-2 border-b border-[#E5E7EB] pb-2">
                     <div>
                       <strong class="text-[#B31B1B] text-sm">Acta N° ${String(raw.id).padStart(4, '0')} — Gestión 2026</strong>
-                      <span class="ml-2 text-[#6B6B6B]">${esc(a.fecha)} ${a.hora ? '| ' + esc(a.hora) : ''} (${esc(a.modalidad || 'Presencial')})</span>
+                      <span class="ml-2 text-[#6B6B6B]">${esc(a.fecha)} ${a.hora ? '| ' + esc(a.hora) : ''}</span>
                     </div>
                     <button type="button" onclick='openPrintActaModal(${JSON.stringify({ ...a, estudiante: estName }).replace(/'/g, "&#39;")})'
-                      class="inline-flex items-center gap-1.5 bg-[#1F2937] hover:bg-[#111827] text-white font-semibold px-3 py-1.5 rounded-md">
-                      ${ICONS.printer}<span>Ver / Imprimir Acta Oficial</span>
-                    </button>
+                      class="inline-flex items-center gap-1.5 bg-[#1F2937] hover:bg-[#111827] text-white font-semibold px-3 py-1.5 rounded-lg">${ICONS.printer}<span>Ver / Imprimir Acta A4</span></button>
                   </div>
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[#6B6B6B]">
-                    <p><strong class="text-[#1F2937]">Estudiante:</strong> ${esc(estName)} ${a.curso ? '(' + esc(a.curso) + ')' : ''}</p>
-                    <p><strong class="text-[#1F2937]">Asistentes:</strong> ${esc(a.padre || raw.asistentes || '--')}</p>
-                  </div>
-                  ${a.motivo ? `<p><strong class="text-[#1F2937]">Motivo:</strong> ${esc(a.motivo)}</p>` : ''}
-                  <div class="p-3 bg-[#F4F5F7] border border-[#E5E7EB] rounded whitespace-pre-line"><strong class="text-[#1F2937]">Acuerdos y Compromisos:</strong>\n${esc(a.acuerdos)}</div>
+                  <p><strong>Estudiante:</strong> ${esc(estName)} | <strong>Asistentes:</strong> ${esc(a.padre || raw.asistentes || '--')}</p>
+                  <div class="p-3 bg-[#F8F9FA] border border-[#E5E7EB] rounded-lg whitespace-pre-line"><strong>Acuerdos:</strong>\n${esc(a.acuerdos)}</div>
                 </article>`;
             }).join('')}
           </div>
@@ -1677,57 +1916,26 @@
         <h3 class="text-base font-bold text-[#1F2937] mb-3">Redactar Acta de Reunión Oficial</h3>
         <form onsubmit="saveActa(event)" class="space-y-3 text-xs">
           <div class="grid grid-cols-3 gap-2">
-            <div>
-              <label class="block font-semibold text-[#6B6B6B] mb-1">Fecha</label>
-              <input type="date" name="fecha" value="${esc(p.fecha || new Date().toISOString().slice(0,10))}" required class="w-full border border-[#E5E7EB] rounded px-2.5 py-2" />
-            </div>
-            <div>
-              <label class="block font-semibold text-[#6B6B6B] mb-1">Hora</label>
-              <input type="time" name="hora" value="${esc(p.hora || '09:00')}" required class="w-full border border-[#E5E7EB] rounded px-2.5 py-2" />
-            </div>
-            <div>
-              <label class="block font-semibold text-[#6B6B6B] mb-1">Modalidad</label>
-              <select name="modalidad" class="w-full border border-[#E5E7EB] rounded px-2.5 py-2">
-                <option>Presencial</option><option>Virtual</option>
-              </select>
-            </div>
+            <input type="date" name="fecha" value="${esc(p.fecha || new Date().toISOString().slice(0,10))}" required class="border border-[#E5E7EB] rounded-lg px-2.5 py-2" />
+            <input type="time" name="hora" value="${esc(p.hora || '09:00')}" required class="border border-[#E5E7EB] rounded-lg px-2.5 py-2" />
+            <select name="modalidad" class="border border-[#E5E7EB] rounded-lg px-2.5 py-2"><option>Presencial</option><option>Virtual</option></select>
           </div>
-
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <div>
-              <label class="block font-semibold text-[#6B6B6B] mb-1">Estudiante</label>
-              <select name="estudiante_id" class="w-full border border-[#E5E7EB] rounded px-2.5 py-2">
-                <option value="">General / Sin estudiante específico</option>
-                ${STATE.students.map(s => `<option value="${s.id}" ${(p.estudiante_id ? String(p.estudiante_id)===String(s.id) : (st && st.id===s.id)) ? 'selected' : ''}>${esc(s.nombre_completo)} (${esc(s.curso)} - ${esc(s.paralelo)})</option>`).join('')}
-              </select>
-            </div>
-            <div>
-              <label class="block font-semibold text-[#6B6B6B] mb-1">Nivel / Curso</label>
-              <input name="curso" value="${esc(p.curso || (st ? `${st.seccion} - ${st.curso} (${st.paralelo})` : ''))}" placeholder="Ej. Elementary - 3ro de Primaria (A)" class="w-full border border-[#E5E7EB] rounded px-2.5 py-2" />
-            </div>
+            <select name="estudiante_id" class="border border-[#E5E7EB] rounded-lg px-2.5 py-2">
+              <option value="">General</option>
+              ${STATE.students.map(s => `<option value="${s.id}" ${(p.estudiante_id ? String(p.estudiante_id)===String(s.id) : (st && st.id===s.id)) ? 'selected' : ''}>${esc(s.nombre_completo)}</option>`).join('')}
+            </select>
+            <input name="curso" value="${esc(p.curso || (st ? `${st.seccion} - ${st.curso} (${st.paralelo})` : ''))}" placeholder="Nivel / Curso" class="border border-[#E5E7EB] rounded-lg px-2.5 py-2" />
           </div>
-
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <input name="padre" value="${esc(p.padre || '')}" required placeholder="Padre / Madre / Tutor asistente" class="w-full border border-[#E5E7EB] rounded px-3 py-2" />
-            <input name="docente" value="${esc(p.docente || STATE.user.name)}" required placeholder="Docente / Autoridad presente" class="w-full border border-[#E5E7EB] rounded px-3 py-2" />
+            <input name="padre" value="${esc(p.padre || '')}" required placeholder="Padre / Madre / Tutor" class="border border-[#E5E7EB] rounded-lg px-3 py-2" />
+            <input name="docente" value="${esc(p.docente || STATE.user.name)}" required placeholder="Responsable del Colegio" class="border border-[#E5E7EB] rounded-lg px-3 py-2" />
           </div>
-
-          <input name="motivo" value="${esc(p.motivo || '')}" required placeholder="Motivo de la reunión" class="w-full border border-[#E5E7EB] rounded px-3 py-2" />
-          <textarea name="desarrollo" rows="3" required placeholder="Desarrollo y temas tratados durante la reunión..." class="w-full border border-[#E5E7EB] rounded px-3 py-2"></textarea>
-          <textarea name="acuerdos" rows="3" required placeholder="Acuerdos y compromisos asumidos por ambas partes..." class="w-full border border-[#E5E7EB] rounded px-3 py-2"></textarea>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <div>
-              <label class="block font-semibold text-[#6B6B6B] mb-1">Fecha de seguimiento (opcional)</label>
-              <input type="date" name="seguimiento" class="w-full border border-[#E5E7EB] rounded px-2.5 py-2" />
-            </div>
-            <div>
-              <label class="block font-semibold text-[#6B6B6B] mb-1">Observaciones adicionales</label>
-              <input name="observaciones" placeholder="Opcional" class="w-full border border-[#E5E7EB] rounded px-2.5 py-2" />
-            </div>
-          </div>
-
-          <button type="submit" class="w-full bg-[#B31B1B] hover:bg-[#8E1515] text-white font-semibold py-2.5 rounded-md">Guardar Acta Oficial</button>
+          <input name="motivo" value="${esc(p.motivo || '')}" required placeholder="Motivo de la reunión" class="w-full border border-[#E5E7EB] rounded-lg px-3 py-2" />
+          <textarea name="desarrollo" rows="3" required placeholder="Desarrollo y temas tratados..." class="w-full border border-[#E5E7EB] rounded-lg px-3 py-2"></textarea>
+          <textarea name="acuerdos" rows="3" required placeholder="Acuerdos y compromisos..." class="w-full border border-[#E5E7EB] rounded-lg px-3 py-2"></textarea>
+          <input type="date" name="seguimiento" class="w-full border border-[#E5E7EB] rounded-lg px-3 py-2" title="Fecha de seguimiento" />
+          <button type="submit" class="w-full bg-[#B31B1B] hover:bg-[#8F1515] text-white font-semibold py-2.5 rounded-lg">Guardar Acta Oficial</button>
         </form>`);
     }
 
@@ -1736,27 +1944,14 @@
       const fd = new FormData(e.target);
       const estId = fd.get('estudiante_id') ? Number(fd.get('estudiante_id')) : null;
       const stObj = STATE.students.find(s => s.id === estId);
-
-      const payloadObj = {
-        hora: fd.get('hora'),
-        modalidad: fd.get('modalidad'),
-        estudiante: stObj ? stObj.nombre_completo : 'General',
-        curso: fd.get('curso'),
-        padre: fd.get('padre'),
-        docente: fd.get('docente'),
-        motivo: fd.get('motivo'),
-        desarrollo: fd.get('desarrollo'),
-        seguimiento: fd.get('seguimiento') || '',
-        observaciones: fd.get('observaciones') || ''
+      const payload = {
+        hora: fd.get('hora'), modalidad: fd.get('modalidad'), estudiante: stObj ? stObj.nombre_completo : 'General',
+        curso: fd.get('curso'), padre: fd.get('padre'), docente: fd.get('docente'),
+        motivo: fd.get('motivo'), desarrollo: fd.get('desarrollo'), seguimiento: fd.get('seguimiento') || ''
       };
-
       const { error } = await sb.from('actas_reunion').insert([{
-        estudiante_id: estId,
-        fecha: fd.get('fecha'),
-        asistentes: `${fd.get('padre')} / ${fd.get('docente')}`,
-        temas_tratados: '__ACTA_JSON__:' + JSON.stringify(payloadObj),
-        acuerdos: fd.get('acuerdos'),
-        creado_por_ci: STATE.user.ci
+        estudiante_id: estId, fecha: fd.get('fecha'), asistentes: `${fd.get('padre')} / ${fd.get('docente')}`,
+        temas_tratados: '__ACTA_JSON__:' + JSON.stringify(payload), acuerdos: fd.get('acuerdos'), creado_por_ci: STATE.user.ci
       }]);
       if (error) { showErrorBanner(error, 'Guardar acta'); return; }
       closeModal(); showToast('Acta oficial guardada'); renderTab();
@@ -1765,78 +1960,49 @@
     function openPrintActaModal(a) {
       openModal(`
         <div class="a4-sheet space-y-5 text-xs text-[#1F2937]">
-          <!-- Encabezado oficial A4 -->
           <div class="flex items-center justify-between gap-4 pb-4 border-b-2 border-[#B31B1B]">
             <div class="flex items-center gap-3">
               <div class="w-14 h-14 shrink-0 flex items-center justify-center">${renderLogoHTML('w-14 h-14')}</div>
               <div>
-                <h2 class="text-sm font-bold uppercase tracking-wide text-[#1F2937]">Colegio Alexander von Humboldt</h2>
-                <p class="text-xs font-bold text-[#B31B1B] uppercase mt-0.5">Acta de Reunión con Padres de Familia</p>
+                <h2 class="text-sm font-bold uppercase text-[#1F2937]">Colegio Alexander von Humboldt</h2>
+                <p class="text-xs font-bold text-[#B31B1B] uppercase">Acta de Reunión con Padres de Familia</p>
                 <p class="text-[11px] text-[#6B6B6B]">Gestión Académica 2026</p>
               </div>
             </div>
-            <div class="text-right">
-              <span class="inline-block px-2.5 py-1 rounded border border-[#B31B1B] text-[#B31B1B] font-bold text-xs">ACTA N° ${String(a.id).padStart(4, '0')}</span>
-            </div>
+            <span class="px-2.5 py-1 rounded border border-[#B31B1B] text-[#B31B1B] font-bold">ACTA N° ${String(a.id).padStart(4, '0')}</span>
           </div>
 
-          <!-- Cuadro de metadatos -->
-          <div class="grid grid-cols-2 gap-2.5 p-3.5 bg-[#F4F5F7] border border-[#E5E7EB] rounded">
+          <div class="grid grid-cols-2 gap-2.5 p-3.5 bg-[#F8F9FA] border border-[#E5E7EB] rounded-lg">
             <p><strong>Fecha:</strong> ${esc(a.fecha)}</p>
             <p><strong>Hora / Modalidad:</strong> ${esc(a.hora || '--')} — ${esc(a.modalidad || 'Presencial')}</p>
             <p><strong>Estudiante:</strong> ${esc(a.estudiante || 'General')}</p>
             <p><strong>Nivel / Curso:</strong> ${esc(a.curso || '--')}</p>
             <p><strong>Padre / Madre / Tutor:</strong> ${esc(a.padre || '--')}</p>
-            <p><strong>Docente / Autoridad:</strong> ${esc(a.docente || '--')}</p>
+            <p><strong>Responsable del Colegio:</strong> ${esc(a.docente || '--')}</p>
           </div>
 
-          <!-- Secciones formales -->
-          <div class="space-y-3.5">
-            <div>
-              <h4 class="font-bold uppercase text-[11px] text-[#B31B1B] border-b border-[#E5E7EB] pb-1 mb-1.5">1. Motivo de la Reunión</h4>
-              <p class="leading-relaxed">${esc(a.motivo || 'Reunión de seguimiento escolar.')}</p>
-            </div>
-            <div>
-              <h4 class="font-bold uppercase text-[11px] text-[#B31B1B] border-b border-[#E5E7EB] pb-1 mb-1.5">2. Desarrollo y Temas Tratados</h4>
-              <p class="whitespace-pre-line leading-relaxed">${esc(a.desarrollo || '--')}</p>
-            </div>
-            <div>
-              <h4 class="font-bold uppercase text-[11px] text-[#B31B1B] border-b border-[#E5E7EB] pb-1 mb-1.5">3. Acuerdos y Compromisos</h4>
-              <div class="p-3 bg-[#F4F5F7] border border-[#E5E7EB] rounded whitespace-pre-line leading-relaxed">${esc(a.acuerdos || '--')}</div>
-            </div>
-            ${(a.seguimiento || a.observaciones) ? `
-              <div>
-                <h4 class="font-bold uppercase text-[11px] text-[#B31B1B] border-b border-[#E5E7EB] pb-1 mb-1.5">4. Seguimiento y Observaciones</h4>
-                ${a.seguimiento ? `<p><strong>Fecha de seguimiento:</strong> ${esc(a.seguimiento)}</p>` : ''}
-                ${a.observaciones ? `<p class="mt-1">${esc(a.observaciones)}</p>` : ''}
-              </div>` : ''}
+          <div class="space-y-3">
+            <div><h4 class="font-bold uppercase text-[11px] text-[#B31B1B] border-b border-[#E5E7EB] pb-1 mb-1">1. Motivo</h4><p>${esc(a.motivo || '--')}</p></div>
+            <div><h4 class="font-bold uppercase text-[11px] text-[#B31B1B] border-b border-[#E5E7EB] pb-1 mb-1">2. Desarrollo y Temas Tratados</h4><p class="whitespace-pre-line">${esc(a.desarrollo || '--')}</p></div>
+            <div><h4 class="font-bold uppercase text-[11px] text-[#B31B1B] border-b border-[#E5E7EB] pb-1 mb-1">3. Acuerdos y Compromisos</h4><div class="p-3 bg-[#F8F9FA] border border-[#E5E7EB] rounded-lg whitespace-pre-line">${esc(a.acuerdos || '--')}</div></div>
+            ${a.seguimiento ? `<p><strong>Fecha de seguimiento:</strong> ${esc(a.seguimiento)}</p>` : ''}
           </div>
 
-          <!-- Firmas oficiales -->
           <div class="pt-12 grid grid-cols-3 gap-6 text-center text-[11px] text-[#6B6B6B]">
-            <div>
-              <div class="border-t border-[#1F2937] pt-1.5 font-semibold text-[#1F2937]">Firma Padre / Madre / Tutor</div>
-              <p class="text-[10px]">${esc(a.padre || '')}</p>
-            </div>
-            <div>
-              <div class="border-t border-[#1F2937] pt-1.5 font-semibold text-[#1F2937]">Firma Docente</div>
-              <p class="text-[10px]">${esc(a.docente || '')}</p>
-            </div>
-            <div>
-              <div class="border-t border-[#1F2937] pt-1.5 font-semibold text-[#1F2937]">Dirección / Seguimiento Docente</div>
-              <p class="text-[10px]">Visto Bueno</p>
-            </div>
+            <div><div class="border-t border-[#1F2937] pt-1.5 font-semibold text-[#1F2937]">Responsable del Colegio</div></div>
+            <div><div class="border-t border-[#1F2937] pt-1.5 font-semibold text-[#1F2937]">Padre / Madre / Tutor</div></div>
+            <div><div class="border-t border-[#1F2937] pt-1.5 font-semibold text-[#1F2937]">Dirección / Seguimiento</div></div>
           </div>
 
           <div class="no-print pt-4 border-t border-[#E5E7EB] flex justify-end gap-2">
-            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-md border border-[#E5E7EB] text-xs font-semibold text-[#6B6B6B]">Cerrar</button>
-            <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 bg-[#B31B1B] hover:bg-[#8E1515] text-white text-xs font-semibold px-4 py-2 rounded-md">${ICONS.printer}<span>Imprimir Acta Oficial</span></button>
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-lg border border-[#E5E7EB] text-xs font-semibold text-[#6B6B6B]">Cerrar</button>
+            <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 bg-[#B31B1B] hover:bg-[#8F1515] text-white text-xs font-semibold px-4 py-2 rounded-lg">${ICONS.printer}<span>Imprimir Acta A4</span></button>
           </div>
         </div>`);
     }
 
     // =========================================================
-    // 15. MÓDULO 11: HORARIOS DE CLASES (PDF)
+    // 16. MÓDULO 11: HORARIOS (PDF EN SUPABASE STORAGE)
     // =========================================================
     async function renderHorarios(main) {
       const { data, error } = await sb.from('horarios_pdf').select('*').order('creado_en', { ascending: false });
@@ -1846,20 +2012,20 @@
         <div class="space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 class="text-lg font-bold text-[#1F2937]">Horarios de Clases (PDF)</h2>
+              <h2 class="text-lg font-bold text-[#1F2937]">Horarios de Clases y Atención (PDF)</h2>
               <p class="text-xs text-[#6B6B6B]">Documentos oficiales almacenados en Supabase Storage.</p>
             </div>
-            ${isStaff() ? `<button type="button" onclick="openPdfUploadModal()" class="bg-[#B31B1B] hover:bg-[#8E1515] text-white text-xs font-semibold px-3.5 py-2 rounded-md">Subir Horario PDF</button>` : ''}
+            ${canUploadHorarios() ? `<button type="button" onclick="openPdfUploadModal()" class="bg-[#B31B1B] hover:bg-[#8F1515] text-white text-xs font-semibold px-3.5 py-2 rounded-lg">Subir Horario PDF</button>` : ''}
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            ${(data || []).length === 0 ? '<div class="card p-6 text-xs text-[#6B6B6B] col-span-full text-center">No hay horarios PDF cargados todavía.</div>' : (data || []).map(h => `
+            ${(data || []).length === 0 ? '<div class="card p-6 text-xs text-[#6B6B6B] col-span-full text-center">No hay horarios PDF cargados.</div>' : (data || []).map(h => `
               <div class="card p-4 flex flex-col justify-between gap-3">
                 <div>
                   <span class="text-[11px] font-semibold text-[#B31B1B] bg-[#FDF2F2] px-2 py-0.5 rounded">${esc(h.tipo)}</span>
                   <h3 class="text-sm font-bold text-[#1F2937] mt-2">${esc(h.titulo)}</h3>
                   <p class="text-xs text-[#6B6B6B] mt-1">${esc(h.seccion || '')} ${h.curso ? '— ' + esc(h.curso) : ''} ${h.paralelo ? '(' + esc(h.paralelo) + ')' : ''}</p>
                 </div>
-                <a href="${esc(h.url_pdf)}" target="_blank" rel="noopener noreferrer" class="text-center bg-[#1F2937] hover:bg-[#111827] text-white text-xs font-semibold py-2 rounded-md transition-colors">Abrir / Descargar PDF</a>
+                <a href="${esc(h.url_pdf)}" target="_blank" rel="noopener noreferrer" class="text-center bg-[#1F2937] hover:bg-[#111827] text-white text-xs font-semibold py-2 rounded-lg">Abrir / Descargar PDF</a>
               </div>`).join('')}
           </div>
         </div>`;
@@ -1870,16 +2036,16 @@
         <h3 class="text-base font-bold text-[#1F2937] mb-3">Subir Horario en PDF</h3>
         <form onsubmit="uploadPdfSchedule(event)" class="space-y-3 text-xs">
           <div class="grid grid-cols-2 gap-2">
-            <select name="tipo" class="border border-[#E5E7EB] rounded px-2 py-2"><option value="Clases">Horario de Clases</option><option value="Atencion Padres">Atención a Padres</option></select>
-            <select name="seccion" class="border border-[#E5E7EB] rounded px-2 py-2"><option>Todas</option>${SECTIONS.map(s=>`<option>${s}</option>`).join('')}</select>
+            <select name="tipo" class="border border-[#E5E7EB] rounded-lg px-2 py-2"><option value="Clases">Horario de Clases</option><option value="Atencion Padres">Atención a Padres</option></select>
+            <select name="seccion" class="border border-[#E5E7EB] rounded-lg px-2 py-2"><option>Todas</option>${SECTIONS.map(s=>`<option>${s}</option>`).join('')}</select>
           </div>
           <div class="grid grid-cols-2 gap-2">
-            <select name="curso" class="border border-[#E5E7EB] rounded px-2 py-2"><option>Todos</option>${COURSES.map(c=>`<option>${c}</option>`).join('')}</select>
-            <select name="paralelo" class="border border-[#E5E7EB] rounded px-2 py-2"><option>Todos</option>${PARALLELS.map(p=>`<option>${p}</option>`).join('')}</select>
+            <select name="curso" class="border border-[#E5E7EB] rounded-lg px-2 py-2"><option>Todos</option>${COURSES.map(c=>`<option>${c}</option>`).join('')}</select>
+            <select name="paralelo" class="border border-[#E5E7EB] rounded-lg px-2 py-2"><option>Todos</option>${PARALLELS.map(p=>`<option>${p}</option>`).join('')}</select>
           </div>
-          <input name="titulo" required placeholder="Título (ej. Horario 3ro de Primaria - Paralelo A)" class="w-full border border-[#E5E7EB] rounded px-3 py-2" />
-          <input type="file" id="pdf-file-input" accept="application/pdf" required class="w-full border border-[#E5E7EB] rounded p-2 bg-[#F4F5F7]" />
-          <button type="submit" class="w-full bg-[#B31B1B] hover:bg-[#8E1515] text-white font-semibold py-2.5 rounded-md">Subir archivo PDF</button>
+          <input name="titulo" required placeholder="Título del horario" class="w-full border border-[#E5E7EB] rounded-lg px-3 py-2" />
+          <input type="file" id="pdf-file-input" accept="application/pdf" required class="w-full border border-[#E5E7EB] rounded-lg p-2 bg-[#F8F9FA]" />
+          <button type="submit" class="w-full bg-[#B31B1B] hover:bg-[#8F1515] text-white font-semibold py-2.5 rounded-lg">Subir archivo PDF</button>
         </form>`);
     }
 
@@ -1889,11 +2055,9 @@
       if (!file) return;
       const fd = new FormData(e.target);
       const path = `${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
-
       showToast('Subiendo PDF...');
       const { error: upErr } = await sb.storage.from('horarios-pdf').upload(path, file, { contentType: 'application/pdf' });
       if (upErr) { showErrorBanner(upErr, 'Subir PDF'); return; }
-
       const { data: pub } = sb.storage.from('horarios-pdf').getPublicUrl(path);
       const { error: dbErr } = await sb.from('horarios_pdf').insert([{
         tipo: fd.get('tipo'), seccion: fd.get('seccion'), curso: fd.get('curso'),
@@ -1904,7 +2068,7 @@
     }
 
     // =========================================================
-    // 16. MÓDULO 12: ADMINISTRACIÓN Y EXCEL
+    // 17. MÓDULO 12: ADMINISTRACIÓN, USUARIOS Y EXCEL
     // =========================================================
     async function renderAdmin(main) {
       const [{ data: fams }, { data: stf }] = await Promise.all([
@@ -1914,44 +2078,70 @@
 
       main.innerHTML = `
         <div class="space-y-6">
-          <div>
-            <h2 class="text-lg font-bold text-[#1F2937]">Administración e Importación Excel</h2>
-            <p class="text-xs text-[#6B6B6B]">Carga masiva desde Excel/CSV, registro manual de personal y familias, y contacto directo por WhatsApp.</p>
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-bold text-[#1F2937]">Administración, Usuarios y Excel</h2>
+              <p class="text-xs text-[#6B6B6B]">Gestión de cuentas, permisos por área, familias y carga masiva desde Excel/CSV.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${isSuperUser() ? `<button type="button" onclick="openUserModal()" class="inline-flex items-center gap-1.5 bg-[#B31B1B] hover:bg-[#8F1515] text-white text-xs font-semibold px-3.5 py-2 rounded-lg">${ICONS.plus}<span>Crear Usuario</span></button>` : ''}
+              ${canManageFamilies() ? `<button type="button" onclick="openManualFamilyModal()" class="inline-flex items-center gap-1.5 border border-[#E5E7EB] bg-white hover:border-[#B31B1B] text-[#1F2937] text-xs font-semibold px-3.5 py-2 rounded-lg">${ICONS.plus}<span>Registrar Familia</span></button>` : ''}
+            </div>
           </div>
 
+          <!-- Gestión de Usuarios (Super Usuario tiene CRUD completo y permisos granulares) -->
+          ${isSuperUser() ? `
+            <div class="card overflow-x-auto">
+              <div class="p-3.5 bg-[#F8F9FA] border-b border-[#E5E7EB] flex items-center justify-between">
+                <span class="font-bold text-xs text-[#1F2937]">Usuarios y Personal (${(stf || []).length})</span>
+                <span class="text-[11px] text-[#6B6B6B]">Control exclusivo de Super Usuario</span>
+              </div>
+              <table class="w-full text-left text-xs border-collapse">
+                <thead class="bg-[#F8F9FA] text-[#6B6B6B] uppercase text-[11px] border-b border-[#E5E7EB]">
+                  <tr><th class="p-3">CI</th><th class="p-3">Nombre Completo</th><th class="p-3">Rol / Área</th><th class="p-3">Módulos Activos</th><th class="p-3">Acciones</th></tr>
+                </thead>
+                <tbody class="divide-y divide-[#E5E7EB]">
+                  ${(stf || []).map(p => {
+                    const mods = resolveUserModules(p, p.rol);
+                    const safeObj = JSON.stringify({ ...p, _mods: mods }).replace(/'/g, "&#39;");
+                    return `<tr>
+                      <td class="p-3 font-mono font-semibold">${esc(p.ci)}</td>
+                      <td class="p-3 font-semibold text-[#1F2937]">${esc(getStaffName(p))}</td>
+                      <td class="p-3"><span class="px-2 py-0.5 rounded bg-[#F8F9FA] border border-[#E5E7EB] font-medium">${esc(p.rol)}</span></td>
+                      <td class="p-3 text-[#6B6B6B]">${mods.length} módulo(s)</td>
+                      <td class="p-3">
+                        <div class="flex flex-wrap items-center gap-2">
+                          <button type="button" onclick='openUserModal(${safeObj})' class="inline-flex items-center gap-1 text-[#1F2937] hover:text-[#B31B1B] font-semibold">${ICONS.edit}<span>Editar / Permisos</span></button>
+                          ${p.ci !== STATE.user.ci ? `<button type="button" onclick="requestDeleteUser('${esc(p.ci)}', '${esc(getStaffName(p))}')" class="inline-flex items-center gap-1 text-[#B31B1B] hover:underline font-semibold">${ICONS.trash}<span>Eliminar</span></button>` : '<span class="text-[11px] text-[#6B6B6B]">Sesión actual</span>'}
+                        </div>
+                      </td>
+                    </tr>`;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>` : ''}
+
+          <!-- Importación Excel -->
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div class="card p-5 space-y-3">
+            <div class="card p-5 space-y-2.5">
               <h3 class="text-sm font-bold text-[#1F2937]">Importar Familias y Estudiantes (Excel / CSV)</h3>
               <p class="text-xs text-[#6B6B6B]">Procesa CI de Padre/Madre, WhatsApp y de Hijo 1 a Hijo 4.</p>
-              <input type="file" accept=".xlsx,.xls,.csv" onchange="importFamiliesExcel(this.files[0])" class="w-full text-xs border border-[#E5E7EB] rounded p-2 bg-[#F4F5F7]" />
-              <button type="button" onclick="openManualFamilyModal()" class="text-xs font-semibold text-[#B31B1B] hover:underline">+ Registrar familia y estudiante manualmente</button>
+              <input type="file" accept=".xlsx,.xls,.csv" onchange="importFamiliesExcel(this.files[0])" class="w-full text-xs border border-[#E5E7EB] rounded-lg p-2 bg-[#F8F9FA]" />
             </div>
-
-            <div class="card p-5 space-y-3">
-              <h3 class="text-sm font-bold text-[#1F2937]">Importar Personal (Excel / CSV)</h3>
-              <p class="text-xs text-[#6B6B6B]">Procesa CI, Nombre completo, Rol, Secciones y Materias.</p>
-              <input type="file" accept=".xlsx,.xls,.csv" onchange="importStaffExcel(this.files[0])" class="w-full text-xs border border-[#E5E7EB] rounded p-2 bg-[#F4F5F7]" />
-              <button type="button" onclick="openManualStaffModal()" class="text-xs font-semibold text-[#B31B1B] hover:underline">+ Registrar personal manualmente</button>
-            </div>
+            ${isSuperUser() ? `
+              <div class="card p-5 space-y-2.5">
+                <h3 class="text-sm font-bold text-[#1F2937]">Importar Personal (Excel / CSV)</h3>
+                <p class="text-xs text-[#6B6B6B]">Procesa CI, Nombre completo, Rol y Materias/Cargo.</p>
+                <input type="file" accept=".xlsx,.xls,.csv" onchange="importStaffExcel(this.files[0])" class="w-full text-xs border border-[#E5E7EB] rounded-lg p-2 bg-[#F8F9FA]" />
+              </div>` : ''}
           </div>
 
+          <!-- Familias y Estudiantes -->
           <div class="card overflow-x-auto">
-            <div class="p-3 bg-[#F4F5F7] border-b border-[#E5E7EB] font-bold text-xs text-[#1F2937]">Personal Registrado (${(stf || []).length})</div>
+            <div class="p-3.5 bg-[#F8F9FA] border-b border-[#E5E7EB] font-bold text-xs text-[#1F2937]">Familias y Estudiantes (${(fams || []).length} familias)</div>
             <table class="w-full text-left text-xs border-collapse">
-              <thead class="bg-[#F4F5F7] text-[#6B6B6B] uppercase text-[11px] border-b border-[#E5E7EB]">
-                <tr><th class="p-3">CI</th><th class="p-3">Nombre</th><th class="p-3">Rol</th><th class="p-3">Cursos / Materias</th></tr>
-              </thead>
-              <tbody class="divide-y divide-[#E5E7EB]">
-                ${(stf || []).map(p => `<tr><td class="p-3 font-mono font-semibold">${esc(p.ci)}</td><td class="p-3 font-semibold">${esc(p.nombre_completo)}</td><td class="p-3">${esc(p.rol)}</td><td class="p-3 text-[#6B6B6B]">${esc(p.cursos_paralelos || p.materias_cargo || '')}</td></tr>`).join('')}
-              </tbody>
-            </table>
-          </div>
-
-          <div class="card overflow-x-auto">
-            <div class="p-3 bg-[#F4F5F7] border-b border-[#E5E7EB] font-bold text-xs text-[#1F2937]">Familias y Estudiantes (${(fams || []).length} familias)</div>
-            <table class="w-full text-left text-xs border-collapse">
-              <thead class="bg-[#F4F5F7] text-[#6B6B6B] uppercase text-[11px] border-b border-[#E5E7EB]">
-                <tr><th class="p-3">CI Padre / Madre</th><th class="p-3">Padres / Tutores</th><th class="p-3">Estudiantes</th><th class="p-3">Contacto WhatsApp</th></tr>
+              <thead class="bg-[#F8F9FA] text-[#6B6B6B] uppercase text-[11px] border-b border-[#E5E7EB]">
+                <tr><th class="p-3">CI Padre / Madre</th><th class="p-3">Padres / Tutores</th><th class="p-3">Estudiantes</th><th class="p-3">WhatsApp</th></tr>
               </thead>
               <tbody class="divide-y divide-[#E5E7EB]">
                 ${(fams || []).map(f => {
@@ -1960,8 +2150,8 @@
                   return `<tr>
                     <td class="p-3 font-mono">${esc([f.ci_padre, f.ci_madre].filter(Boolean).join(' / '))}</td>
                     <td class="p-3">${esc([f.nombre_padre, f.nombre_madre].filter(Boolean).join(' y '))}</td>
-                    <td class="p-3">${(f.estudiantes || []).map(e => `<span class="inline-block mr-1.5 mb-1 px-2 py-0.5 rounded bg-[#F4F5F7] border border-[#E5E7EB]">${esc(e.nombre_completo)} (${esc(e.curso)} - ${esc(e.paralelo)})</span>`).join('')}</td>
-                    <td class="p-3">${fullWa ? `<a href="https://wa.me/${fullWa}" target="_blank" rel="noopener noreferrer" onclick="logWhatsAppContact('${esc(f.nombre_padre || f.nombre_madre || 'Familia')}','${fullWa}')" class="text-[#B31B1B] font-semibold hover:underline">Abrir WhatsApp</a>` : '<span class="text-[#6B6B6B]">Sin número</span>'}</td>
+                    <td class="p-3">${(f.estudiantes || []).map(e => `<span class="inline-block mr-1.5 mb-1 px-2 py-0.5 rounded bg-[#F8F9FA] border border-[#E5E7EB]">${esc(e.nombre_completo)} (${esc(e.curso)} - ${esc(e.paralelo)})</span>`).join('')}</td>
+                    <td class="p-3">${fullWa ? `<a href="https://wa.me/${fullWa}" target="_blank" rel="noopener noreferrer" class="text-[#B31B1B] font-semibold hover:underline">Abrir WhatsApp</a>` : '<span class="text-[#6B6B6B]">Sin número</span>'}</td>
                   </tr>`;
                 }).join('')}
               </tbody>
@@ -1970,27 +2160,118 @@
         </div>`;
     }
 
-    function logWhatsAppContact(dest, phone) {
-      sb.from('notificaciones_log').insert([{
-        destinatario: dest, canal: 'WhatsApp', contacto: phone,
-        mensaje: 'Contacto directo desde Administración', estado: 'Enviado'
-      }]).then(()=>{});
+    function openUserModal(existing = null) {
+      const isEdit = !!existing;
+      const role = existing ? existing.rol : 'Administración / Caja';
+      const activeMods = existing ? (existing._mods || resolveUserModules(existing, role)) : ROLE_DEFAULTS[role];
+
+      openModal(`
+        <h3 class="text-base font-bold text-[#1F2937] mb-3">${isEdit ? 'Editar Usuario y Permisos' : 'Crear Nuevo Usuario'}</h3>
+        <form onsubmit="saveUserWithPerms(event, ${isEdit})" class="space-y-3 text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block font-semibold text-[#6B6B6B] mb-1">Carnet de Identidad (CI)</label>
+              <input name="ci" required ${isEdit ? 'readonly' : ''} value="${esc(existing?.ci || '')}" placeholder="Solo números" class="w-full border border-[#E5E7EB] rounded-lg px-3 py-2 ${isEdit ? 'bg-[#F8F9FA] text-[#6B6B6B]' : ''}" />
+            </div>
+            <div>
+              <label class="block font-semibold text-[#6B6B6B] mb-1">Nombre Completo</label>
+              <input name="nombre_completo" required value="${esc(existing ? getStaffName(existing) : '')}" placeholder="Ej. María Pérez" class="w-full border border-[#E5E7EB] rounded-lg px-3 py-2" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block font-semibold text-[#6B6B6B] mb-1">Rol / Área Predefinida</label>
+              <select id="user-role-select" name="rol" onchange="applyRoleDefaultCheckboxes(this.value)" class="w-full border border-[#E5E7EB] rounded-lg px-3 py-2">
+                ${ALL_ROLES.map(r => `<option value="${r}" ${role===r?'selected':''}>${r}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block font-semibold text-[#6B6B6B] mb-1">Materias / Cargo</label>
+              <input name="materias_cargo" value="${esc(existing?.materias_cargo || '')}" placeholder="Ej. Caja, Secretaría, Matemáticas" class="w-full border border-[#E5E7EB] rounded-lg px-3 py-2" />
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-lg bg-[#F8F9FA] border border-[#E5E7EB] space-y-2">
+            <p class="font-bold text-[#1F2937] flex items-center gap-1.5">${ICONS.shield}<span>Permisos granulares por módulo (Personalizable)</span></p>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              ${MODULES_CATALOG.map(m => `
+                <label class="flex items-center gap-2 cursor-pointer text-[#4B5563]">
+                  <input type="checkbox" name="perm_mod" value="${m.id}" ${activeMods.includes(m.id) ? 'checked' : ''} ${m.id==='inicio' ? 'checked disabled' : ''} class="rounded border-[#E5E7EB] accent-[#B31B1B]" />
+                  <span>${m.label}</span>
+                </label>`).join('')}
+            </div>
+          </div>
+
+          <button type="submit" class="w-full bg-[#B31B1B] hover:bg-[#8F1515] text-white font-semibold py-2.5 rounded-lg">${isEdit ? 'Guardar Cambios' : 'Crear Usuario'}</button>
+        </form>`);
+    }
+
+    function applyRoleDefaultCheckboxes(role) {
+      const defaults = ROLE_DEFAULTS[role] || ['inicio', 'comunicados'];
+      document.querySelectorAll('input[name="perm_mod"]').forEach(cb => {
+        if (cb.value === 'inicio') cb.checked = true;
+        else cb.checked = defaults.includes(cb.value);
+      });
+    }
+
+    async function saveUserWithPerms(e, isEdit) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const ci = cleanCI(fd.get('ci'));
+      const selectedMods = Array.from(document.querySelectorAll('input[name="perm_mod"]:checked')).map(cb => cb.value);
+      if (!selectedMods.includes('inicio')) selectedMods.unshift('inicio');
+
+      const basePayload = {
+        ci,
+        nombre_completo: fd.get('nombre_completo').trim(),
+        rol: fd.get('rol'),
+        materias_cargo: fd.get('materias_cargo') || null
+      };
+
+      // Intento 1: Guardar incluyendo columna 'permisos'
+      const { error } = await sb.from('personal').upsert([{ ...basePayload, permisos: selectedMods }], { onConflict: 'ci' });
+      if (error) {
+        // Fallback automático si la columna 'permisos' aún no existe en la tabla personal
+        const { error: err2 } = await sb.from('personal').upsert([basePayload], { onConflict: 'ci' });
+        if (err2) { showErrorBanner(err2, 'Guardar usuario'); return; }
+        saveLocalPerms(ci, selectedMods);
+        closeModal(); await loadBaseCatalogs(); renderTab();
+        showToast('Usuario guardado. Nota: permisos personalizados guardados en respaldo local.');
+        return;
+      }
+
+      saveLocalPerms(ci, selectedMods);
+      closeModal(); await loadBaseCatalogs(); renderTab();
+      showToast(isEdit ? 'Usuario y permisos actualizados' : 'Usuario creado correctamente');
+    }
+
+    function requestDeleteUser(ci, nombre) {
+      openConfirmModal(
+        'Eliminar Usuario',
+        `¿Está seguro de eliminar al usuario "${nombre}" (CI: ${ci})? Perderá el acceso inmediato al portal.`,
+        'Eliminar usuario',
+        async () => {
+          const { error } = await sb.from('personal').delete().eq('ci', ci);
+          if (error) { showErrorBanner(error, 'Eliminar usuario'); return; }
+          await loadBaseCatalogs(); renderTab();
+          showToast('Usuario eliminado');
+        }
+      );
     }
 
     async function importFamiliesExcel(file) {
       if (!file) return;
-      showToast('Procesando archivo Excel de familias...');
+      showToast('Procesando Excel de familias...');
       try {
         const buf = await file.arrayBuffer();
         const wb = XLSX.read(buf, { type: 'array' });
         const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: '' });
         let count = 0;
-
         for (const r of rows) {
           const ciP = cleanCI(r['CI del Padre'] || r.CI_Padre || '');
           const ciM = cleanCI(r['CI de la Madre'] || r.CI_Madre || '');
           if (!ciP && !ciM) continue;
-
           const { data: fam, error: fErr } = await sb.from('familias').insert([{
             ci_padre: ciP || null, nombre_padre: r['Nombre completo del Padre'] || null,
             whatsapp_padre: cleanCI(r['WhatsApp del Padre'] || '') || null, correo_padre: r['Correo del Padre'] || null,
@@ -1998,7 +2279,6 @@
             whatsapp_madre: cleanCI(r['WhatsApp de la Madre'] || '') || null, correo_madre: r['Correo de la Madre'] || null
           }]).select().single();
           if (fErr || !fam) continue;
-
           for (let n = 1; n <= 4; n++) {
             const nom = String(r[`Nombre completo - Hijo ${n}`] || '').trim();
             if (!nom) continue;
@@ -2008,30 +2288,23 @@
             const curso = rest.includes('-') ? rest.split('-')[0].trim() : (r[`Curso - Hijo ${n}`] || '1ro de Primaria');
             const rawPar = rest.includes('-') ? rest.split('-')[1].trim() : (r[`Paralelo - Hijo ${n}`] || 'A');
             const par = rawPar.toLowerCase().includes('home') ? 'Homeschooling' : (rawPar.toUpperCase().includes('B') ? 'B' : 'A');
-
-            await sb.from('estudiantes').insert([{
-              familia_id: fam.id, nombre_completo: nom, seccion: sec, curso, paralelo: par,
-              modalidad: par === 'Homeschooling' ? 'Homeschooling' : 'Presencial'
-            }]);
+            await sb.from('estudiantes').insert([{ familia_id: fam.id, nombre_completo: nom, seccion: sec, curso, paralelo: par, modalidad: par === 'Homeschooling' ? 'Homeschooling' : 'Presencial' }]);
             count++;
           }
         }
         await loadBaseCatalogs(); renderContextBar(); renderTab();
         showToast(`Importación completada: ${count} estudiante(s) registrados.`);
-      } catch (err) {
-        showErrorBanner(err, 'Importar Excel');
-      }
+      } catch (err) { showErrorBanner(err, 'Importar familias'); }
     }
 
     async function importStaffExcel(file) {
       if (!file) return;
-      showToast('Procesando archivo Excel de personal...');
+      showToast('Procesando Excel de personal...');
       try {
         const buf = await file.arrayBuffer();
         const wb = XLSX.read(buf, { type: 'array' });
         const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: '' });
         let count = 0;
-
         for (const r of rows) {
           const ci = cleanCI(r['Carnet de Identidad (CI)'] || r.CI_Docente || r.CI || '');
           const nom = String(r['Nombre completo'] || r.Nombre_Completo || '').trim();
@@ -2040,17 +2313,13 @@
             ci, nombre_completo: nom, rol: r['Rol en la plataforma'] || r.Rol || 'Docente',
             correo: r['Correo institucional o personal'] || r.Correo || null,
             whatsapp: cleanCI(r['Celular / WhatsApp'] || r.Telefono || '') || null,
-            secciones: r['Secciones / Niveles asignados'] || 'Todas',
-            cursos_paralelos: r['Cursos y paralelos asignados'] || r.Cursos_Asignados || null,
             materias_cargo: r['Materias que imparte'] || r['Cargo o Área'] || r.Materias || null
           }], { onConflict: 'ci' });
           count++;
         }
         await loadBaseCatalogs(); renderTab();
         showToast(`Importación completada: ${count} registros de personal.`);
-      } catch (err) {
-        showErrorBanner(err, 'Importar Personal');
-      }
+      } catch (err) { showErrorBanner(err, 'Importar personal'); }
     }
 
     function openManualFamilyModal() {
@@ -2058,21 +2327,21 @@
         <h3 class="text-base font-bold text-[#1F2937] mb-3">Registrar Familia y Estudiante</h3>
         <form onsubmit="saveManualFamily(event)" class="space-y-3 text-xs">
           <div class="grid grid-cols-2 gap-2">
-            <input name="ci_padre" placeholder="CI Padre (opcional)" class="border border-[#E5E7EB] rounded px-3 py-2" />
-            <input name="nombre_padre" placeholder="Nombre Padre" class="border border-[#E5E7EB] rounded px-3 py-2" />
+            <input name="ci_padre" placeholder="CI Padre (opcional)" class="border border-[#E5E7EB] rounded-lg px-3 py-2" />
+            <input name="nombre_padre" placeholder="Nombre Padre" class="border border-[#E5E7EB] rounded-lg px-3 py-2" />
           </div>
           <div class="grid grid-cols-2 gap-2">
-            <input name="ci_madre" placeholder="CI Madre (opcional)" class="border border-[#E5E7EB] rounded px-3 py-2" />
-            <input name="nombre_madre" placeholder="Nombre Madre" class="border border-[#E5E7EB] rounded px-3 py-2" />
+            <input name="ci_madre" placeholder="CI Madre (opcional)" class="border border-[#E5E7EB] rounded-lg px-3 py-2" />
+            <input name="nombre_madre" placeholder="Nombre Madre" class="border border-[#E5E7EB] rounded-lg px-3 py-2" />
           </div>
-          <input name="whatsapp" placeholder="WhatsApp de contacto (8 dígitos)" class="w-full border border-[#E5E7EB] rounded px-3 py-2" />
-          <input name="est_nombre" required placeholder="Nombre completo del Estudiante" class="w-full border border-[#E5E7EB] rounded px-3 py-2" />
+          <input name="whatsapp" placeholder="WhatsApp de contacto (8 dígitos)" class="w-full border border-[#E5E7EB] rounded-lg px-3 py-2" />
+          <input name="est_nombre" required placeholder="Nombre completo del Estudiante" class="w-full border border-[#E5E7EB] rounded-lg px-3 py-2" />
           <div class="grid grid-cols-3 gap-2">
-            <select name="seccion" class="border border-[#E5E7EB] rounded px-2 py-2">${SECTIONS.map(s=>`<option>${s}</option>`).join('')}</select>
-            <select name="curso" class="border border-[#E5E7EB] rounded px-2 py-2">${COURSES.map(c=>`<option>${c}</option>`).join('')}</select>
-            <select name="paralelo" class="border border-[#E5E7EB] rounded px-2 py-2">${PARALLELS.map(p=>`<option>${p}</option>`).join('')}</select>
+            <select name="seccion" class="border border-[#E5E7EB] rounded-lg px-2 py-2">${SECTIONS.map(s=>`<option>${s}</option>`).join('')}</select>
+            <select name="curso" class="border border-[#E5E7EB] rounded-lg px-2 py-2">${COURSES.map(c=>`<option>${c}</option>`).join('')}</select>
+            <select name="paralelo" class="border border-[#E5E7EB] rounded-lg px-2 py-2">${PARALLELS.map(p=>`<option>${p}</option>`).join('')}</select>
           </div>
-          <button type="submit" class="w-full bg-[#B31B1B] hover:bg-[#8E1515] text-white font-semibold py-2.5 rounded-md">Guardar registro</button>
+          <button type="submit" class="w-full bg-[#B31B1B] hover:bg-[#8F1515] text-white font-semibold py-2.5 rounded-lg">Guardar Familia</button>
         </form>`);
     }
 
@@ -2093,33 +2362,8 @@
       closeModal(); await loadBaseCatalogs(); renderContextBar(); renderTab(); showToast('Familia registrada');
     }
 
-    function openManualStaffModal() {
-      openModal(`
-        <h3 class="text-base font-bold text-[#1F2937] mb-3">Registrar Personal</h3>
-        <form onsubmit="saveManualStaff(event)" class="space-y-3 text-xs">
-          <input name="ci" required placeholder="Carnet de Identidad (solo números)" class="w-full border border-[#E5E7EB] rounded px-3 py-2" />
-          <input name="nombre_completo" required placeholder="Nombre completo" class="w-full border border-[#E5E7EB] rounded px-3 py-2" />
-          <select name="rol" class="w-full border border-[#E5E7EB] rounded px-3 py-2">
-            <option>Docente</option><option>Seguimiento Docente</option><option>Secretaría</option><option>Encargado/a de Homeschooling</option><option>Administrativo</option><option>Super Usuario</option>
-          </select>
-          <input name="materias_cargo" placeholder="Materias o Cargo" class="w-full border border-[#E5E7EB] rounded px-3 py-2" />
-          <button type="submit" class="w-full bg-[#B31B1B] hover:bg-[#8E1515] text-white font-semibold py-2.5 rounded-md">Guardar personal</button>
-        </form>`);
-    }
-
-    async function saveManualStaff(e) {
-      e.preventDefault();
-      const fd = new FormData(e.target);
-      const { error } = await sb.from('personal').upsert([{
-        ci: cleanCI(fd.get('ci')), nombre_completo: fd.get('nombre_completo'),
-        rol: fd.get('rol'), materias_cargo: fd.get('materias_cargo')
-      }], { onConflict: 'ci' });
-      if (error) { showErrorBanner(error, 'Guardar personal'); return; }
-      closeModal(); await loadBaseCatalogs(); renderTab(); showToast('Personal guardado');
-    }
-
     // =========================================================
-    // 17. INICIALIZACIÓN
+    // 18. INICIALIZACIÓN
     // =========================================================
     window.addEventListener('DOMContentLoaded', async () => {
       document.getElementById('login-logo-wrap').innerHTML = renderLogoHTML('w-20 h-20');
