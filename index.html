@@ -58,7 +58,7 @@
     }
     @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
-    /* Estilos específicos para el Registro Oficial de Notas */
+    /* Registro Oficial de Notas — Encabezado y tabla cuadrados */
     .registro-meta-bar {
       display: grid;
       grid-template-columns: 1.55fr 1fr 1.25fr;
@@ -68,16 +68,9 @@
       background-color: #F8F9FA;
     }
     @media (max-width: 768px) {
-      .registro-meta-bar {
-        grid-template-columns: 1fr;
-      }
-      .registro-meta-cell {
-        border-right: none !important;
-        border-bottom: 1px solid #CBD5E1;
-      }
-      .registro-meta-cell:last-child {
-        border-bottom: none;
-      }
+      .registro-meta-bar { grid-template-columns: 1fr; }
+      .registro-meta-cell { border-right: none !important; border-bottom: 1px solid #CBD5E1; }
+      .registro-meta-cell:last-child { border-bottom: none; }
     }
     .registro-meta-cell {
       display: flex;
@@ -89,15 +82,10 @@
       overflow: hidden;
       border-right: 1px solid #CBD5E1;
     }
-    .registro-meta-cell:last-child {
-      border-right: none;
-    }
+    .registro-meta-cell:last-child { border-right: none; }
     .registro-meta-cell select,
-    .registro-meta-cell input {
-      min-width: 0;
-      max-width: 100%;
-      box-sizing: border-box;
-    }
+    .registro-meta-cell input { min-width: 0; max-width: 100%; box-sizing: border-box; }
+
     .grade-table-wrap {
       overflow-x: auto;
       width: 100%;
@@ -105,10 +93,7 @@
       border-radius: 8px;
       background: #FFFFFF;
     }
-    .grade-table {
-      border-collapse: collapse;
-      width: 100%;
-    }
+    .grade-table { border-collapse: collapse; width: 100%; }
     .grade-table th, .grade-table td {
       border: 1px solid #CBD5E1;
       padding: 4px;
@@ -140,12 +125,9 @@
       font-size: 11px;
       background: transparent;
     }
-    .grade-input:focus {
-      outline: none;
-      border-color: #B31B1B;
-      background: #FFF;
-    }
+    .grade-input:focus { outline: none; border-color: #B31B1B; background: #FFF; }
 
+    /* Estilos de impresión profesional A4 */
     @media print {
       .no-print { display: none !important; }
       body { background: #FFFFFF !important; margin: 0; padding: 0; }
@@ -216,14 +198,13 @@
        PORTAL PRINCIPAL
        ========================================================= -->
   <div id="app-view" class="hidden flex-1 flex flex-col min-h-screen">
-    <!-- Barra superior fija -->
     <header class="no-print sticky top-0 z-40 bg-white border-b border-[#E5E7EB]">
       <div class="px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
           <button type="button" onclick="toggleMobileSidebar(true)" class="lg:hidden p-2 rounded-lg text-[#4B5563] hover:bg-[#F8F9FA]" aria-label="Abrir menú">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
           </button>
-          <div class="flex items-center gap-2.5 cursor-pointer min-w-0" onclick="navigate('inicio')">
+          <div class="flex items-center gap-2.5 cursor-pointer min-w-0" onclick="navigate(isStaff() ? 'inicio' : 'padres')">
             <div id="header-logo-wrap" class="w-9 h-9 shrink-0 flex items-center justify-center"></div>
             <div class="leading-tight truncate">
               <span class="block font-bold text-xs sm:text-sm text-[#1F2937] truncate">Colegio Alexander von Humboldt</span>
@@ -297,10 +278,6 @@
     const LOCAL_PERMS_KEY = 'humboldt_custom_perms_fallback_v1';
     const LOCAL_DISC_KEY = 'humboldt_disciplina_fallback_v1';
 
-    // Ajusta estos dos nombres si en tu Supabase se llaman distinto
-    const STORAGE_BUCKET = 'agenda-archivos';
-    const DISC_TABLE = 'disciplina_registros';
-
     const SECTIONS = ['Inicial', 'Elementary', 'Middle', 'High'];
     const COURSES = [
       'Pre-Kínder', 'Kínder',
@@ -309,7 +286,6 @@
       '1ro de Secundaria', '2do de Secundaria', '3ro de Secundaria',
       '4to de Secundaria', '5to de Secundaria', '6to de Secundaria'
     ];
-    // PARALELOS HASTA LA C + HOMESCHOOLING
     const PARALLELS = ['A', 'B', 'C', 'Homeschooling'];
     const MONTHS_ES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
     const DAYS_SHORT = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
@@ -335,62 +311,106 @@
       'Personal (Solo Comunicados)'
     ];
 
+    const ICONS = {
+      home: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>',
+      users: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>',
+      credit: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="1" y="4" width="22" height="16" rx="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>',
+      bell: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>',
+      calendar: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>',
+      book: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>',
+      clock: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>',
+      shield: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>',
+      file: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>',
+      clipboard: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1"></rect></svg>',
+      award: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>',
+      pdf: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>',
+      settings: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>',
+      plus: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>',
+      trash: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14H6L5 6m5 0V4h4v2"></path></svg>',
+      edit: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>',
+      printer: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>',
+      paperclip: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path></svg>',
+      chevLeft: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>',
+      chevRight: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>'
+    };
+
     const MODULES_CATALOG = [
       { id: 'inicio', label: 'Inicio', icon: 'home' },
       { id: 'padres', label: 'Portal de Padres', icon: 'users' },
       { id: 'mensualidades', label: 'Mensualidades', icon: 'credit' },
       { id: 'comunicados', label: 'Comunicados', icon: 'bell' },
-      { id: 'calendario', label: 'Calendario Académico', icon: 'calGrid' },
+      { id: 'calendario', label: 'Calendario Académico', icon: 'calendar' },
       { id: 'tareas', label: 'Tareas y Evaluaciones', icon: 'book' },
       { id: 'asistencia', label: 'Asistencia y Conducta', icon: 'clock' },
       { id: 'disciplina', label: 'Disciplina y Conducta', icon: 'shield' },
-      { id: 'derivacion', label: 'Derivación Escolar', icon: 'fileText' },
+      { id: 'derivacion', label: 'Derivación Escolar', icon: 'file' },
       { id: 'seguimiento', label: 'Seguimiento Docente', icon: 'clipboard' },
       { id: 'notas', label: 'Notas y Boletín', icon: 'award' },
       { id: 'citas', label: 'Citas (Atención a Padres)', icon: 'calendar' },
-      { id: 'actas', label: 'Actas de Reunión', icon: 'fileText' },
+      { id: 'actas', label: 'Actas de Reunión', icon: 'file' },
       { id: 'horarios', label: 'Horarios (PDF)', icon: 'pdf' },
-      { id: 'admin', label: 'Administración y Usuarios', icon: 'users' }
+      { id: 'admin', label: 'Administración y Usuarios', icon: 'settings' }
     ];
 
     const ROLE_DEFAULTS = {
       'Super Usuario': ['inicio','padres','mensualidades','comunicados','calendario','tareas','asistencia','disciplina','derivacion','seguimiento','notas','citas','actas','horarios','admin'],
-      'Disciplina y Conducta': ['inicio','comunicados','calendario','asistencia','disciplina','derivacion','citas','actas','horarios'],
-      'Administración / Caja': ['inicio','comunicados','mensualidades'],
-      'Administrativo': ['inicio','comunicados','mensualidades'],
-      'Secretaría': ['inicio','comunicados','asistencia','disciplina','horarios','citas','actas','admin'],
-      'Seguimiento Docente': ['inicio','calendario','seguimiento','notas','disciplina','comunicados','actas'],
-      'Docente': ['inicio','calendario','tareas','notas','asistencia','derivacion','horarios','citas','actas','comunicados'],
-      'Encargado/a Homeschooling': ['inicio','calendario','tareas','notas','asistencia','derivacion','horarios','citas','actas','comunicados'],
-      'Encargado/a de Homeschooling': ['inicio','calendario','tareas','notas','asistencia','derivacion','horarios','citas','actas','comunicados'],
+      'Disciplina y Conducta': ['inicio','comunicados','calendario','asistencia','disciplina','citas','actas','horarios'],
+      'Administración / Caja': ['inicio','comunicados','mensualidades','calendario'],
+      'Administrativo': ['inicio','comunicados','mensualidades','calendario'],
+      'Secretaría': ['inicio','comunicados','calendario','asistencia','disciplina','citas','actas','horarios','admin'],
+      'Seguimiento Docente': ['inicio','comunicados','calendario','tareas','disciplina','seguimiento','notas','actas','horarios'],
+      'Docente': ['inicio','comunicados','calendario','tareas','asistencia','derivacion','notas','citas','actas','horarios'],
+      'Encargado/a de Homeschooling': ['inicio','comunicados','calendario','tareas','asistencia','derivacion','notas','citas','actas','horarios'],
+      'Encargado/a Homeschooling': ['inicio','comunicados','calendario','tareas','asistencia','derivacion','notas','citas','actas','horarios'],
       'Personal (Solo Comunicados)': ['inicio','comunicados','calendario'],
       'Padre de Familia': ['padres','inicio','mensualidades','comunicados','calendario','tareas','notas','asistencia','disciplina','horarios','citas','actas']
     };
 
-    const ICONS = {
-      home: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>',
-      calGrid: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><rect x="7" y="14" width="3" height="3"></rect></svg>',
-      book: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>',
-      bell: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>',
-      clock: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>',
-      clipboard: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1"></rect><line x1="9" y1="12" x2="15" y2="12"></line><line x1="9" y1="16" x2="13" y2="16"></line></svg>',
-      award: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>',
-      credit: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="1" y="4" width="22" height="16" rx="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>',
-      calendar: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>',
-      fileText: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>',
-      pdf: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>',
-      users: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>',
-      printer: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>',
-      chevLeft: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>',
-      chevRight: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>',
-      plus: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>',
-      trash: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg>',
-      edit: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>',
-      shield: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>',
-      paperclip: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path></svg>',
-      history: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>'
+    // =========================================================
+    // 2. ESTADO GLOBAL Y UTILIDADES
+    // =========================================================
+    const nowInit = new Date();
+    const STATE = {
+      user: null,
+      tab: 'inicio',
+      students: [],
+      staff: [],
+      selectedStudentId: null,
+      filterSection: 'Todas',
+      filterCourse: 'Todos',
+      filterParallel: 'Todos',
+      acadYear: nowInit.getFullYear(),
+      acadMonth: nowInit.getMonth(),
+      meetYear: nowInit.getFullYear(),
+      meetMonth: nowInit.getMonth(),
+      meetDate: nowInit.toISOString().slice(0, 10),
+      meetTeacherCI: '',
+      attDate: nowInit.toISOString().slice(0, 10),
+      attCourse: '1ro de Primaria',
+      attParallel: 'A',
+      attDraft: {},
+      gradeCourse: '1ro de Primaria',
+      gradeParallel: 'A',
+      gradeMateria: 'Matemáticas',
+      gradeTrimestre: 1,
+      gradeTeacherCI: '',
+      gradeDraft: {},
+      adminSubTab: 'usuarios',
+      discSubTab: 'uniforme',
+      parentSubTab: 'notas',
+      parentComFilter: 'todos'
     };
 
+    function cleanCI(v) { return String(v || '').replace(/\D/g, ''); }
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+    function escJs(s) {
+      return String(s ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;').replace(/\r?\n/g, ' ');
+    }
+    function toYMD(y, m, d) {
+      return `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    }
     function getFallbackShieldSVG() {
       return `<svg viewBox="0 0 120 136" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Colegio Alexander von Humboldt">
         <path d="M12 16 L60 6 L108 16 L108 72 C108 102 86 121 60 130 C34 121 12 102 12 72 Z" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="6" stroke-linejoin="round"/>
@@ -403,148 +423,64 @@
 
     function renderLogoHTML(sizeClass = 'w-12 h-12') {
       return `<img src="logo-humboldt.png" alt="Escudo Colegio Alexander von Humboldt" class="${sizeClass} object-contain"
-        onerror="this.parentElement.innerHTML=getFallbackShieldSVG()" />`;
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="${sizeClass} items-center justify-center" style="display:none;">${getFallbackShieldSVG()}</div>`;
     }
 
-    // =========================================================
-    // 2. ESTADO GLOBAL, UTILIDADES Y GESTIÓN DE PERMISOS
-    // =========================================================
-    const nowDate = new Date();
-    const STATE = {
-      user: null,
-      tab: 'inicio',
-      students: [],
-      staff: [],
-      familiesMap: {},
-      selectedStudentId: null,
-      filterSection: 'Todas',
-      filterCourse: 'Todos',
-      filterParallel: 'Todos',
-      acadYear: nowDate.getFullYear(),
-      acadMonth: nowDate.getMonth(),
-      meetYear: nowDate.getFullYear(),
-      meetMonth: nowDate.getMonth(),
-      meetDate: nowDate.toISOString().slice(0, 10),
-      meetTeacherCI: '',
-      // Asistencia masiva
-      attDate: nowDate.toISOString().slice(0, 10),
-      attSection: 'Elementary',
-      attCourse: '1ro de Primaria',
-      attParallel: 'A',
-      attDraft: {},
-      // Registro de Notas Oficial
-      gradeTrimestre: 2,
-      gradeCourse: '1ro de Primaria',
-      gradeParallel: 'A',
-      gradeMateria: 'Matemáticas',
-      gradeTeacherCI: '',
-      gradeDraft: {},
-      // Subpestañas
-      adminSubTab: 'usuarios',
-      discSubTab: 'uniforme',
-      parentSubTab: 'notas',
-      parentComFilter: 'todos'
-    };
-
-    function cleanCI(v) { return String(v || '').replace(/\D/g, ''); }
-    function esc(s) {
-      return String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    function getStaffName(s) {
+      if (!s) return 'Personal';
+      return s.nombre_completo || s.nombre || s.ci || 'Personal';
     }
-    function pad2(n) { return String(n).padStart(2, '0'); }
-    function toYMD(y, m, d) { return `${y}-${pad2(m + 1)}-${pad2(d)}`; }
-    function getStaffName(p) { return p?.nombre_completo || p?.nombre || 'Sin nombre'; }
-
     function getStaffMap() {
       const map = {};
-      (STATE.staff || []).forEach(s => { map[s.ci] = getStaffName(s); });
+      STATE.staff.forEach(s => { map[s.ci] = getStaffName(s); });
       return map;
     }
 
-    function getActiveStudent() {
-      if (!STATE.students || !STATE.students.length) return null;
-      return STATE.students.find(s => String(s.id) === String(STATE.selectedStudentId)) || STATE.students[0];
-    }
-
-    function computeTuitionSummary(rows) {
-      const byMonth = {};
-      (rows || []).forEach(r => { if (r && r.mes) byMonth[String(r.mes).trim()] = r; });
-      let paidCount = 0;
-      let pendingCount = 0;
-      let totalDebt = 0;
-
-      MONTHS_TUITION.forEach(mes => {
-        const r = byMonth[mes];
-        if (r && r.estado === 'Pagado') {
-          paidCount++;
-        } else {
-          pendingCount++;
-          if (r && r.monto_bs) totalDebt += Number(r.monto_bs) || 0;
-        }
-      });
-
-      return { byMonth, paidCount, pendingCount, totalDebt };
-    }
-
+    // Permisos locales de respaldo si la columna `permisos` aún no fue creada en Supabase
     function getLocalPermsMap() {
       try { return JSON.parse(localStorage.getItem(LOCAL_PERMS_KEY) || '{}'); } catch (e) { return {}; }
     }
-    function saveLocalPerms(ci, mods) {
-      const map = getLocalPermsMap();
-      map[cleanCI(ci)] = mods;
-      localStorage.setItem(LOCAL_PERMS_KEY, JSON.stringify(map));
+    function saveLocalPerms(ci, perms) {
+      try {
+        const map = getLocalPermsMap();
+        map[ci] = perms;
+        localStorage.setItem(LOCAL_PERMS_KEY, JSON.stringify(map));
+      } catch (e) {}
     }
-    function resolveUserModules(userRow, role) {
-      if (role === 'Super Usuario') return ROLE_DEFAULTS['Super Usuario'];
-      if (userRow && userRow.permisos) {
+    function resolveUserModules(staffObj, role) {
+      if (role === 'Super Usuario') return ROLE_DEFAULTS['Super Usuario'].slice();
+      if (role === 'Padre de Familia') return ROLE_DEFAULTS['Padre de Familia'].slice();
+      if (staffObj && staffObj.permisos) {
         try {
-          const parsed = typeof userRow.permisos === 'string' ? JSON.parse(userRow.permisos) : userRow.permisos;
+          const parsed = typeof staffObj.permisos === 'string' ? JSON.parse(staffObj.permisos) : staffObj.permisos;
           if (Array.isArray(parsed) && parsed.length > 0) return Array.from(new Set(['inicio', ...parsed]));
         } catch (e) {}
       }
-      if (userRow && userRow.ci) {
-        const local = getLocalPermsMap()[cleanCI(userRow.ci)];
+      if (staffObj && staffObj.ci) {
+        const local = getLocalPermsMap()[staffObj.ci];
         if (Array.isArray(local) && local.length > 0) return Array.from(new Set(['inicio', ...local]));
       }
-      return ROLE_DEFAULTS[role] || ['inicio', 'comunicados'];
+      return (ROLE_DEFAULTS[role] || ['inicio', 'comunicados']).slice();
     }
 
-    function isStaff() { return STATE.user && STATE.user.type === 'staff'; }
+    // Verificaciones de rol y permisos
+    function isStaff() { return Boolean(STATE.user && STATE.user.type === 'staff'); }
     function isSuperUser() { return isStaff() && STATE.user.role === 'Super Usuario'; }
-    function isTeacherRole() { return isStaff() && ['Docente', 'Encargado/a Homeschooling', 'Encargado/a de Homeschooling'].includes(STATE.user.role); }
+    function isTeacherRole() { return isStaff() && ['Docente', 'Encargado/a de Homeschooling', 'Encargado/a Homeschooling'].includes(STATE.user.role); }
     function isReadOnlyStaff() { return isStaff() && STATE.user.role === 'Personal (Solo Comunicados)'; }
-    function hasModule(modId) { return STATE.user && Array.isArray(STATE.user.modules) && STATE.user.modules.includes(modId); }
+    function hasModule(id) { return Boolean(STATE.user && Array.isArray(STATE.user.modules) && STATE.user.modules.includes(id)); }
+    function canEditAcademic() { return isStaff() && ['Super Usuario', 'Docente', 'Encargado/a de Homeschooling', 'Encargado/a Homeschooling', 'Seguimiento Docente'].includes(STATE.user.role); }
+    function canPublishComunicado() { return isStaff() && ['Super Usuario', 'Secretaría', 'Seguimiento Docente', 'Disciplina y Conducta', 'Administración / Caja'].includes(STATE.user.role); }
+    function canEditAttendance() { return isStaff() && ['Super Usuario', 'Secretaría', 'Disciplina y Conducta', 'Docente', 'Encargado/a de Homeschooling', 'Encargado/a Homeschooling'].includes(STATE.user.role); }
+    function canManageDisciplina() { return isStaff() && ['Super Usuario', 'Disciplina y Conducta', 'Secretaría', 'Seguimiento Docente'].includes(STATE.user.role); }
+    function canEditSeguimiento() { return isStaff() && ['Super Usuario', 'Seguimiento Docente'].includes(STATE.user.role); }
+    function canViewOfficialGradeRegister() { return isStaff() && ['Super Usuario', 'Seguimiento Docente', 'Docente', 'Encargado/a de Homeschooling', 'Encargado/a Homeschooling'].includes(STATE.user.role); }
+    function canEditOfficialGradeRegister() { return isStaff() && ['Super Usuario', 'Docente', 'Encargado/a de Homeschooling', 'Encargado/a Homeschooling'].includes(STATE.user.role); }
+    function canManageTuition() { return isStaff() && ['Super Usuario', 'Administración / Caja', 'Administrativo'].includes(STATE.user.role); }
+    function canUploadHorarios() { return isStaff() && ['Super Usuario', 'Secretaría', 'Seguimiento Docente', 'Docente', 'Encargado/a de Homeschooling', 'Encargado/a Homeschooling'].includes(STATE.user.role); }
 
-    function canManageTuition() {
-      return isStaff() && ['Super Usuario', 'Administración / Caja', 'Administrativo'].includes(STATE.user.role);
-    }
-    function canPublishComunicado() {
-      return isStaff() && ['Super Usuario', 'Secretaría', 'Seguimiento Docente', 'Docente', 'Encargado/a Homeschooling', 'Encargado/a de Homeschooling'].includes(STATE.user.role);
-    }
-    function canEditAcademic() {
-      return isStaff() && ['Super Usuario', 'Docente', 'Encargado/a Homeschooling', 'Encargado/a de Homeschooling', 'Seguimiento Docente'].includes(STATE.user.role);
-    }
-    function canEditAttendance() {
-      return isStaff() && ['Super Usuario', 'Secretaría', 'Disciplina y Conducta', 'Docente', 'Encargado/a Homeschooling', 'Encargado/a de Homeschooling'].includes(STATE.user.role);
-    }
-    function canManageDisciplina() {
-      return isStaff() && ['Super Usuario', 'Disciplina y Conducta', 'Secretaría', 'Seguimiento Docente'].includes(STATE.user.role);
-    }
-    function canEditSeguimiento() {
-      return isStaff() && ['Super Usuario', 'Seguimiento Docente'].includes(STATE.user.role);
-    }
-    function canViewOfficialGradeRegister() {
-      return isStaff() && ['Super Usuario', 'Seguimiento Docente', 'Docente', 'Encargado/a Homeschooling', 'Encargado/a de Homeschooling'].includes(STATE.user.role);
-    }
-    function canEditOfficialGradeRegister() {
-      return isStaff() && ['Super Usuario', 'Docente', 'Encargado/a Homeschooling', 'Encargado/a de Homeschooling'].includes(STATE.user.role);
-    }
-    function canUploadHorarios() {
-      return isStaff() && ['Super Usuario', 'Secretaría', 'Docente', 'Encargado/a Homeschooling', 'Encargado/a de Homeschooling'].includes(STATE.user.role);
-    }
-    function canManageFamilies() {
-      return isStaff() && ['Super Usuario', 'Secretaría'].includes(STATE.user.role);
-    }
-
+    // Notificaciones, modales y barra lateral móvil
     let toastTimer = null;
     function showToast(msg) {
       const el = document.getElementById('toast');
@@ -552,15 +488,14 @@
       el.textContent = msg;
       el.classList.remove('translate-y-16', 'opacity-0', 'pointer-events-none');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add('translate-y-16', 'opacity-0', 'pointer-events-none'), 3500);
+      toastTimer = setTimeout(() => el.classList.add('translate-y-16', 'opacity-0', 'pointer-events-none'), 3200);
     }
 
     function showErrorBanner(err, context = '') {
-      console.error(`[${context}]`, err);
       const msg = err?.message || String(err);
-      showToast(`Error (${context}): ${msg}`);
+      showToast(`Error ${context}: ${msg}`);
       return `<div class="p-4 rounded-lg bg-[#FDF2F2] border border-[#B31B1B]/30 text-xs text-[#B31B1B]">
-        <strong>Error al consultar Supabase (${esc(context)}):</strong> ${esc(msg)}
+        <strong>Error de conexión o permisos (${esc(context)}):</strong> ${esc(msg)}
       </div>`;
     }
 
@@ -568,40 +503,46 @@
       return `<div class="card p-8 flex items-center justify-center gap-3 text-xs text-[#6B6B6B]"><div class="spinner"></div><span>${esc(text)}</span></div>`;
     }
 
-    function openModal(html, wide = false) {
+    function openModal(html, isWidePrint = false) {
       const dlg = document.getElementById('modal-dialog');
-      dlg.classList.toggle('max-w-4xl', wide);
-      dlg.classList.toggle('max-w-2xl', !wide);
+      dlg.classList.toggle('max-w-4xl', isWidePrint);
+      dlg.classList.toggle('max-w-2xl', !isWidePrint);
       document.getElementById('modal-body').innerHTML = html;
       const m = document.getElementById('modal-overlay');
-      m.classList.remove('hidden'); m.classList.add('flex');
-      document.getElementById('app-view').classList.add('print-modal-active');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      const appView = document.getElementById('app-view');
+      if (isWidePrint && appView) appView.classList.add('print-modal-active');
     }
-    function closeModal() {
-      const m = document.getElementById('modal-overlay');
-      m.classList.add('hidden'); m.classList.remove('flex');
-      document.getElementById('app-view').classList.remove('print-modal-active');
-    }
-    async function runConfirmAction() {
-      const fn = window.__confirmAction;
-      window.__confirmAction = null;
-      closeModal();
-      if (fn) {
-        try { await fn(); } catch (err) { showErrorBanner(err, 'Confirmar acción'); }
-      }
-    }
+
     function openConfirmModal(title, message, confirmLabel, onConfirm) {
-      window.__confirmAction = onConfirm;
+      window.__confirmCallback = onConfirm;
       openModal(`
         <div class="space-y-4">
           <h3 class="text-base font-bold text-[#1F2937]">${esc(title)}</h3>
           <p class="text-xs text-[#4B5563] leading-relaxed">${esc(message)}</p>
-          <div class="flex justify-end gap-2 pt-2">
+          <div class="flex justify-end gap-2 pt-2 border-t border-[#E5E7EB]">
             <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-lg border border-[#E5E7EB] text-xs font-semibold text-[#4B5563] hover:bg-[#F8F9FA]">Cancelar</button>
-            <button type="button" onclick="runConfirmAction()" class="px-4 py-2 rounded-lg bg-[#B31B1B] hover:bg-[#8F1515] text-white text-xs font-semibold">${esc(confirmLabel)}</button>
+            <button type="button" onclick="executeConfirmCallback()" class="px-4 py-2 rounded-lg bg-[#B31B1B] hover:bg-[#8F1515] text-xs font-semibold text-white">${esc(confirmLabel || 'Confirmar')}</button>
           </div>
         </div>`);
     }
+
+    async function executeConfirmCallback() {
+      const fn = window.__confirmCallback;
+      window.__confirmCallback = null;
+      closeModal();
+      if (typeof fn === 'function') await fn();
+    }
+
+    function closeModal() {
+      const m = document.getElementById('modal-overlay');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+      const appView = document.getElementById('app-view');
+      if (appView) appView.classList.remove('print-modal-active');
+    }
+
     function toggleMobileSidebar(open) {
       const sbEl = document.getElementById('sidebar');
       const bd = document.getElementById('mobile-backdrop');
@@ -617,362 +558,324 @@
       if (e.key === 'Escape') closeModal();
     });
 
-    // Adjuntos en Supabase Storage
-    const ATTACHMENT_MARKER = /\n*\[ADJUNTO\]:\s*(https?:\/\/\S+)/i;
-    function parseAttachment(text) {
-      const raw = String(text || '');
-      const m = raw.match(ATTACHMENT_MARKER);
-      if (!m) return { cleanText: raw, fileUrl: '' };
-      return { cleanText: raw.replace(ATTACHMENT_MARKER, '').trim(), fileUrl: m[1].trim() };
-    }
+    // Gestión de documentos adjuntos (Supabase Storage: bucket horarios-pdf)
     function appendAttachment(text, url) {
-      const base = String(text || '').trim();
-      const cleanUrl = String(url || '').trim();
-      if (!cleanUrl) return base;
-      return base ? `${base}\n\n[ADJUNTO]: ${cleanUrl}` : `[ADJUNTO]: ${cleanUrl}`;
+      const clean = String(text || '').trim();
+      return url ? `${clean}\n[ADJUNTO:${url}]` : clean;
     }
+
+    function parseAttachment(raw) {
+      const str = String(raw || '');
+      const match = str.match(/\n?\[ADJUNTO:(https?:\/\/[^\]]+)\]/i);
+      if (!match) return { cleanText: str, fileUrl: '' };
+      return { cleanText: str.replace(match[0], '').trim(), fileUrl: match[1] };
+    }
+
     async function uploadAttachment(file, folder = 'general') {
-      if (!file) return '';
-      const rawName = String(file.name || 'archivo');
-      const parts = rawName.split('.');
-      const ext = parts.length > 1 ? (parts.pop().toLowerCase().replace(/[^a-z0-9]/g, '') || 'bin') : 'bin';
-      const base = parts.join('.')
-        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-        .replace(/[^a-zA-Z0-9_-]/g, '_')
-        .slice(0, 40) || 'archivo';
-      const path = `${folder}/${Date.now()}_${base}.${ext}`;
-
-      const { error: upErr } = await sb.storage.from(STORAGE_BUCKET).upload(path, file, {
-        cacheControl: '3600',
-        upsert: true
+      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+      const path = `${folder}/${Date.now()}_${safeName}`;
+      const { error } = await sb.storage.from('horarios-pdf').upload(path, file, {
+        contentType: file.type || 'application/octet-stream',
+        upsert: false
       });
-      if (upErr) {
-        showErrorBanner(upErr, `Subir archivo (bucket "${STORAGE_BUCKET}")`);
-        throw upErr;
-      }
-      const { data } = sb.storage.from(STORAGE_BUCKET).getPublicUrl(path);
-      return data?.publicUrl || '';
+      if (error) throw error;
+      const { data: pub } = sb.storage.from('horarios-pdf').getPublicUrl(path);
+      return pub.publicUrl;
     }
 
-    // Disciplina: usa Supabase (DISC_TABLE) con respaldo local si la tabla aún no existe
-    function isMissingTableError(err) {
-      if (!err) return false;
-      const code = String(err.code || '');
-      const msg = String(err.message || '');
-      return code === 'PGRST205' || code === '42P01' || /does not exist|could not find the table|not found/i.test(msg);
-    }
-    function readLocalDisc() {
-      try {
-        const arr = JSON.parse(localStorage.getItem(LOCAL_DISC_KEY) || '[]');
-        return Array.isArray(arr) ? arr : [];
-      } catch (e) { return []; }
-    }
-    function writeLocalDisc(arr) {
-      try { localStorage.setItem(LOCAL_DISC_KEY, JSON.stringify(arr || [])); } catch (e) {}
-    }
-    async function fetchDisciplinaRegistros(studentIds = null) {
-      try {
-        let q = sb.from(DISC_TABLE).select('*').order('fecha', { ascending: false }).order('id', { ascending: false });
-        if (Array.isArray(studentIds) && studentIds.length > 0) q = q.in('estudiante_id', studentIds);
-        const { data, error } = await q;
-        if (!error) return data || [];
-        if (!isMissingTableError(error)) showErrorBanner(error, 'Cargar disciplina');
-      } catch (e) {
-        console.warn('Usando respaldo local de disciplina:', e);
-      }
-      let local = readLocalDisc();
-      if (Array.isArray(studentIds) && studentIds.length > 0) {
-        const idSet = new Set(studentIds.map(String));
-        local = local.filter(r => idSet.has(String(r.estudiante_id)));
-      }
-      return local;
-    }
-    async function insertDisciplinaRegistro(record) {
-      try {
-        const { data, error } = await sb.from(DISC_TABLE).insert([record]).select().single();
-        if (!error && data) return data;
-        if (error && !isMissingTableError(error)) showErrorBanner(error, 'Guardar registro disciplinario');
-      } catch (e) {
-        console.warn('Guardando disciplina en respaldo local:', e);
-      }
-      const local = readLocalDisc();
-      const created = {
-        ...record,
-        id: `loc_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
-        creado_en: new Date().toISOString()
-      };
-      local.unshift(created);
-      writeLocalDisc(local);
-      return created;
-    }
-    async function updateDisciplinaRegistro(id, patch) {
-      if (!String(id).startsWith('loc_')) {
-        try {
-          const { error } = await sb.from(DISC_TABLE).update(patch).eq('id', id);
-          if (!error) return true;
-          if (!isMissingTableError(error)) { showErrorBanner(error, 'Actualizar disciplina'); return false; }
-        } catch (e) {}
-      }
-      const local = readLocalDisc().map(r => (String(r.id) === String(id) ? { ...r, ...patch } : r));
-      writeLocalDisc(local);
-      return true;
-    }
-    function nextBoletaNumber(records, tipo) {
-      const sameType = (records || []).filter(r => r.tipo === tipo);
-      let maxNum = 0;
-      sameType.forEach(r => {
-        const n = parseInt(String(r.numero_boleta || '').replace(/\D+/g, ''), 10);
-        if (!isNaN(n) && n > maxNum) maxNum = n;
-      });
-      return String(maxNum + 1).padStart(6, '0');
-    }
-
-    // Registro de Auditoría en notificaciones_log
+    // Auditoría del sistema
     async function logAudit(accion, detalle) {
       try {
         await sb.from('notificaciones_log').insert([{
-          destinatario: `${STATE.user?.name || 'Sistema'} (${STATE.user?.role || '--'})`,
+          destinatario: `${STATE.user.name} (${STATE.user.ci})`,
           canal: 'AUDITORIA',
-          contacto: STATE.user?.ci || '',
-          mensaje: `[${accion}] ${detalle}`,
+          contacto: STATE.user.role,
+          mensaje: `${accion}: ${detalle}`,
           estado: 'Registrado'
         }]);
       } catch (e) {}
     }
 
+    // Resumen de mensualidades por estudiante
+    function computeTuitionSummary(rows) {
+      const byMonth = {};
+      (rows || []).forEach(m => { byMonth[m.mes] = m; });
+      let paidCount = 0;
+      let pendingCount = 0;
+      let totalDebt = 0;
+      MONTHS_TUITION.forEach(mes => {
+        const r = byMonth[mes];
+        if (r && r.estado === 'Pagado') {
+          paidCount++;
+        } else {
+          pendingCount++;
+          if (r && r.monto_bs) totalDebt += Number(r.monto_bs);
+        }
+      });
+      return { byMonth, paidCount, pendingCount, totalDebt };
+    }
+
+    // Respaldo y sincronización para la tabla disciplina_registros
+    function getLocalDiscRecords() {
+      try { return JSON.parse(localStorage.getItem(LOCAL_DISC_KEY) || '[]'); } catch (e) { return []; }
+    }
+    function saveLocalDiscRecords(list) {
+      try { localStorage.setItem(LOCAL_DISC_KEY, JSON.stringify(list)); } catch (e) {}
+    }
+    async function fetchDisciplinaRegistros(studentIds = null) {
+      try {
+        let q = sb.from('disciplina_registros').select('*').order('creado_en', { ascending: false });
+        if (Array.isArray(studentIds) && studentIds.length > 0) q = q.in('estudiante_id', studentIds);
+        const { data, error } = await q;
+        if (error) throw error;
+        return data || [];
+      } catch (e) {
+        const local = getLocalDiscRecords();
+        if (Array.isArray(studentIds) && studentIds.length > 0) {
+          const set = new Set(studentIds.map(String));
+          return local.filter(r => set.has(String(r.estudiante_id)));
+        }
+        return local;
+      }
+    }
+    async function insertDisciplinaRegistro(record) {
+      try {
+        const { data, error } = await sb.from('disciplina_registros').insert([record]).select().single();
+        if (error) throw error;
+        return data;
+      } catch (e) {
+        const list = getLocalDiscRecords();
+        const item = { ...record, id: `loc_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`, creado_en: new Date().toISOString() };
+        list.unshift(item);
+        saveLocalDiscRecords(list);
+        showToast('Guardado en respaldo local (cree la tabla disciplina_registros en Supabase para sincronizar en nube).');
+        return item;
+      }
+    }
+    async function updateDisciplinaRegistro(id, patch) {
+      if (!String(id).startsWith('loc_')) {
+        try {
+          const { error } = await sb.from('disciplina_registros').update(patch).eq('id', id);
+          if (!error) return;
+        } catch (e) {}
+      }
+      const list = getLocalDiscRecords().map(r => String(r.id) === String(id) ? { ...r, ...patch } : r);
+      saveLocalDiscRecords(list);
+    }
+    function nextBoletaNumber(records, tipo) {
+      let max = 0;
+      (records || []).forEach(r => {
+        if (r.tipo === tipo) {
+          const n = parseInt(String(r.numero_boleta || '0').replace(/\D/g, ''), 10);
+          if (!isNaN(n) && n > max) max = n;
+        }
+      });
+      return String(max + 1).padStart(6, '0');
+    }
+
     // =========================================================
-    // 3. AUTENTICACIÓN UNIFICADA POR CI
+    // 3. AUTENTICACIÓN CON SUPABASE (PERSONAL + FAMILIAS)
     // =========================================================
     async function handleLogin(e) {
       e.preventDefault();
       const ci = cleanCI(document.getElementById('login-ci').value);
       const errBox = document.getElementById('login-error');
       const btn = document.getElementById('login-submit');
+      errBox.classList.add('hidden');
 
-      if (errBox) { errBox.classList.add('hidden'); errBox.textContent = ''; }
       if (!ci) {
-        if (errBox) {
-          errBox.textContent = 'Ingrese un número de Carnet de Identidad válido (solo dígitos).';
-          errBox.classList.remove('hidden');
-        }
+        errBox.textContent = 'Ingrese un número de Carnet de Identidad válido.';
+        errBox.classList.remove('hidden');
         return;
       }
 
-      if (btn) {
-        btn.disabled = true;
-        btn.innerHTML = '<div class="spinner"></div><span>Verificando acceso...</span>';
-      }
+      btn.disabled = true;
+      btn.innerHTML = '<div class="spinner"></div><span>Verificando...</span>';
 
       try {
-        // 1) Buscar en personal institucional
-        const { data: staffRows, error: sErr } = await sb.from('personal').select('*').eq('ci', ci).limit(1);
-        if (sErr) throw sErr;
+        // 1. Buscar en tabla personal
+        const { data: staffRows, error: errStaff } = await sb.from('personal').select('*').eq('ci', ci).limit(1);
+        if (errStaff) throw errStaff;
 
         if (staffRows && staffRows.length > 0) {
-          const stf = staffRows[0];
+          const p = staffRows[0];
           const session = {
             type: 'staff',
-            ci: String(stf.ci),
-            name: getStaffName(stf),
-            role: stf.rol || 'Docente',
-            permisos: stf.permisos || null
+            ci: p.ci,
+            name: getStaffName(p),
+            role: p.rol,
+            email: p.correo || '',
+            phone: p.whatsapp || '',
+            modules: resolveUserModules(p, p.rol)
           };
-          sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
           await initSession(session);
           return;
         }
 
-        // 2) Buscar en familias (CI del padre o madre)
-        const { data: famRows, error: fErr } = await sb.from('familias')
-          .select('*')
-          .or(`ci_padre.eq.${ci},ci_madre.eq.${ci}`)
-          .limit(1);
-        if (fErr) throw fErr;
+        // 2. Buscar en tabla familias (CI padre o madre)
+        const { data: famRows, error: errFam } = await sb.from('familias').select('*').or(`ci_padre.eq.${ci},ci_madre.eq.${ci}`).limit(1);
+        if (errFam) throw errFam;
 
         if (famRows && famRows.length > 0) {
-          const fam = famRows[0];
-          const isPadre = cleanCI(fam.ci_padre) === ci;
-          const parentName = (isPadre ? fam.nombre_padre : fam.nombre_madre)
-            || fam.nombre_padre || fam.nombre_madre || 'Padre / Madre de Familia';
+          const f = famRows[0];
+          const isFather = cleanCI(f.ci_padre) === ci;
           const session = {
             type: 'parent',
             ci,
-            name: parentName,
+            name: isFather ? (f.nombre_padre || 'Padre de Familia') : (f.nombre_madre || 'Madre de Familia'),
             role: 'Padre de Familia',
-            familiaId: fam.id
+            familiaId: f.id,
+            phone: isFather ? (f.whatsapp_padre || f.whatsapp_madre || '') : (f.whatsapp_madre || f.whatsapp_padre || ''),
+            email: isFather ? (f.correo_padre || f.correo_madre || '') : (f.correo_madre || f.correo_padre || ''),
+            modules: ROLE_DEFAULTS['Padre de Familia'].slice()
           };
-          sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
           await initSession(session);
           return;
         }
 
-        if (errBox) {
-          errBox.textContent = 'El CI ingresado no está registrado en el sistema. Verifique el número o comuníquese con Secretaría.';
-          errBox.classList.remove('hidden');
-        }
+        errBox.textContent = 'No se encontró un usuario registrado con ese Carnet de Identidad. Verifique el número o consulte con Secretaría.';
+        errBox.classList.remove('hidden');
       } catch (err) {
-        console.error('Error al iniciar sesión:', err);
-        if (errBox) {
-          errBox.textContent = `No se pudo verificar el acceso: ${err?.message || 'Error de conexión con Supabase'}`;
-          errBox.classList.remove('hidden');
-        }
+        errBox.textContent = 'Error de conexión con Supabase: ' + (err.message || err);
+        errBox.classList.remove('hidden');
       } finally {
-        if (btn) {
-          btn.disabled = false;
-          btn.innerHTML = '<span>Ingresar al portal</span>';
+        btn.disabled = false;
+        btn.innerHTML = '<span>Ingresar al portal</span>';
+      }
+    }
+
+    async function initSession(session) {
+      STATE.user = session;
+      sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+      document.getElementById('login-view').classList.add('hidden');
+      document.getElementById('app-view').classList.remove('hidden');
+
+      await loadBaseCatalogs();
+
+      // Actualizar permisos vigentes si es personal
+      if (session.type === 'staff') {
+        const fresh = STATE.staff.find(s => s.ci === session.ci);
+        if (fresh) {
+          STATE.user.role = fresh.rol;
+          STATE.user.name = getStaffName(fresh);
+          STATE.user.modules = resolveUserModules(fresh, fresh.rol);
+        } else if (!Array.isArray(STATE.user.modules)) {
+          STATE.user.modules = resolveUserModules(null, STATE.user.role);
         }
+      } else {
+        STATE.user.modules = ROLE_DEFAULTS['Padre de Familia'].slice();
+      }
+
+      renderShell();
+      navigate(session.type === 'parent' ? 'padres' : 'inicio');
+      showToast(`Bienvenido/a, ${STATE.user.name}`);
+    }
+
+    async function loadBaseCatalogs() {
+      const { data: stf } = await sb.from('personal').select('*');
+      STATE.staff = (stf || []).sort((a, b) => getStaffName(a).localeCompare(getStaffName(b), 'es'));
+
+      if (STATE.user.type === 'parent') {
+        const { data: est } = await sb.from('estudiantes').select('*').eq('familia_id', STATE.user.familiaId).order('nombre_completo');
+        STATE.students = est || [];
+      } else if (STATE.user.role === 'Encargado/a de Homeschooling' || STATE.user.role === 'Encargado/a Homeschooling') {
+        const { data: est } = await sb.from('estudiantes').select('*').eq('paralelo', 'Homeschooling').order('nombre_completo');
+        STATE.students = est || [];
+      } else {
+        const { data: est } = await sb.from('estudiantes').select('*').order('nombre_completo');
+        STATE.students = est || [];
+      }
+
+      if (!STATE.students.some(s => String(s.id) === String(STATE.selectedStudentId))) {
+        STATE.selectedStudentId = STATE.students[0] ? STATE.students[0].id : null;
       }
     }
 
     function logout() {
       sessionStorage.removeItem(SESSION_KEY);
       STATE.user = null;
-      STATE.students = [];
-      STATE.staff = [];
-      STATE.familiesMap = {};
-      STATE.selectedStudentId = null;
-      closeModal();
-      document.getElementById('app-view')?.classList.add('hidden');
-      document.getElementById('login-view')?.classList.remove('hidden');
-      const ciIn = document.getElementById('login-ci');
-      if (ciIn) ciIn.value = '';
-      const errBox = document.getElementById('login-error');
-      if (errBox) errBox.classList.add('hidden');
+      document.getElementById('app-view').classList.add('hidden');
+      document.getElementById('login-view').classList.remove('hidden');
+      document.getElementById('login-ci').value = '';
     }
 
     // =========================================================
-    // 4. CARGA DE CATÁLOGOS, SESIÓN Y SHELL PRINCIPAL
+    // 4. INTERFAZ, MENÚ LATERAL Y BARRA CONTEXTUAL
     // =========================================================
-    async function loadBaseCatalogs() {
-      const queries = [
-        sb.from('personal').select('*').order('nombre_completo'),
-        isStaff()
-          ? sb.from('estudiantes').select('*').order('nombre_completo')
-          : sb.from('estudiantes').select('*').eq('familia_id', STATE.user.familiaId).order('nombre_completo')
-      ];
-      if (isStaff()) queries.push(sb.from('familias').select('*'));
-
-      const [staffRes, estRes, famRes] = await Promise.all(queries);
-
-      STATE.staff = (!staffRes.error && staffRes.data) ? staffRes.data : [];
-      STATE.students = (!estRes.error && estRes.data) ? estRes.data : [];
-      STATE.familiesMap = {};
-      if (famRes && !famRes.error && famRes.data) {
-        famRes.data.forEach(f => { STATE.familiesMap[f.id] = f; });
-      }
-
-      if (STATE.students.length > 0 && !STATE.students.some(s => String(s.id) === String(STATE.selectedStudentId))) {
-        STATE.selectedStudentId = STATE.students[0].id;
-      } else if (STATE.students.length === 0) {
-        STATE.selectedStudentId = null;
-      }
-
-      if (isStaff()) {
-        const me = STATE.staff.find(s => String(s.ci) === String(STATE.user.ci));
-        if (me) {
-          STATE.user.name = getStaffName(me);
-          STATE.user.role = me.rol || STATE.user.role;
-          STATE.user.permisos = me.permisos || null;
-          STATE.user.modules = resolveUserModules(me, STATE.user.role);
-        } else {
-          STATE.user.modules = resolveUserModules(STATE.user, STATE.user.role);
-        }
-      } else {
-        STATE.user.modules = [...ROLE_DEFAULTS['Padre de Familia']];
-      }
+    function getFilteredStudents() {
+      if (!isStaff()) return STATE.students;
+      return STATE.students.filter(s =>
+        (STATE.filterSection === 'Todas' || s.seccion === STATE.filterSection) &&
+        (STATE.filterCourse === 'Todos' || s.curso === STATE.filterCourse) &&
+        (STATE.filterParallel === 'Todos' || s.paralelo === STATE.filterParallel)
+      );
     }
 
-    async function initSession(session) {
-      STATE.user = {
-        ...session,
-        modules: session.type === 'parent'
-          ? [...ROLE_DEFAULTS['Padre de Familia']]
-          : resolveUserModules(session, session.role)
-      };
-
-      document.getElementById('login-view')?.classList.add('hidden');
-      document.getElementById('app-view')?.classList.remove('hidden');
-
-      await loadBaseCatalogs();
-      renderShell();
-      navigate(session.type === 'parent' ? 'padres' : 'inicio');
-      showToast(`Bienvenido/a, ${STATE.user.name}`);
+    function getActiveStudent() {
+      const list = getFilteredStudents();
+      return list.find(s => String(s.id) === String(STATE.selectedStudentId)) || list[0] || null;
     }
 
     function renderShell() {
-      const meta = document.getElementById('top-user-meta');
-      if (meta && STATE.user) {
-        meta.innerHTML = `
-          <span class="text-xs font-bold text-[#1F2937] truncate max-w-[200px]">${esc(STATE.user.name)}</span>
-          <span class="text-[10px] font-semibold text-[#B31B1B] uppercase tracking-wider">${esc(STATE.user.role)}</span>`;
-      }
+      const u = STATE.user;
+      document.getElementById('top-user-meta').innerHTML = `
+        <span class="text-xs font-semibold text-[#1F2937]">${esc(u.name)}</span>
+        <span class="text-[11px] text-[#6B6B6B]">${esc(u.role)} • CI ${esc(u.ci)}</span>
+      `;
 
-      const nav = document.getElementById('sidebar-nav');
-      if (nav) {
-        nav.innerHTML = MODULES_CATALOG
-          .filter(m => hasModule(m.id))
-          .map(m => `
-            <button type="button" data-tab="${m.id}" onclick="navigate('${m.id}')"
-              class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-[#4B5563] hover:bg-[#F8F9FA] hover:text-[#1F2937] transition-colors ${STATE.tab === m.id ? 'active' : ''}">
-              ${ICONS[m.icon] || ICONS.fileText}
-              <span class="truncate">${esc(m.label)}</span>
-            </button>`).join('');
-      }
+      const navItems = MODULES_CATALOG.filter(m => hasModule(m.id));
+      document.getElementById('sidebar-nav').innerHTML = navItems.map(it => `
+        <button type="button" data-tab="${it.id}" onclick="navigate('${it.id}')"
+          class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-[#4B5563] hover:bg-[#F8F9FA] hover:text-[#1F2937] transition-colors text-left">
+          ${ICONS[it.icon] || ICONS.file}<span class="truncate">${it.label}</span>
+        </button>
+      `).join('');
+
       renderContextBar();
     }
 
     function renderContextBar() {
       const bar = document.getElementById('context-bar');
-      if (!bar || !STATE.user) return;
-
       if (!isStaff()) {
-        if (!STATE.students.length) {
-          bar.innerHTML = '<div class="text-xs text-[#6B6B6B]">No se encontraron estudiantes vinculados a su familia. Consulte en Secretaría.</div>';
-          return;
+        const list = STATE.students;
+        bar.innerHTML = `
+          <div class="flex items-center gap-2 overflow-x-auto">
+            <span class="text-[11px] font-semibold uppercase text-[#6B6B6B] shrink-0">Mis Hijos:</span>
+            ${list.length === 0
+              ? '<span class="text-xs text-[#B31B1B]">No hay estudiantes vinculados a este CI.</span>'
+              : list.map(s => {
+                  const active = String(s.id) === String(STATE.selectedStudentId);
+                  return `<button type="button" onclick="selectStudent(${s.id})" class="shrink-0 px-3 py-1 rounded-lg border text-xs transition-colors ${active ? 'bg-[#B31B1B] text-white border-[#B31B1B] font-semibold' : 'bg-white text-[#1F2937] border-[#E5E7EB] hover:border-[#B31B1B]'}">${esc(s.nombre_completo)} (${esc(s.curso)} - ${esc(s.paralelo)})</button>`;
+                }).join('')}
+          </div>`;
+      } else {
+        const list = getFilteredStudents();
+        if (!list.some(s => String(s.id) === String(STATE.selectedStudentId))) {
+          STATE.selectedStudentId = list[0] ? list[0].id : null;
         }
         bar.innerHTML = `
-          <div class="flex flex-wrap items-center gap-2 text-xs">
-            <span class="font-semibold text-[#6B6B6B] shrink-0">Estudiante:</span>
-            <div class="flex flex-wrap gap-1.5">
-              ${STATE.students.map(s => {
-                const active = String(s.id) === String(STATE.selectedStudentId);
-                return `
-                  <button type="button" onclick="selectStudent(${s.id})"
-                    class="px-3 py-1 rounded-full border text-xs font-semibold transition-colors ${active ? 'bg-[#B31B1B] text-white border-[#B31B1B]' : 'bg-white text-[#4B5563] border-[#E5E7EB] hover:border-[#B31B1B]'}">
-                    ${esc(s.nombre_completo)} <span class="font-normal opacity-85">(${esc(s.curso)} ${esc(s.paralelo)})</span>
-                  </button>`;
-              }).join('')}
-            </div>
-          </div>`;
-        return;
-      }
-
-      const showStudentSelect = ['padres', 'mensualidades', 'actas'].includes(STATE.tab) && STATE.students.length > 0;
-      bar.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="font-semibold text-[#6B6B6B]">Filtros:</span>
-            <select onchange="STATE.filterSection=this.value;renderTab()" class="border border-[#E5E7EB] rounded-lg px-2 py-1 bg-white text-xs">
-              <option value="Todas" ${STATE.filterSection === 'Todas' ? 'selected' : ''}>Todas las secciones</option>
-              ${SECTIONS.map(s => `<option ${STATE.filterSection === s ? 'selected' : ''}>${s}</option>`).join('')}
-            </select>
-            <select onchange="STATE.filterCourse=this.value;renderTab()" class="border border-[#E5E7EB] rounded-lg px-2 py-1 bg-white text-xs">
-              <option value="Todos" ${STATE.filterCourse === 'Todos' ? 'selected' : ''}>Todos los cursos</option>
-              ${COURSES.map(c => `<option ${STATE.filterCourse === c ? 'selected' : ''}>${c}</option>`).join('')}
-            </select>
-            <select onchange="STATE.filterParallel=this.value;renderTab()" class="border border-[#E5E7EB] rounded-lg px-2 py-1 bg-white text-xs">
-              <option value="Todos" ${STATE.filterParallel === 'Todos' ? 'selected' : ''}>Todos los paralelos</option>
-              ${PARALLELS.map(p => `<option ${STATE.filterParallel === p ? 'selected' : ''}>${p}</option>`).join('')}
-            </select>
-          </div>
-          ${showStudentSelect ? `
-            <div class="flex items-center gap-1.5 min-w-0">
-              <span class="font-semibold text-[#6B6B6B] shrink-0">Estudiante:</span>
-              <select onchange="selectStudent(this.value)" class="max-w-[260px] border border-[#E5E7EB] rounded-lg px-2 py-1 bg-white text-xs font-semibold text-[#B31B1B]">
-                ${STATE.students.map(s => `<option value="${s.id}" ${String(STATE.selectedStudentId) === String(s.id) ? 'selected' : ''}>${esc(s.nombre_completo)} (${esc(s.curso)} ${esc(s.paralelo)})</option>`).join('')}
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[11px] font-semibold uppercase text-[#6B6B6B]">Filtros:</span>
+              <select onchange="STATE.filterSection=this.value;renderContextBar();renderTab()" class="bg-white border border-[#E5E7EB] rounded-lg px-2 py-1 text-xs">
+                <option value="Todas" ${STATE.filterSection==='Todas'?'selected':''}>Nivel: Todos</option>
+                ${SECTIONS.map(s => `<option ${STATE.filterSection===s?'selected':''}>${s}</option>`).join('')}
               </select>
-            </div>` : ''}
-        </div>`;
+              <select onchange="STATE.filterCourse=this.value;renderContextBar();renderTab()" class="bg-white border border-[#E5E7EB] rounded-lg px-2 py-1 text-xs">
+                <option value="Todos" ${STATE.filterCourse==='Todos'?'selected':''}>Curso: Todos</option>
+                ${COURSES.map(c => `<option ${STATE.filterCourse===c?'selected':''}>${c}</option>`).join('')}
+              </select>
+              <select onchange="STATE.filterParallel=this.value;renderContextBar();renderTab()" class="bg-white border border-[#E5E7EB] rounded-lg px-2 py-1 text-xs">
+                <option value="Todos" ${STATE.filterParallel==='Todos'?'selected':''}>Paralelo / Mod.: Todos</option>
+                ${PARALLELS.map(p => `<option ${STATE.filterParallel===p?'selected':''}>${p}</option>`).join('')}
+              </select>
+              <select onchange="selectStudent(this.value)" class="bg-white border border-[#E5E7EB] rounded-lg px-2 py-1 text-xs max-w-[260px]">
+                ${list.length === 0 ? '<option value="">Sin estudiantes</option>' : list.map(s => `<option value="${s.id}" ${String(STATE.selectedStudentId)===String(s.id)?'selected':''}>${esc(s.nombre_completo)} — ${esc(s.curso)} (${esc(s.paralelo)})</option>`).join('')}
+              </select>
+            </div>
+            <span class="text-[11px] text-[#6B6B6B]">${list.length} estudiante(s)</span>
+          </div>`;
+      }
     }
 
     function selectStudent(id) {
@@ -982,113 +885,788 @@
     }
 
     function navigate(tab) {
-      const target = hasModule(tab) ? tab : (STATE.user?.modules?.[0] || 'inicio');
-      STATE.tab = target;
-      document.querySelectorAll('#sidebar-nav .nav-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.tab === target);
-      });
+      if (!hasModule(tab)) {
+        tab = isStaff() ? 'inicio' : 'padres';
+      }
+      STATE.tab = tab;
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
       toggleMobileSidebar(false);
-      renderContextBar();
       renderTab();
     }
 
-    // =========================================================
-    // 5. ENRUTADOR PRINCIPAL Y PANTALLA DE INICIO
-    // =========================================================
     async function renderTab() {
       const main = document.getElementById('main-content');
-      if (!main) return;
-      main.innerHTML = loadingHTML('Cargando información...');
-
+      main.innerHTML = loadingHTML();
       try {
         switch (STATE.tab) {
           case 'inicio': await renderInicio(main); break;
           case 'padres': await renderPortalPadres(main); break;
           case 'calendario': await renderCalendario(main); break;
-          case 'mensualidades': await renderMensualidades(main); break;
-          case 'comunicados': await renderComunicados(main); break;
           case 'tareas': await renderTareas(main); break;
+          case 'comunicados': await renderComunicados(main); break;
           case 'asistencia': await renderAsistencia(main); break;
           case 'disciplina': await renderDisciplina(main); break;
           case 'derivacion': await renderDerivacion(main); break;
           case 'seguimiento': await renderSeguimiento(main); break;
           case 'notas': await renderNotas(main); break;
+          case 'mensualidades': await renderMensualidades(main); break;
           case 'citas': await renderCitas(main); break;
           case 'actas': await renderActas(main); break;
           case 'horarios': await renderHorarios(main); break;
           case 'admin': await renderAdmin(main); break;
-          default: await renderInicio(main);
+          default: await renderInicio(main); break;
         }
       } catch (err) {
-        main.innerHTML = `
-          <div class="space-y-3">
-            ${showErrorBanner(err, `Módulo ${STATE.tab}`)}
-            <button type="button" onclick="renderTab()" class="px-3.5 py-1.5 rounded-lg bg-[#B31B1B] hover:bg-[#8F1515] text-white text-xs font-semibold">Reintentar</button>
-          </div>`;
+        main.innerHTML = showErrorBanner(err, STATE.tab);
       }
     }
 
+    // =========================================================
+    // 5. MÓDULO: INICIO / RESUMEN
+    // =========================================================
     async function renderInicio(main) {
       const today = new Date().toISOString().slice(0, 10);
-      const fechaTexto = new Date().toLocaleDateString('es-BO', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
-      const st = getActiveStudent();
-
-      let comCount = 0;
-      let taskCount = 0;
-      let meetCount = 0;
-
-      const [comRes, taskRes, meetRes] = await Promise.allSettled([
-        sb.from('comunicados').select('id', { count: 'exact', head: true }),
-        sb.from('tareas').select('id', { count: 'exact', head: true }).gte('fecha', today),
-        sb.from('reuniones').select('id', { count: 'exact', head: true }).gte('fecha', today).neq('estado', 'Cancelada')
+      const [tareasRes, comRes, reuRes] = await Promise.all([
+        sb.from('tareas').select('id', { count: 'exact', head: true }),
+        sb.from('comunicados').select('*').order('fecha_publicacion', { ascending: false }).limit(4),
+        sb.from('reuniones').select('*').gte('fecha', today).order('fecha').limit(5)
       ]);
+      const staffMap = getStaffMap();
 
-      if (comRes.status === 'fulfilled' && !comRes.value.error) comCount = comRes.value.count ?? 0;
-      if (taskRes.status === 'fulfilled' && !taskRes.value.error) taskCount = taskRes.value.count ?? 0;
-      if (meetRes.status === 'fulfilled' && !meetRes.value.error) meetCount = meetRes.value.count ?? 0;
+      if (!isStaff()) {
+        // Inicio amigable para Padres de Familia (resumen por hijo + mensualidades)
+        const estIds = STATE.students.map(s => s.id);
+        const [mensRes, discList] = await Promise.all([
+          estIds.length ? sb.from('mensualidades').select('*').in('estudiante_id', estIds).eq('gestion', 2026) : Promise.resolve({ data: [] }),
+          estIds.length ? fetchDisciplinaRegistros(estIds) : Promise.resolve([])
+        ]);
 
-      const quickModules = MODULES_CATALOG.filter(m => m.id !== 'inicio' && hasModule(m.id));
+        const mensByEst = {};
+        (mensRes.data || []).forEach(r => { (mensByEst[r.estudiante_id] = mensByEst[r.estudiante_id] || []).push(r); });
+        const discByEst = {};
+        (discList || []).forEach(r => { discByEst[r.estudiante_id] = (discByEst[r.estudiante_id] || 0) + 1; });
 
+        main.innerHTML = `
+          <div class="space-y-5">
+            <div class="card p-5 flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <h2 class="text-lg font-bold text-[#1F2937]">Bienvenido/a, ${esc(STATE.user.name)}</h2>
+                <p class="text-xs text-[#6B6B6B] mt-0.5">Resumen familiar — Colegio Alexander von Humboldt (Gestión 2026).</p>
+              </div>
+              <button type="button" onclick="navigate('padres')" class="bg-[#B31B1B] hover:bg-[#8F1515] text-white text-xs font-semibold px-4 py-2 rounded-lg">Ir al Portal de Padres</button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${STATE.students.length === 0
+                ? '<div class="card p-6 text-xs text-[#6B6B6B] col-span-full">No hay estudiantes vinculados a este Carnet de Identidad.</div>'
+                : STATE.students.map(s => {
+                    const sum = computeTuitionSummary(mensByEst[s.id] || []);
+                    const dCnt = discByEst[s.id] || 0;
+                    return `
+                      <div class="card p-4 space-y-3 hover:border-[#B31B1B] transition-colors">
+                        <div>
+                          <h3 class="text-sm font-bold text-[#1F2937]">${esc(s.nombre_completo)}</h3>
+                          <p class="text-xs text-[#6B6B6B]">${esc(s.seccion)} • ${esc(s.curso)} (${esc(s.paralelo)})</p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 text-xs">
+                          <div class="p-2.5 rounded-lg border ${sum.pendingCount === 0 ? 'bg-emerald-50/50 border-emerald-200 text-emerald-800' : 'bg-[#FDF2F2]/70 border-[#B31B1B]/30 text-[#B31B1B]'}">
+                            <span class="block text-[10px] font-semibold uppercase">Mensualidades</span>
+                            <strong>${sum.pendingCount === 0 ? 'Al día' : `${sum.pendingCount} pendiente(s)`}</strong>
+                            ${sum.totalDebt > 0 ? `<span class="block text-[10px]">Bs. ${sum.totalDebt.toFixed(2)}</span>` : ''}
+                          </div>
+                          <div class="p-2.5 rounded-lg border ${dCnt === 0 ? 'bg-emerald-50/50 border-emerald-200 text-emerald-800' : 'bg-amber-50/70 border-amber-200 text-amber-800'}">
+                            <span class="block text-[10px] font-semibold uppercase">Disciplina</span>
+                            <strong>${dCnt === 0 ? 'Sin boletas' : `${dCnt} registro(s)`}</strong>
+                          </div>
+                        </div>
+                        <div class="flex gap-2 pt-1">
+                          <button type="button" onclick="STATE.selectedStudentId=${s.id};renderContextBar();navigate('padres')" class="flex-1 py-1.5 rounded-lg bg-[#1F2937] hover:bg-black text-white text-xs font-semibold">Abrir Portal</button>
+                          <button type="button" onclick="STATE.selectedStudentId=${s.id};renderContextBar();navigate('mensualidades')" class="flex-1 py-1.5 rounded-lg border border-[#E5E7EB] hover:border-[#B31B1B] text-xs font-semibold text-[#1F2937]">Ver Cuotas</button>
+                        </div>
+                      </div>`;
+                  }).join('')}
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div class="card p-5 space-y-3">
+                <div class="flex justify-between items-center">
+                  <h3 class="text-sm font-bold text-[#1F2937]">Comunicados Recientes</h3>
+                  <button type="button" onclick="navigate('comunicados')" class="text-xs font-semibold text-[#B31B1B] hover:underline">Ver todos</button>
+                </div>
+                ${(comRes.data || []).length === 0 ? '<p class="text-xs text-[#6B6B6B]">Sin comunicados publicados.</p>' : (comRes.data || []).map(c => `
+                  <div class="p-3 rounded-lg bg-[#F8F9FA] border border-[#E5E7EB] text-xs">
+                    <div class="flex justify-between text-[11px] text-[#6B6B6B]">
+                      <span class="font-semibold text-[#B31B1B]">${esc(c.tipo)} — ${esc(c.seccion)}</span>
+                      <span>${esc((c.fecha_publicacion || '').slice(0, 10))}</span>
+                    </div>
+                    <p class="font-semibold text-[#1F2937] mt-1">${esc(c.titulo)}</p>
+                  </div>`).join('')}
+              </div>
+
+              <div class="card p-5 space-y-3">
+                <div class="flex justify-between items-center">
+                  <h3 class="text-sm font-bold text-[#1F2937]">Mis Próximas Citas</h3>
+                  <button type="button" onclick="STATE.parentSubTab='citas';navigate('padres')" class="text-xs font-semibold text-[#B31B1B] hover:underline">Agendar cita</button>
+                </div>
+                ${(() => {
+                  const mine = (reuRes.data || []).filter(r => String(r.familia_id) === String(STATE.user.familiaId) && r.estado !== 'Cancelada');
+                  return mine.length === 0 ? '<p class="text-xs text-[#6B6B6B]">No tiene citas próximas agendadas.</p>' : mine.map(r => `
+                    <div class="p-3 rounded-lg bg-[#F8F9FA] border border-[#E5E7EB] text-xs flex justify-between items-center">
+                      <div>
+                        <p class="font-semibold text-[#1F2937]">${esc(r.fecha)} | ${esc((r.hora_inicio || '').slice(0, 5))}</p>
+                        <p class="text-[#6B6B6B]">Docente: ${esc(staffMap[r.docente_ci] || r.docente_ci)}</p>
+                      </div>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-white border border-[#E5E7EB]">${esc(r.estado)}</span>
+                    </div>`).join('');
+                })()}
+              </div>
+            </div>
+          </div>`;
+        return;
+      }
+
+      // Inicio para Personal Docente, Administrativo y Super Usuario
+      const st = getActiveStudent();
       main.innerHTML = `
         <div class="space-y-5">
-          <div class="card p-5 border-l-4 border-l-[#B31B1B] flex flex-wrap items-center justify-between gap-3">
+          <div class="card p-5 flex flex-wrap items-center justify-between gap-4">
             <div>
-              <p class="text-[11px] font-semibold uppercase tracking-wider text-[#B31B1B]">${esc(fechaTexto)}</p>
-              <h2 class="text-lg font-bold text-[#1F2937] mt-0.5">Bienvenido/a, ${esc(STATE.user?.name || '')}</h2>
-              <p class="text-xs text-[#6B6B6B] mt-0.5">Rol activo: <strong class="text-[#1F2937]">${esc(STATE.user?.role || '')}</strong>${!isStaff() && st ? ` • Estudiante: ${esc(st.nombre_completo)} (${esc(st.curso)} ${esc(st.paralelo)})` : ''}</p>
+              <h2 class="text-lg font-bold text-[#1F2937]">Bienvenido/a, ${esc(STATE.user.name)}</h2>
+              <p class="text-xs text-[#6B6B6B] mt-0.5">Perfil activo: <strong>${esc(STATE.user.role)}</strong> ${st ? `• Selección: ${esc(st.nombre_completo)} (${esc(st.curso)} - ${esc(st.paralelo)})` : ''}</p>
             </div>
-            ${hasModule('calendario') ? `<button type="button" onclick="navigate('calendario')" class="px-3.5 py-2 rounded-lg bg-[#B31B1B] hover:bg-[#8F1515] text-white text-xs font-semibold">Ir al Calendario</button>` : ''}
+            <div class="flex flex-wrap gap-2">
+              ${hasModule('calendario') ? `<button type="button" onclick="navigate('calendario')" class="px-3.5 py-2 rounded-lg border border-[#E5E7EB] hover:border-[#B31B1B] text-xs font-semibold text-[#1F2937]">Calendario Académico</button>` : ''}
+              ${hasModule('padres') ? `<button type="button" onclick="navigate('padres')" class="px-3.5 py-2 rounded-lg border border-[#E5E7EB] hover:border-[#B31B1B] text-xs font-semibold text-[#1F2937]">Vista Portal de Padres</button>` : ''}
+              ${hasModule('citas') ? `<button type="button" onclick="navigate('citas')" class="px-3.5 py-2 rounded-lg bg-[#B31B1B] hover:bg-[#8F1515] text-white text-xs font-semibold">Ver Citas</button>` : ''}
+            </div>
           </div>
 
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
             <div class="card p-4">
-              <p class="text-[11px] font-semibold uppercase text-[#6B6B6B]">${isStaff() ? 'Estudiantes' : 'Hijos Vinculados'}</p>
+              <span class="text-[11px] font-semibold uppercase text-[#6B6B6B]">Estudiantes Activos</span>
               <p class="text-2xl font-extrabold text-[#1F2937] mt-1">${STATE.students.length}</p>
             </div>
             <div class="card p-4">
-              <p class="text-[11px] font-semibold uppercase text-[#6B6B6B]">Comunicados</p>
-              <p class="text-2xl font-extrabold text-[#B31B1B] mt-1">${comCount}</p>
+              <span class="text-[11px] font-semibold uppercase text-[#6B6B6B]">Personal Registrado</span>
+              <p class="text-2xl font-extrabold text-[#1F2937] mt-1">${STATE.staff.length}</p>
             </div>
             <div class="card p-4">
-              <p class="text-[11px] font-semibold uppercase text-[#6B6B6B]">Tareas Próximas</p>
-              <p class="text-2xl font-extrabold text-[#1F2937] mt-1">${taskCount}</p>
+              <span class="text-[11px] font-semibold uppercase text-[#6B6B6B]">Tareas / Exámenes</span>
+              <p class="text-2xl font-extrabold text-[#B31B1B] mt-1">${tareasRes.count || 0}</p>
             </div>
             <div class="card p-4">
-              <p class="text-[11px] font-semibold uppercase text-[#6B6B6B]">Citas Agendadas</p>
-              <p class="text-2xl font-extrabold text-[#1F2937] mt-1">${meetCount}</p>
+              <span class="text-[11px] font-semibold uppercase text-[#6B6B6B]">Próximas Citas</span>
+              <p class="text-2xl font-extrabold text-[#1F2937] mt-1">${(reuRes.data || []).length}</p>
             </div>
           </div>
 
-          <div class="card p-5 space-y-3">
-            <h3 class="text-sm font-bold text-[#1F2937]">Accesos Directos</h3>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-              ${quickModules.map(m => `
-                <button type="button" onclick="navigate('${m.id}')"
-                  class="flex items-center gap-3 p-3 rounded-lg border border-[#E5E7EB] bg-[#F8F9FA] hover:bg-white hover:border-[#B31B1B] text-left transition-colors">
-                  <span class="p-2 rounded-lg bg-white border border-[#E5E7EB] text-[#B31B1B]">${ICONS[m.icon] || ICONS.fileText}</span>
-                  <span class="text-xs font-semibold text-[#1F2937]">${esc(m.label)}</span>
-                </button>`).join('')}
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="card p-5 space-y-3">
+              <div class="flex justify-between items-center">
+                <h3 class="text-sm font-bold text-[#1F2937]">Últimos Comunicados</h3>
+                <button type="button" onclick="navigate('comunicados')" class="text-xs font-semibold text-[#B31B1B] hover:underline">Ver todos</button>
+              </div>
+              ${(comRes.data || []).length === 0 ? '<p class="text-xs text-[#6B6B6B]">Sin comunicados publicados.</p>' : (comRes.data || []).map(c => `
+                <div class="p-3 rounded-lg bg-[#F8F9FA] border border-[#E5E7EB] text-xs">
+                  <div class="flex justify-between text-[11px] text-[#6B6B6B]">
+                    <span class="font-semibold text-[#B31B1B]">${esc(c.tipo)} — ${esc(c.seccion)}</span>
+                    <span>${esc((c.fecha_publicacion || '').slice(0, 10))}</span>
+                  </div>
+                  <p class="font-semibold text-[#1F2937] mt-1">${esc(c.titulo)}</p>
+                </div>`).join('')}
+            </div>
+
+            <div class="card p-5 space-y-3">
+              <div class="flex justify-between items-center">
+                <h3 class="text-sm font-bold text-[#1F2937]">Próximas Citas y Reuniones</h3>
+                ${hasModule('citas') ? `<button type="button" onclick="navigate('citas')" class="text-xs font-semibold text-[#B31B1B] hover:underline">Abrir agenda</button>` : ''}
+              </div>
+              ${(reuRes.data || []).length === 0 ? '<p class="text-xs text-[#6B6B6B]">Sin reuniones próximas.</p>' : (reuRes.data || []).map(r => `
+                <div class="p-3 rounded-lg bg-[#F8F9FA] border border-[#E5E7EB] text-xs flex justify-between items-center">
+                  <div>
+                    <p class="font-semibold text-[#1F2937]">${esc(r.fecha)} | ${esc((r.hora_inicio || '').slice(0, 5))} - ${esc((r.hora_fin || '').slice(0, 5))}</p>
+                    <p class="text-[#6B6B6B]">${esc(staffMap[r.docente_ci] || r.docente_ci)} — ${esc(r.motivo || 'Reunión escolar')}</p>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-white border border-[#E5E7EB]">${esc(r.estado)}</span>
+                </div>`).join('')}
             </div>
           </div>
         </div>`;
     }
+
+    // =========================================================
+    // 5B. MÓDULO INTEGRADO: PORTAL DE PADRES DE FAMILIA
+    //     (Notas, Conducta y Asistencia, Comunicados y Citas)
+    // =========================================================
+    function setParentSubTab(tab) {
+      STATE.parentSubTab = tab;
+      renderTab();
+    }
+
+    function setParentComFilter(filter) {
+      STATE.parentComFilter = filter;
+      renderTab();
+    }
+
+    async function renderPortalPadres(main) {
+      const st = getActiveStudent();
+      const staffMap = getStaffMap();
+      const estMap = {};
+      STATE.students.forEach(s => { estMap[s.id] = `${s.nombre_completo} (${s.curso} - ${s.paralelo})`; });
+      const today = new Date().toISOString().slice(0, 10);
+
+      const [notasRes, asisRes, discList, comsRes, lectsRes, reuRes] = await Promise.all([
+        st ? sb.from('notas').select('*').eq('estudiante_id', st.id).eq('gestion', 2026).order('materia') : Promise.resolve({ data: [], error: null }),
+        st ? sb.from('asistencia_conducta').select('*').eq('estudiante_id', st.id).order('fecha', { ascending: false }).limit(60) : Promise.resolve({ data: [], error: null }),
+        st ? fetchDisciplinaRegistros([st.id]) : Promise.resolve([]),
+        sb.from('comunicados').select('*').order('fecha_publicacion', { ascending: false }),
+        sb.from('comunicados_lecturas').select('*'),
+        sb.from('reuniones').select('*').order('fecha').order('hora_inicio')
+      ]);
+
+      if (notasRes.error) throw notasRes.error;
+      if (asisRes.error) throw asisRes.error;
+      if (comsRes.error) throw comsRes.error;
+      if (lectsRes.error) throw lectsRes.error;
+      if (reuRes.error) throw reuRes.error;
+
+      const notas = notasRes.data || [];
+      const asistencias = asisRes.data || [];
+      const disciplinas = discList || [];
+      window.__discRecords = disciplinas;
+
+      const subjectAvgs = [];
+      notas.forEach(n => {
+        const vals = [n.trimestre_1, n.trimestre_2, n.trimestre_3].filter(v => v !== null && v !== undefined).map(Number);
+        if (vals.length) subjectAvgs.push(vals.reduce((a, b) => a + b, 0) / vals.length);
+      });
+      const avgGeneral = subjectAvgs.length ? (subjectAvgs.reduce((a, b) => a + b, 0) / subjectAvgs.length).toFixed(1) : '--';
+      window.__parentBoletinData = { student: st, notas, avgGeneral };
+
+      const attStats = { present: 0, late: 0, absent: 0, permit: 0 };
+      asistencias.forEach(a => {
+        if (a.estado_asistencia === 'Asistió' || a.estado_asistencia === 'Presente') attStats.present++;
+        else if (a.estado_asistencia === 'Llegó tarde' || a.estado_asistencia === 'Retraso') attStats.late++;
+        else if (a.estado_asistencia === 'Falta') attStats.absent++;
+        else if (a.estado_asistencia === 'Permiso' || a.estado_asistencia === 'Licencia') attStats.permit++;
+      });
+
+      let visibleComs = comsRes.data || [];
+      if (!isStaff()) {
+        const childSections = new Set(STATE.students.map(s => s.seccion));
+        const childParallels = new Set(STATE.students.map(s => s.paralelo));
+        visibleComs = visibleComs.filter(c =>
+          (c.seccion === 'Todas' || childSections.has(c.seccion)) &&
+          (c.paralelo === 'Todos' || childParallels.has(c.paralelo))
+        );
+      } else if (st) {
+        visibleComs = visibleComs.filter(c =>
+          (c.seccion === 'Todas' || c.seccion === st.seccion) &&
+          (c.paralelo === 'Todos' || c.paralelo === st.paralelo)
+        );
+      }
+
+      const myReadMap = {};
+      (lectsRes.data || []).forEach(l => {
+        if (l.ci_lector === STATE.user.ci) myReadMap[l.comunicado_id] = l;
+      });
+      const unreadCount = visibleComs.filter(c => !myReadMap[c.id]).length;
+
+      const allMeetings = reuRes.data || [];
+      const myMeetings = isStaff()
+        ? (st ? allMeetings.filter(r => String(r.estudiante_id) === String(st.id) || (st.familia_id && String(r.familia_id) === String(st.familia_id))) : [])
+        : allMeetings.filter(r => String(r.familia_id) === String(STATE.user.familiaId));
+      const nextMeeting = myMeetings.find(r => r.fecha >= today && r.estado !== 'Cancelada') || null;
+
+      const activeSub = STATE.parentSubTab || 'notas';
+      const parentTabs = [
+        { id: 'notas', label: 'Notas', icon: ICONS.award, badge: notas.length ? avgGeneral : '' },
+        { id: 'conducta', label: 'Conducta y Asistencia', icon: ICONS.shield, badge: disciplinas.length > 0 ? `${disciplinas.length}` : '' },
+        { id: 'comunicados', label: 'Comunicados', icon: ICONS.bell, badge: unreadCount > 0 ? `${unreadCount}` : '' },
+        { id: 'citas', label: 'Calendario de Citas', icon: ICONS.calendar, badge: myMeetings.filter(m => m.fecha >= today && m.estado !== 'Cancelada').length || '' }
+      ];
+
+      let tabContentHTML = '';
+
+      if (activeSub === 'notas') {
+        if (!st) {
+          tabContentHTML = '<div class="card p-6 text-center text-xs text-[#6B6B6B]">No hay un estudiante vinculado o seleccionado.</div>';
+        } else {
+          tabContentHTML = `
+            <div class="space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h3 class="text-sm font-bold text-[#1F2937]">Boletín de Calificaciones — Gestión 2026</h3>
+                  <p class="text-xs text-[#6B6B6B]">${esc(st.nombre_completo)} • ${esc(st.curso)} (${esc(st.paralelo)})</p>
+                </div>
+                <button type="button" onclick="printBoletinPadre()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#1F2937] hover:bg-black text-white text-xs font-semibold">
+                  ${ICONS.printer}<span>Imprimir Boletín</span>
+                </button>
+              </div>
+
+              <div class="card overflow-x-auto">
+                <table class="w-full text-left text-xs border-collapse">
+                  <thead class="bg-[#F8F9FA] text-[#6B6B6B] uppercase text-[11px] border-b border-[#E5E7EB]">
+                    <tr>
+                      <th class="p-3">Materia</th>
+                      <th class="p-3 text-center">1er Trim.</th>
+                      <th class="p-3 text-center">2do Trim.</th>
+                      <th class="p-3 text-center">3er Trim.</th>
+                      <th class="p-3 text-center">Promedio</th>
+                      <th class="p-3 text-center">Estado</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-[#E5E7EB]">
+                    ${notas.length === 0
+                      ? '<tr><td colspan="6" class="p-6 text-center text-[#6B6B6B]">Aún no se publicaron calificaciones para este estudiante.</td></tr>'
+                      : notas.map(n => {
+                          const vals = [n.trimestre_1, n.trimestre_2, n.trimestre_3].filter(v => v !== null && v !== undefined).map(Number);
+                          const avg = vals.length ? (vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(1) : '--';
+                          const statusBadge = avg === '--'
+                            ? '<span class="px-2 py-0.5 rounded-full bg-[#F8F9FA] text-[#6B6B6B] border border-[#E5E7EB] text-[10px] font-semibold">En curso</span>'
+                            : (Number(avg) < 51
+                              ? '<span class="px-2 py-0.5 rounded-full bg-[#FDF2F2] text-[#B31B1B] border border-[#B31B1B]/30 text-[10px] font-semibold">Reforzar</span>'
+                              : '<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-semibold">Aprobado</span>');
+                          return `
+                            <tr class="hover:bg-[#F8F9FA]">
+                              <td class="p-3 font-semibold text-[#1F2937]">${esc(n.materia)}</td>
+                              <td class="p-3 text-center">${n.trimestre_1 ?? '--'}</td>
+                              <td class="p-3 text-center">${n.trimestre_2 ?? '--'}</td>
+                              <td class="p-3 text-center">${n.trimestre_3 ?? '--'}</td>
+                              <td class="p-3 text-center font-bold ${avg !== '--' && Number(avg) < 51 ? 'text-[#B31B1B]' : 'text-emerald-700'}">${avg}</td>
+                              <td class="p-3 text-center">${statusBadge}</td>
+                            </tr>`;
+                        }).join('')}
+                  </tbody>
+                  ${avgGeneral !== '--' ? `
+                    <tfoot class="bg-[#F8F9FA] border-t border-[#E5E7EB]">
+                      <tr>
+                        <td colspan="4" class="p-3 text-right font-bold text-[#1F2937] uppercase text-[11px]">Promedio General:</td>
+                        <td class="p-3 text-center text-sm font-extrabold ${Number(avgGeneral) < 51 ? 'text-[#B31B1B]' : 'text-emerald-700'}">${avgGeneral}</td>
+                        <td></td>
+                      </tr>
+                    </tfoot>` : ''}
+                </table>
+              </div>
+            </div>`;
+        }
+      } else if (activeSub === 'conducta') {
+        if (!st) {
+          tabContentHTML = '<div class="card p-6 text-center text-xs text-[#6B6B6B]">No hay un estudiante vinculado o seleccionado.</div>';
+        } else {
+          tabContentHTML = `
+            <div class="space-y-5">
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="card p-3.5 bg-emerald-50/40 border-emerald-200">
+                  <p class="text-[11px] font-semibold text-emerald-700 uppercase">Asistencias</p>
+                  <p class="text-xl font-extrabold text-emerald-800 mt-0.5">${attStats.present}</p>
+                </div>
+                <div class="card p-3.5 bg-amber-50/50 border-amber-200">
+                  <p class="text-[11px] font-semibold text-amber-700 uppercase">Retrasos</p>
+                  <p class="text-xl font-extrabold text-amber-800 mt-0.5">${attStats.late}</p>
+                </div>
+                <div class="card p-3.5 bg-[#FDF2F2]/70 border-[#B31B1B]/30">
+                  <p class="text-[11px] font-semibold text-[#B31B1B] uppercase">Faltas</p>
+                  <p class="text-xl font-extrabold text-[#B31B1B] mt-0.5">${attStats.absent}</p>
+                </div>
+                <div class="card p-3.5 bg-blue-50/40 border-blue-200">
+                  <p class="text-[11px] font-semibold text-blue-700 uppercase">Permisos</p>
+                  <p class="text-xl font-extrabold text-blue-800 mt-0.5">${attStats.permit}</p>
+                </div>
+              </div>
+
+              <div class="space-y-2.5">
+                <h3 class="text-sm font-bold text-[#1F2937]">Boletas y Registros de Disciplina (${disciplinas.length})</h3>
+                ${disciplinas.length === 0
+                  ? '<div class="card p-4 text-xs text-emerald-700 bg-emerald-50/50 border-emerald-200 font-semibold">Excelente: no registra boletas ni llamadas de atención disciplinarias.</div>'
+                  : disciplinas.map(r => {
+                      const { cleanText, fileUrl } = parseAttachment(r.descripcion || r.observaciones || '');
+                      return `
+                        <div class="card p-4 flex flex-wrap items-start justify-between gap-3 text-xs">
+                          <div class="space-y-1 min-w-0">
+                            <div class="flex flex-wrap items-center gap-2">
+                              <span class="px-2 py-0.5 rounded bg-[#FDF2F2] text-[#B31B1B] font-bold uppercase text-[10px]">${esc(r.tipo)} N° ${esc(r.numero_boleta || '000001')}</span>
+                              <span class="text-[#6B6B6B]">${esc(r.fecha)} ${esc(r.hora || '')}</span>
+                              ${r.estado ? `<span class="px-2 py-0.5 rounded bg-[#F8F9FA] border border-[#E5E7EB] text-[10px] font-semibold">${esc(r.estado)}</span>` : ''}
+                            </div>
+                            <p class="font-bold text-[#1F2937]">${esc(r.asunto || r.motivo || 'Registro disciplinario')}</p>
+                            <p class="text-[#4B5563]">${esc(cleanText)}</p>
+                            <p class="text-[11px] text-[#6B6B6B]">Reportado por: ${esc(r.reportado_por || 'Dpto. Disciplina')}</p>
+                            ${fileUrl ? `<a href="${esc(fileUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[#B31B1B] font-semibold hover:underline">${ICONS.paperclip}<span>Ver documento adjunto</span></a>` : ''}
+                          </div>
+                          <button type="button" onclick="openPrintDisciplinaModal('${escJs(r.id)}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1F2937] hover:bg-black text-white text-xs font-semibold shrink-0">
+                            ${ICONS.printer}<span>Imprimir Boleta</span>
+                          </button>
+                        </div>`;
+                    }).join('')}
+              </div>
+
+              <div class="space-y-2.5">
+                <h3 class="text-sm font-bold text-[#1F2937]">Historial Diario de Asistencia y Conducta</h3>
+                <div class="card overflow-x-auto">
+                  <table class="w-full text-left text-xs border-collapse">
+                    <thead class="bg-[#F8F9FA] text-[#6B6B6B] uppercase text-[11px] border-b border-[#E5E7EB]">
+                      <tr><th class="p-3">Fecha</th><th class="p-3">Asistencia</th><th class="p-3">Conducta</th><th class="p-3">Observación</th></tr>
+                    </thead>
+                    <tbody class="divide-y divide-[#E5E7EB]">
+                      ${asistencias.length === 0
+                        ? '<tr><td colspan="4" class="p-5 text-center text-[#6B6B6B]">Aún no hay registros diarios de asistencia.</td></tr>'
+                        : asistencias.map(a => `
+                          <tr class="hover:bg-[#F8F9FA]">
+                            <td class="p-3 font-medium whitespace-nowrap">${esc(a.fecha)}</td>
+                            <td class="p-3 font-semibold ${a.estado_asistencia==='Falta'?'text-[#B31B1B]':(['Llegó tarde','Retraso'].includes(a.estado_asistencia)?'text-amber-700':(['Permiso','Licencia'].includes(a.estado_asistencia)?'text-blue-700':'text-emerald-700'))}">${esc(a.estado_asistencia)}</td>
+                            <td class="p-3">${esc(a.tipo_conducta || 'Normal')}</td>
+                            <td class="p-3 text-[#4B5563]">${esc(a.observacion || '—')}</td>
+                          </tr>`).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>`;
+        }
+      } else if (activeSub === 'comunicados') {
+        const comFilter = STATE.parentComFilter || 'todos';
+        const shownComs = comFilter === 'sin_leer' ? visibleComs.filter(c => !myReadMap[c.id]) : visibleComs;
+        tabContentHTML = `
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm font-bold text-[#1F2937]">Comunicados y Circulares Oficiales</h3>
+              <div class="inline-flex rounded-lg border border-[#E5E7EB] bg-white p-0.5 text-xs">
+                <button type="button" onclick="setParentComFilter('todos')" class="px-3 py-1 rounded-md font-semibold ${comFilter==='todos'?'bg-[#B31B1B] text-white':'text-[#4B5563] hover:bg-[#F8F9FA]'}">Todos (${visibleComs.length})</button>
+                <button type="button" onclick="setParentComFilter('sin_leer')" class="px-3 py-1 rounded-md font-semibold ${comFilter==='sin_leer'?'bg-[#B31B1B] text-white':'text-[#4B5563] hover:bg-[#F8F9FA]'}">Sin leer (${unreadCount})</button>
+              </div>
+            </div>
+            <div class="space-y-3">
+              ${shownComs.length === 0
+                ? `<div class="card p-6 text-center text-xs text-[#6B6B6B]">${comFilter==='sin_leer' ? 'Excelente: ya confirmó la lectura de todos los comunicados.' : 'No hay comunicados publicados.'}</div>`
+                : shownComs.map(c => {
+                    const myRead = myReadMap[c.id];
+                    const { cleanText, fileUrl } = parseAttachment(c.contenido);
+                    return `
+                      <article class="card p-5 ${!myRead ? 'border-l-4 border-l-[#B31B1B]' : ''}">
+                        <div class="flex flex-wrap justify-between items-center gap-2 text-[11px] mb-1.5">
+                          <div class="flex items-center gap-2">
+                            <span class="font-semibold text-[#B31B1B] bg-[#FDF2F2] px-2 py-0.5 rounded">${esc(c.tipo)} • ${esc(c.seccion)} / ${esc(c.paralelo)}</span>
+                            ${!myRead ? '<span class="px-2 py-0.5 rounded-full bg-[#B31B1B] text-white font-bold text-[10px]">Nuevo</span>' : ''}
+                          </div>
+                          <span class="text-[#6B6B6B]">${esc((c.fecha_publicacion || '').slice(0, 10))}</span>
+                        </div>
+                        <h4 class="text-sm font-bold text-[#1F2937]">${esc(c.titulo)}</h4>
+                        <p class="text-xs text-[#4B5563] mt-1.5 whitespace-pre-line">${esc(cleanText)}</p>
+                        ${fileUrl ? `<div class="mt-3"><a href="${esc(fileUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E5E7EB] bg-[#F8F9FA] hover:border-[#B31B1B] text-xs font-semibold text-[#B31B1B]">${ICONS.paperclip}<span>Ver / Descargar Adjunto</span></a></div>` : ''}
+                        <div class="mt-4 pt-3 border-t border-[#E5E7EB] flex items-center justify-between gap-2">
+                          ${myRead
+                            ? `<span class="text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-lg">Lectura confirmada el ${esc((myRead.fecha_lectura || '').slice(0, 10))}</span>`
+                            : `<button type="button" onclick="confirmRead(${c.id})" class="bg-[#B31B1B] hover:bg-[#8F1515] text-white text-xs font-semibold px-3.5 py-1.5 rounded-lg">Confirmar lectura</button>`}
+                        </div>
+                      </article>`;
+                  }).join('')}
+            </div>
+          </div>`;
+      } else if (activeSub === 'citas') {
+        const teachers = STATE.staff.filter(s => ['Docente', 'Seguimiento Docente', 'Encargado/a de Homeschooling', 'Encargado/a Homeschooling', 'Disciplina y Conducta'].includes(s.rol));
+        if (!teachers.some(t => t.ci === STATE.meetTeacherCI) && teachers[0]) {
+          STATE.meetTeacherCI = teachers[0].ci;
+        }
+        const y = STATE.meetYear, m = STATE.meetMonth;
+        const firstDay = new Date(y, m, 1);
+        const lastDay = new Date(y, m + 1, 0);
+        let startOffset = firstDay.getDay() - 1;
+        if (startOffset < 0) startOffset = 6;
+
+        const docMeetings = allMeetings.filter(r => r.docente_ci === STATE.meetTeacherCI && r.estado !== 'Cancelada');
+        const busyByDate = {};
+        docMeetings.forEach(r => { (busyByDate[r.fecha] = busyByDate[r.fecha] || []).push((r.hora_inicio || '').slice(0, 5)); });
+
+        const calCells = [];
+        for (let i = 0; i < startOffset; i++) calCells.push('<div></div>');
+        for (let d = 1; d <= lastDay.getDate(); d++) {
+          const ymd = toYMD(y, m, d);
+          const isPast = ymd < today;
+          const busyCount = (busyByDate[ymd] || []).length;
+          const selected = STATE.meetDate === ymd;
+          calCells.push(`
+            <button type="button" ${isPast ? 'disabled' : `onclick="STATE.meetDate='${ymd}';renderTab()"`}
+              class="p-2 rounded-lg border text-xs flex flex-col items-center justify-center transition-colors ${isPast ? 'bg-[#F8F9FA] text-gray-300 border-[#E5E7EB]/60 cursor-not-allowed' : (selected ? 'bg-[#B31B1B] text-white border-[#B31B1B] font-bold' : 'bg-white border-[#E5E7EB] hover:border-[#B31B1B] text-[#1F2937]')}">
+              <span>${d}</span>
+              ${!isPast && busyCount > 0 ? `<span class="text-[9px] mt-0.5 ${selected ? 'text-white/90' : 'text-[#B31B1B]'}">${busyCount} ocup.</span>` : ''}
+            </button>`);
+        }
+
+        const dayBusy = busyByDate[STATE.meetDate] || [];
+        const isSelectedPast = STATE.meetDate < today;
+
+        tabContentHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-7 card p-5 space-y-4">
+              <div>
+                <h3 class="text-sm font-bold text-[#1F2937]">Agendar Cita con un Docente</h3>
+                <p class="text-xs text-[#6B6B6B]">Elija al docente, seleccione una fecha y haga clic en una franja horaria disponible.</p>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-[#1F2937] mb-1.5">1. Seleccione el Docente o Área</label>
+                ${teachers.length === 0
+                  ? '<p class="text-xs text-[#6B6B6B]">No hay docentes disponibles registrados.</p>'
+                  : `<select onchange="STATE.meetTeacherCI=this.value;renderTab()" class="w-full border border-[#E5E7EB] rounded-lg px-3 py-2 text-xs bg-white font-semibold">
+                      ${teachers.map(t => {
+                        const extra = t.materias_cargo ? ` — ${t.materias_cargo}` : ` — ${t.rol}`;
+                        return `<option value="${esc(t.ci)}" ${STATE.meetTeacherCI===t.ci?'selected':''}>${esc(getStaffName(t))}${esc(extra)}</option>`;
+                      }).join('')}
+                    </select>`}
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold text-[#1F2937]">2. Elija la fecha (${MONTHS_ES[m]} ${y})</span>
+                  <div class="inline-flex rounded-lg border border-[#E5E7EB]">
+                    <button type="button" onclick="changeMeetMonth(-1)" class="p-1.5 hover:bg-[#F8F9FA]">${ICONS.chevLeft}</button>
+                    <button type="button" onclick="changeMeetMonth(1)" class="p-1.5 hover:bg-[#F8F9FA]">${ICONS.chevRight}</button>
+                  </div>
+                </div>
+                <div class="grid grid-cols-7 text-center text-[10px] font-bold uppercase text-[#6B6B6B] mb-1">
+                  ${DAYS_SHORT.map(ds => `<div>${ds}</div>`).join('')}
+                </div>
+                <div class="grid grid-cols-7 gap-1.5">${calCells.join('')}</div>
+              </div>
+
+              <div>
+                <h4 class="text-xs font-bold text-[#1F2937] mb-2">3. Horarios disponibles el ${esc(STATE.meetDate)}</h4>
+                ${isSelectedPast
+                  ? '<p class="text-xs text-[#6B6B6B] bg-[#F8F9FA] p-3 rounded-lg border border-[#E5E7EB]">Seleccione el día de hoy o una fecha futura para agendar.</p>'
+                  : `<div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                      ${APPOINTMENT_SLOTS.map(s => {
+                        const busy = dayBusy.includes(s.start);
+                        return busy
+                          ? `<button type="button" disabled class="px-2.5 py-2 rounded-lg border border-[#E5E7EB] bg-[#F8F9FA] text-gray-400 text-xs line-through cursor-not-allowed">${s.start} - ${s.end} (Ocupado)</button>`
+                          : `<button type="button" onclick="openBookMeetingModal('${escJs(STATE.meetTeacherCI)}','${escJs(STATE.meetDate)}','${s.start}','${s.end}')" class="px-2.5 py-2 rounded-lg border border-[#B31B1B]/40 bg-white hover:bg-[#FDF2F2] text-[#1F2937] hover:text-[#B31B1B] text-xs font-semibold">${s.start} - ${s.end}</button>`;
+                      }).join('')}
+                    </div>`}
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 card p-5 space-y-3">
+              <h3 class="text-sm font-bold text-[#1F2937]">Mis Citas Agendadas (${myMeetings.length})</h3>
+              <div class="space-y-2.5 max-h-[500px] overflow-y-auto">
+                ${myMeetings.length === 0
+                  ? '<p class="text-xs text-[#6B6B6B]">Aún no tiene citas programadas.</p>'
+                  : myMeetings.slice().reverse().map(r => {
+                      const stCls = r.estado === 'Confirmada' ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                        : (r.estado === 'Cancelada' ? 'bg-[#F8F9FA] text-[#6B6B6B] border-[#E5E7EB]'
+                        : (r.estado === 'Realizada' ? 'bg-blue-50 text-blue-700 border-blue-200'
+                        : 'bg-amber-50 text-amber-800 border-amber-200'));
+                      const canCancel = r.fecha >= today && r.estado !== 'Cancelada' && r.estado !== 'Realizada';
+                      return `
+                        <div class="p-3 rounded-lg bg-[#F8F9FA] border border-[#E5E7EB] text-xs space-y-1.5">
+                          <div class="flex items-center justify-between gap-2">
+                            <span class="font-bold text-[#1F2937]">${esc(r.fecha)} | ${esc((r.hora_inicio || '').slice(0, 5))} - ${esc((r.hora_fin || '').slice(0, 5))}</span>
+                            <span class="px-2 py-0.5 rounded-full border text-[10px] font-semibold ${stCls}">${esc(r.estado)}</span>
+                          </div>
+                          <p class="text-[#4B5563]"><strong>Docente:</strong> ${esc(staffMap[r.docente_ci] || r.docente_ci)}</p>
+                          ${r.estudiante_id && estMap[r.estudiante_id] ? `<p class="text-[#4B5563]"><strong>Estudiante:</strong> ${esc(estMap[r.estudiante_id])}</p>` : ''}
+                          <p class="text-[#6B6B6B]">${esc(r.motivo || '')}</p>
+                          ${canCancel ? `<div class="pt-1 border-t border-[#E5E7EB] text-right"><button type="button" onclick="cancelParentMeeting(${Number(r.id)})" class="text-[11px] font-semibold text-[#B31B1B] hover:underline">Cancelar cita</button></div>` : ''}
+                        </div>`;
+                    }).join('')}
+              </div>
+            </div>
+          </div>`;
+      }
+
+      main.innerHTML = `
+        <div class="space-y-5">
+          <div class="card p-5 space-y-4">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h2 class="text-lg font-bold text-[#1F2937]">Portal de Padres de Familia</h2>
+                  ${isStaff() ? '<span class="px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[10px] font-bold">Vista previa de Super Usuario</span>' : ''}
+                </div>
+                <p class="text-xs text-[#6B6B6B] mt-0.5">Consulte notas, conducta, comunicados y agende citas con docentes en un solo lugar.</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="navigate('mensualidades')" class="px-3 py-1.5 rounded-lg border border-[#E5E7EB] bg-white hover:border-[#B31B1B] text-xs font-semibold text-[#4B5563]">Mensualidades</button>
+                <button type="button" onclick="navigate('tareas')" class="px-3 py-1.5 rounded-lg border border-[#E5E7EB] bg-white hover:border-[#B31B1B] text-xs font-semibold text-[#4B5563]">Tareas</button>
+                <button type="button" onclick="navigate('horarios')" class="px-3 py-1.5 rounded-lg border border-[#E5E7EB] bg-white hover:border-[#B31B1B] text-xs font-semibold text-[#4B5563]">Horarios PDF</button>
+              </div>
+            </div>
+
+            ${!isStaff() && STATE.students.length > 0 ? `
+              <div class="flex flex-wrap gap-2 pt-2 border-t border-[#E5E7EB]">
+                ${STATE.students.map(s => {
+                  const active = String(s.id) === String(STATE.selectedStudentId);
+                  return `
+                    <button type="button" onclick="selectStudent(${s.id})"
+                      class="px-3.5 py-2 rounded-lg border text-left transition-colors ${active ? 'bg-[#FDF2F2] border-[#B31B1B] text-[#B31B1B]' : 'bg-[#F8F9FA] border-[#E5E7EB] text-[#1F2937] hover:border-[#B31B1B]/60'}">
+                      <span class="block text-xs font-bold">${esc(s.nombre_completo)}</span>
+                      <span class="block text-[11px] ${active ? 'text-[#B31B1B]/80' : 'text-[#6B6B6B]'}">${esc(s.curso)} — Paralelo ${esc(s.paralelo)}</span>
+                    </button>`;
+                }).join('')}
+              </div>` : ''}
+          </div>
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <button type="button" onclick="setParentSubTab('notas')" class="card p-4 text-left hover:border-[#B31B1B] transition-colors ${activeSub==='notas' ? 'ring-1 ring-[#B31B1B] border-[#B31B1B]' : ''}">
+              <span class="text-[11px] font-semibold uppercase text-[#6B6B6B]">Promedio Notas</span>
+              <p class="text-xl font-extrabold mt-1 ${avgGeneral !== '--' && Number(avgGeneral) < 51 ? 'text-[#B31B1B]' : 'text-[#1F2937]'}">${avgGeneral}</p>
+            </button>
+            <button type="button" onclick="setParentSubTab('conducta')" class="card p-4 text-left hover:border-[#B31B1B] transition-colors ${activeSub==='conducta' ? 'ring-1 ring-[#B31B1B] border-[#B31B1B]' : ''}">
+              <span class="text-[11px] font-semibold uppercase text-[#6B6B6B]">Boletas / Faltas</span>
+              <p class="text-xl font-extrabold mt-1 ${disciplinas.length > 0 || attStats.absent > 0 ? 'text-[#B31B1B]' : 'text-emerald-700'}">${disciplinas.length} / ${attStats.absent}</p>
+            </button>
+            <button type="button" onclick="setParentSubTab('comunicados')" class="card p-4 text-left hover:border-[#B31B1B] transition-colors ${activeSub==='comunicados' ? 'ring-1 ring-[#B31B1B] border-[#B31B1B]' : ''}">
+              <span class="text-[11px] font-semibold uppercase text-[#6B6B6B]">Comunicados Sin Leer</span>
+              <p class="text-xl font-extrabold mt-1 ${unreadCount > 0 ? 'text-[#B31B1B]' : 'text-emerald-700'}">${unreadCount}</p>
+            </button>
+            <button type="button" onclick="setParentSubTab('citas')" class="card p-4 text-left hover:border-[#B31B1B] transition-colors ${activeSub==='citas' ? 'ring-1 ring-[#B31B1B] border-[#B31B1B]' : ''}">
+              <span class="text-[11px] font-semibold uppercase text-[#6B6B6B]">Próxima Cita</span>
+              <p class="text-sm font-bold mt-1.5 text-[#1F2937] truncate">${nextMeeting ? `${esc(nextMeeting.fecha)} • ${esc((nextMeeting.hora_inicio || '').slice(0, 5))}` : 'Sin citas'}</p>
+            </button>
+          </div>
+
+          <div class="flex flex-wrap gap-2 border-b border-[#E5E7EB] pb-2.5">
+            ${parentTabs.map(t => `
+              <button type="button" onclick="setParentSubTab('${t.id}')"
+                class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors ${activeSub===t.id ? 'bg-[#B31B1B] text-white' : 'bg-white border border-[#E5E7EB] text-[#4B5563] hover:border-[#B31B1B] hover:text-[#1F2937]'}">
+                ${t.icon}
+                <span>${t.label}</span>
+                ${t.badge !== '' ? `<span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold ${activeSub===t.id ? 'bg-white/20 text-white' : 'bg-[#FDF2F2] text-[#B31B1B]'}">${esc(t.badge)}</span>` : ''}
+              </button>`).join('')}
+          </div>
+
+          <div>${tabContentHTML}</div>
+        </div>`;
+    }
+
+    function printBoletinPadre() {
+      const payload = window.__parentBoletinData;
+      if (!payload || !payload.student) return;
+      const { student: st, notas, avgGeneral } = payload;
+      openModal(`
+        <div class="a4-sheet space-y-4 text-xs text-[#1F2937]">
+          <div class="flex items-center justify-between border-b-2 border-[#B31B1B] pb-3">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 flex items-center justify-center">${renderLogoHTML('w-12 h-12')}</div>
+              <div>
+                <h2 class="text-sm font-bold uppercase">Colegio Alexander von Humboldt</h2>
+                <p class="text-[11px] font-bold text-[#B31B1B]">BOLETÍN OFICIAL DE CALIFICACIONES — GESTIÓN 2026</p>
+              </div>
+            </div>
+            <div class="text-right text-[11px] text-[#6B6B6B]">
+              <p>Emisión: ${new Date().toISOString().slice(0, 10)}</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 p-3 bg-[#F8F9FA] border border-[#E5E7EB] rounded">
+            <p><strong>Estudiante:</strong> ${esc(st.nombre_completo)}</p>
+            <p><strong>Curso / Paralelo:</strong> ${esc(st.curso)} (${esc(st.paralelo)})</p>
+          </div>
+
+          <table class="w-full text-left text-xs border-collapse border border-[#CBD5E1]">
+            <thead class="bg-[#F1F5F9]">
+              <tr>
+                <th class="border border-[#CBD5E1] p-2">Materia</th>
+                <th class="border border-[#CBD5E1] p-2 text-center">1er Trim.</th>
+                <th class="border border-[#CBD5E1] p-2 text-center">2do Trim.</th>
+                <th class="border border-[#CBD5E1] p-2 text-center">3er Trim.</th>
+                <th class="border border-[#CBD5E1] p-2 text-center">Promedio Anual</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${notas.length === 0
+                ? '<tr><td colspan="5" class="border border-[#CBD5E1] p-4 text-center text-[#6B6B6B]">Sin calificaciones registradas.</td></tr>'
+                : notas.map(n => {
+                    const vals = [n.trimestre_1, n.trimestre_2, n.trimestre_3].filter(v => v !== null && v !== undefined).map(Number);
+                    const avg = vals.length ? (vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(1) : '--';
+                    return `<tr>
+                      <td class="border border-[#CBD5E1] p-2 font-semibold">${esc(n.materia)}</td>
+                      <td class="border border-[#CBD5E1] p-2 text-center">${n.trimestre_1 ?? '--'}</td>
+                      <td class="border border-[#CBD5E1] p-2 text-center">${n.trimestre_2 ?? '--'}</td>
+                      <td class="border border-[#CBD5E1] p-2 text-center">${n.trimestre_3 ?? '--'}</td>
+                      <td class="border border-[#CBD5E1] p-2 text-center font-bold">${avg}</td>
+                    </tr>`;
+                  }).join('')}
+            </tbody>
+            ${avgGeneral !== '--' ? `
+              <tfoot>
+                <tr class="bg-[#F8FAFC]">
+                  <td colspan="4" class="border border-[#CBD5E1] p-2 text-right font-bold uppercase">Promedio General:</td>
+                  <td class="border border-[#CBD5E1] p-2 text-center font-extrabold text-[#B31B1B]">${avgGeneral}</td>
+                </tr>
+              </tfoot>` : ''}
+          </table>
+
+          <div class="no-print text-right pt-3">
+            <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 bg-[#B31B1B] hover:bg-[#8F1515] text-white font-semibold px-4 py-2 rounded-lg">
+              ${ICONS.printer}<span>Imprimir Boletín</span>
+            </button>
+          </div>
+        </div>`, true);
+    }
+
+    function cancelParentMeeting(id) {
+      openConfirmModal('Cancelar Cita', '¿Está seguro de cancelar esta cita programada? El horario volverá a quedar libre para el docente.', 'Sí, cancelar cita', async () => {
+        try {
+          const { error } = await sb.from('reuniones').update({ estado: 'Cancelada' }).eq('id', id);
+          if (error) throw error;
+          showToast('Cita cancelada');
+          renderTab();
+        } catch (err) {
+          showErrorBanner(err, 'Cancelar cita');
+        }
+      });
+    }
+
+    // =========================================================
+    // 6. MÓDULO: CALENDARIO ACADÉMICO (CON LÍMITE DE 3 TAREAS/DÍA)
+    // =========================================================
+    async function renderCalendario(main) {
+      const y = STATE.acadYear, m = STATE.acadMonth;
+      const firstDay = new Date(y, m, 1);
+      const lastDay = new Date(y, m + 1, 0);
+      const startDate = toYMD(y, m, 1);
+      const endDate = toYMD(y, m, lastDay.getDate());
+      const staffMap = getStaffMap();
+
+      const { data, error } = await sb.from('tareas').select('*').gte('fecha', startDate).lte('fecha', endDate).order('fecha');
+      if (error) throw error;
+
+      const st = getActiveStudent();
+      let events = data || [];
+      if (!isStaff() && st) {
+        events = events.filter(ev => ev.curso === st.curso && (ev.paralelo === st.paralelo || ev.paralelo === 'Todos'));
+      } else if (isStaff()) {
+        events = events.filter(ev =>
+          (STATE.filterSection === 'Todas' || ev.seccion === STATE.filterSection) &&
+          (STATE.filterCourse === 'Todos' || ev.curso === STATE.filterCourse) &&
+          (STATE.filterParallel === 'Todos' || ev.paralelo === STATE.filterParallel || ev.paralelo === 'Todos')
+        );
+      }
+
+      const byDate = {};
+      events.forEach(ev => { (byDate[ev.fecha] = byDate[ev.fecha] || []).push(ev); });
+      window.__acadEvents = events;
+
+      let startOffset = firstDay.getDay() - 1;
+      if (startOffset < 0) startOffset = 6;
+      const cells = [];
+      for (let i = 0; i < startOffset; i++) cells.push('<div class="min-h-[96px] bg-[#F8F9FA]/60 border border-[#E5E7EB]/60"></div>');
+
+      for (let d = 1; d <= lastDay.getDate(); d++) {
+        const ymd = toYMD(y, m, d);
+        const dayEvs = byDate[ymd] || [];
+        cells.push(`
+          <div class="min-h-[96px] bg-white border border-[#E5E7EB] p-1.5 flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold text-[#1F2937]">${d}</span>
+              ${canEditAcademic() ? `<button type="button" onclick="openCalendarEventModal('${ymd}')" class="text-[#6B6B6B] hover:text-[#B31B1B] font-bold text-xs px-1" title="Agregar actividad">+</button>` : ''}
+            </div>
+            <div class="space-y-1 overflow-y-auto max-h-[82px]">
+              ${dayEvs.map(ev => {
+                const isExam = ev.tipo === 'Examen' || ev.tipo === 'Evaluación';
+                const docName = staffMap[ev.docente_ci] || ev.docente_ci || 'Docente';
+                return `
+                  <button type="button" onclick="viewCalendarEvent(${ev.id})"
+                    class="w-full text-left px-1.5 py-1 rounded text-[10px] leading-tight border ${isExam ? 'bg-[#FDF2F2] text-[#B31B1B] border-[#B31B1B]/30 font-semibold' : 'bg-[#F8F9FA] text-[#1F2937] border-[#E5E7EB]'}">
+                    <div class="truncate font-semibold">${esc(ev.tipo)}: ${esc(ev.materia)}</div>
+                    <div class="truncate text-[9px] opacity-80">Prof. ${esc(docName)}</div>
+  
