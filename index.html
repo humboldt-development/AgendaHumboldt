@@ -163,7 +163,19 @@
       <div class="h-1.5 bg-[#B31B1B]"></div>
       <div class="p-6 sm:p-8">
         <div class="flex flex-col items-center text-center pb-6 mb-6 border-b border-[#E5E7EB]">
-          <div id="login-logo-wrap" class="w-20 h-20 mb-3 flex items-center justify-center"></div>
+          <div id="login-logo-wrap" class="w-20 h-20 mb-3 flex items-center justify-center">
+            <img src="logo-humboldt.png" alt="Escudo Colegio Alexander von Humboldt" class="w-20 h-20 object-contain"
+              onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex';" />
+            <div class="w-20 h-20 items-center justify-center" style="display:none;">
+              <svg viewBox="0 0 120 136" class="w-20 h-20 object-contain" xmlns="http://www.w3.org/2000/svg" aria-label="Colegio Alexander von Humboldt">
+              <path d="M12 16 L60 6 L108 16 L108 72 C108 102 86 121 60 130 C34 121 12 102 12 72 Z" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="6" stroke-linejoin="round"/>
+              <path d="M19 22 L60 13 L101 22 L101 71 C101 97 82 114 60 122 C38 114 19 97 19 71 Z" fill="#FFFFFF" stroke="#B31B1B" stroke-width="3" stroke-linejoin="round"/>
+              <text x="60" y="76" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="30" fill="#B31B1B">AVH</text>
+              <line x1="34" y1="88" x2="86" y2="88" stroke="#6B6B6B" stroke-width="2.5"/>
+              <text x="60" y="104" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="11" fill="#1F2937">HUMBOLDT</text>
+            </svg>
+            </div>
+          </div>
           <h1 class="text-lg font-bold text-[#1F2937] tracking-tight">Colegio Alexander von Humboldt</h1>
           <p class="text-xs font-semibold text-[#B31B1B] uppercase tracking-wider mt-1">Agenda Electrónica Escolar 2026</p>
         </div>
@@ -205,7 +217,19 @@
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
           </button>
           <div class="flex items-center gap-2.5 cursor-pointer min-w-0" onclick="navigate(isStaff() ? 'inicio' : 'padres')">
-            <div id="header-logo-wrap" class="w-9 h-9 shrink-0 flex items-center justify-center"></div>
+            <div id="header-logo-wrap" class="w-9 h-9 shrink-0 flex items-center justify-center">
+              <img src="logo-humboldt.png" alt="Escudo Colegio Alexander von Humboldt" class="w-9 h-9 object-contain"
+                onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex';" />
+              <div class="w-9 h-9 items-center justify-center" style="display:none;">
+                <svg viewBox="0 0 120 136" class="w-9 h-9 object-contain" xmlns="http://www.w3.org/2000/svg" aria-label="Colegio Alexander von Humboldt">
+              <path d="M12 16 L60 6 L108 16 L108 72 C108 102 86 121 60 130 C34 121 12 102 12 72 Z" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="6" stroke-linejoin="round"/>
+              <path d="M19 22 L60 13 L101 22 L101 71 C101 97 82 114 60 122 C38 114 19 97 19 71 Z" fill="#FFFFFF" stroke="#B31B1B" stroke-width="3" stroke-linejoin="round"/>
+              <text x="60" y="76" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="30" fill="#B31B1B">AVH</text>
+              <line x1="34" y1="88" x2="86" y2="88" stroke="#6B6B6B" stroke-width="2.5"/>
+              <text x="60" y="104" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="11" fill="#1F2937">HUMBOLDT</text>
+            </svg>
+              </div>
+            </div>
             <div class="leading-tight truncate">
               <span class="block font-bold text-xs sm:text-sm text-[#1F2937] truncate">Colegio Alexander von Humboldt</span>
               <span class="block text-[10px] font-semibold text-[#B31B1B] uppercase tracking-wider">Agenda Electrónica 2026</span>
@@ -267,12 +291,68 @@
   <div id="toast" class="no-print fixed bottom-5 right-5 z-[60] bg-[#1F2937] text-white text-xs font-medium px-4 py-2.5 rounded-lg border-l-4 border-[#B31B1B] shadow-md transform translate-y-16 opacity-0 pointer-events-none transition-all duration-200 max-w-sm"></div>
 
   <script>
+    // Diagnóstico visible en pantalla si ocurre un error al cargar el portal
+    window.__showLoginFatal = function(msg) {
+      var box = document.getElementById('login-error');
+      if (!box) return;
+      box.textContent = msg;
+      box.classList.remove('hidden');
+    };
+    window.addEventListener('error', function(ev) {
+      var loginView = document.getElementById('login-view');
+      if (loginView && !loginView.classList.contains('hidden')) {
+        var detail = (ev && ev.message) ? ev.message : 'Error de script';
+        var line = (ev && ev.lineno) ? (' (línea ' + ev.lineno + ')') : '';
+        window.__showLoginFatal('Error al iniciar el portal: ' + detail + line);
+      }
+    });
+    window.addEventListener('unhandledrejection', function(ev) {
+      var loginView = document.getElementById('login-view');
+      if (loginView && !loginView.classList.contains('hidden')) {
+        var reason = ev && ev.reason ? (ev.reason.message || String(ev.reason)) : 'Error inesperado';
+        window.__showLoginFatal('Error de conexión o ejecución: ' + reason);
+      }
+    });
+  </script>
+
+  <script>
     // =========================================================
     // 1. CONFIGURACIÓN SUPABASE Y CATÁLOGOS
     // =========================================================
     const SUPABASE_URL = 'https://eoaqkfrabtsrbfyzmrtw.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_PPQlXYKf8B_5bJzNiHhk7Q_Qw412Gbc';
-    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    let sb = null;
+    let SUPABASE_INIT_ERROR = '';
+
+    function ensureSupabaseClient() {
+      if (sb) return sb;
+      try {
+        if (!window.supabase || typeof window.supabase.createClient !== 'function') {
+          SUPABASE_INIT_ERROR = 'No se cargó la librería de Supabase desde cdn.jsdelivr.net. Verifique su conexión a internet o si un bloqueador/red impide acceder al CDN.';
+          return null;
+        }
+        sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+          auth: { persistSession: false, autoRefreshToken: false }
+        });
+        SUPABASE_INIT_ERROR = '';
+        return sb;
+      } catch (err) {
+        SUPABASE_INIT_ERROR = 'No se pudo inicializar Supabase: ' + (err && err.message ? err.message : String(err));
+        return null;
+      }
+    }
+
+    ensureSupabaseClient();
+
+    function safeSessionGet(key) {
+      try { return sessionStorage.getItem(key); } catch (e) { return null; }
+    }
+    function safeSessionSet(key, val) {
+      try { sessionStorage.setItem(key, val); } catch (e) {}
+    }
+    function safeSessionRemove(key) {
+      try { sessionStorage.removeItem(key); } catch (e) {}
+    }
 
     const SESSION_KEY = 'humboldt_session_2026_v5';
     const LOCAL_PERMS_KEY = 'humboldt_custom_perms_fallback_v1';
@@ -689,6 +769,13 @@
         return;
       }
 
+      const client = ensureSupabaseClient();
+      if (!client) {
+        errBox.textContent = SUPABASE_INIT_ERROR || 'No hay conexión disponible con Supabase. Recargue la página (Ctrl+F5).';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
       btn.disabled = true;
       btn.innerHTML = '<div class="spinner"></div><span>Verificando...</span>';
 
@@ -746,7 +833,7 @@
 
     async function initSession(session) {
       STATE.user = session;
-      sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+      safeSessionSet(SESSION_KEY, JSON.stringify(session));
       document.getElementById('login-view').classList.add('hidden');
       document.getElementById('app-view').classList.remove('hidden');
 
@@ -792,7 +879,7 @@
     }
 
     function logout() {
-      sessionStorage.removeItem(SESSION_KEY);
+      safeSessionRemove(SESSION_KEY);
       STATE.user = null;
       document.getElementById('app-view').classList.add('hidden');
       document.getElementById('login-view').classList.remove('hidden');
@@ -1576,97 +1663,4 @@
                 ? '<tr><td colspan="5" class="border border-[#CBD5E1] p-4 text-center text-[#6B6B6B]">Sin calificaciones registradas.</td></tr>'
                 : notas.map(n => {
                     const vals = [n.trimestre_1, n.trimestre_2, n.trimestre_3].filter(v => v !== null && v !== undefined).map(Number);
-                    const avg = vals.length ? (vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(1) : '--';
-                    return `<tr>
-                      <td class="border border-[#CBD5E1] p-2 font-semibold">${esc(n.materia)}</td>
-                      <td class="border border-[#CBD5E1] p-2 text-center">${n.trimestre_1 ?? '--'}</td>
-                      <td class="border border-[#CBD5E1] p-2 text-center">${n.trimestre_2 ?? '--'}</td>
-                      <td class="border border-[#CBD5E1] p-2 text-center">${n.trimestre_3 ?? '--'}</td>
-                      <td class="border border-[#CBD5E1] p-2 text-center font-bold">${avg}</td>
-                    </tr>`;
-                  }).join('')}
-            </tbody>
-            ${avgGeneral !== '--' ? `
-              <tfoot>
-                <tr class="bg-[#F8FAFC]">
-                  <td colspan="4" class="border border-[#CBD5E1] p-2 text-right font-bold uppercase">Promedio General:</td>
-                  <td class="border border-[#CBD5E1] p-2 text-center font-extrabold text-[#B31B1B]">${avgGeneral}</td>
-                </tr>
-              </tfoot>` : ''}
-          </table>
-
-          <div class="no-print text-right pt-3">
-            <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 bg-[#B31B1B] hover:bg-[#8F1515] text-white font-semibold px-4 py-2 rounded-lg">
-              ${ICONS.printer}<span>Imprimir Boletín</span>
-            </button>
-          </div>
-        </div>`, true);
-    }
-
-    function cancelParentMeeting(id) {
-      openConfirmModal('Cancelar Cita', '¿Está seguro de cancelar esta cita programada? El horario volverá a quedar libre para el docente.', 'Sí, cancelar cita', async () => {
-        try {
-          const { error } = await sb.from('reuniones').update({ estado: 'Cancelada' }).eq('id', id);
-          if (error) throw error;
-          showToast('Cita cancelada');
-          renderTab();
-        } catch (err) {
-          showErrorBanner(err, 'Cancelar cita');
-        }
-      });
-    }
-
-    // =========================================================
-    // 6. MÓDULO: CALENDARIO ACADÉMICO (CON LÍMITE DE 3 TAREAS/DÍA)
-    // =========================================================
-    async function renderCalendario(main) {
-      const y = STATE.acadYear, m = STATE.acadMonth;
-      const firstDay = new Date(y, m, 1);
-      const lastDay = new Date(y, m + 1, 0);
-      const startDate = toYMD(y, m, 1);
-      const endDate = toYMD(y, m, lastDay.getDate());
-      const staffMap = getStaffMap();
-
-      const { data, error } = await sb.from('tareas').select('*').gte('fecha', startDate).lte('fecha', endDate).order('fecha');
-      if (error) throw error;
-
-      const st = getActiveStudent();
-      let events = data || [];
-      if (!isStaff() && st) {
-        events = events.filter(ev => ev.curso === st.curso && (ev.paralelo === st.paralelo || ev.paralelo === 'Todos'));
-      } else if (isStaff()) {
-        events = events.filter(ev =>
-          (STATE.filterSection === 'Todas' || ev.seccion === STATE.filterSection) &&
-          (STATE.filterCourse === 'Todos' || ev.curso === STATE.filterCourse) &&
-          (STATE.filterParallel === 'Todos' || ev.paralelo === STATE.filterParallel || ev.paralelo === 'Todos')
-        );
-      }
-
-      const byDate = {};
-      events.forEach(ev => { (byDate[ev.fecha] = byDate[ev.fecha] || []).push(ev); });
-      window.__acadEvents = events;
-
-      let startOffset = firstDay.getDay() - 1;
-      if (startOffset < 0) startOffset = 6;
-      const cells = [];
-      for (let i = 0; i < startOffset; i++) cells.push('<div class="min-h-[96px] bg-[#F8F9FA]/60 border border-[#E5E7EB]/60"></div>');
-
-      for (let d = 1; d <= lastDay.getDate(); d++) {
-        const ymd = toYMD(y, m, d);
-        const dayEvs = byDate[ymd] || [];
-        cells.push(`
-          <div class="min-h-[96px] bg-white border border-[#E5E7EB] p-1.5 flex flex-col gap-1">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-bold text-[#1F2937]">${d}</span>
-              ${canEditAcademic() ? `<button type="button" onclick="openCalendarEventModal('${ymd}')" class="text-[#6B6B6B] hover:text-[#B31B1B] font-bold text-xs px-1" title="Agregar actividad">+</button>` : ''}
-            </div>
-            <div class="space-y-1 overflow-y-auto max-h-[82px]">
-              ${dayEvs.map(ev => {
-                const isExam = ev.tipo === 'Examen' || ev.tipo === 'Evaluación';
-                const docName = staffMap[ev.docente_ci] || ev.docente_ci || 'Docente';
-                return `
-                  <button type="button" onclick="viewCalendarEvent(${ev.id})"
-                    class="w-full text-left px-1.5 py-1 rounded text-[10px] leading-tight border ${isExam ? 'bg-[#FDF2F2] text-[#B31B1B] border-[#B31B1B]/30 font-semibold' : 'bg-[#F8F9FA] text-[#1F2937] border-[#E5E7EB]'}">
-                    <div class="truncate font-semibold">${esc(ev.tipo)}: ${esc(ev.materia)}</div>
-                    <div class="truncate text-[9px] opacity-80">Prof. ${esc(docName)}</div>
-  
+                    const avg = vals.length ? (vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(1) : '-
